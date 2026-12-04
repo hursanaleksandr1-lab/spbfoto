@@ -1,0 +1,16 @@
+# система
+.DS_Store
+Thumbs.db
+
+# логи и временное
+*.log
+npm-debug.log*
+tmp/
+temp/
+*.tmp
+
+# зависимости
+node_modules/
+
+# редакторы
+.idea/

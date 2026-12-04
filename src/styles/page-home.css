@@ -1,0 +1,72 @@
+/* page-home.css — блоки главной. */
+
+/* ---------- Временный образец каркаса ----------
+   Проверка шрифтов, масштаба и цвета на всех ширинах.
+   Удаляется вместе с разметкой, когда появится первый блок. */
+
+.specimen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-title);
+  padding: var(--space-block) var(--space-page);
+}
+
+.specimen__range::before {
+  content: "1920 и шире · макет 1920";
+}
+
+@media (max-width: 1919px) {
+  .specimen__range::before { content: "1440–1919 · масштаб от 1920 к 1440"; }
+}
+@media (max-width: 1439px) {
+  .specimen__range::before { content: "1204–1439 · значения 1440"; }
+}
+@media (max-width: 1203px) {
+  .specimen__range::before { content: "820–1203 · планшет, макет 1180"; }
+}
+@media (max-width: 819px) {
+  .specimen__range::before { content: "744–819 · планшет, макет 768"; }
+}
+@media (max-width: 743px) {
+  .specimen__range::before { content: "до 743 · мобильный, макет 360"; }
+}
+
+.specimen__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-group);
+}
+
+.specimen__row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-text);
+}
+
+.specimen__name {
+  color: var(--color-text-dark-60);
+}
+
+.specimen__colors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-card-gap);
+}
+
+.specimen__swatch {
+  display: flex;
+  align-items: flex-end;
+  width: var(--size-room-plate-w);
+  aspect-ratio: 1;
+  padding: var(--space-tight);
+  border: 1px solid var(--color-line-dark-30);
+  border-radius: var(--radius-photo);
+  background-color: var(--swatch);
+  color: var(--color-text-dark);
+}
+
+.specimen__swatch span {
+  padding: var(--space-tight);
+  border-radius: var(--radius-panel);
+  background-color: var(--color-background-page);
+}
