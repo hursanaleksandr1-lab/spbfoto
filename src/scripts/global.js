@@ -1,0 +1,265 @@
+// global.js — общее для всех страниц.
+
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+// ---------- Шапка ----------
+// Прячется при прокрутке вниз, появляется при прокрутке вверх (решение 1 октября).
+// На мобильном капсула плавно растягивается в меню и сжимается обратно.
+(() => {
+  const header = document.querySelector('[data-header]');
+  if (!header) return;
+
+  const toggle = header.querySelector('[data-header-toggle]');
+  const mobile = window.matchMedia('(max-width: 1147px)');
+  const content = () => header.querySelectorAll(
+    '.header__nav, .header-button, .header__phone, .header__lang'
+  );
+  let lastY = window.scrollY;
+  let running = [];
+
+  const isOpen = () => header.classList.contains('header--open');
+
+  const motion = () => {
+    const css = getComputedStyle(document.documentElement);
+    return {
+      duration: parseFloat(css.getPropertyValue('--duration-menu')) || 400,
+      easing: css.getPropertyValue('--ease-menu').trim() || 'ease-out',
+    };
+  };
+
+  const stopRunning = () => {
+    running.forEach((animation) => animation.cancel());
+    running = [];
+    header.classList.remove('header--animating');
+  };
+
+  const setState = (open) => {
+    header.classList.toggle('header--open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+
+  // Плашка меняет ширину и высоту одновременно; содержимое меню проявляется
+  // по ходу раскрытия и гаснет в начале сворачивания.
+  const animateTo = (open) => {
+    stopRunning();
+    if (open) header.classList.remove('header--hidden');
+
+    if (reducedMotion.matches || !mobile.matches) {
+      setState(open);
+      return;
+    }
+
+    const first = header.getBoundingClientRect();
+    setState(open);
+    const last = header.getBoundingClientRect();
+    if (!open) header.classList.add('header--open');
+
+    const { duration, easing } = motion();
+    header.classList.add('header--animating');
+
+    const shell = header.animate(
+      [
+        { width: `${first.width}px`, height: `${first.height}px` },
+        { width: `${last.width}px`, height: `${last.height}px` },
+      ],
+      // fill: forwards — чтобы в конце не мелькнул исходный размер,
+      // пока снимается класс; сама анимация снимается сразу после.
+      { duration, easing, fill: 'forwards' }
+    );
+
+    const fade = [...content()].map((node) => node.animate(
+      open ? [{ opacity: 0 }, { opacity: 0, offset: 0.35 }, { opacity: 1 }]
+           : [{ opacity: 1 }, { opacity: 0, offset: 0.4 }, { opacity: 0 }],
+      { duration, easing: 'linear', fill: 'both' }
+    ));
+
+    running = [shell, ...fade];
+    shell.finished.then(() => {
+      if (!open) header.classList.remove('header--open');
+      stopRunning();
+    }).catch(() => {});
+  };
+
+  toggle.addEventListener('click', () => animateTo(!isOpen()));
+
+  header.addEventListener('click', (event) => {
+    if (isOpen() && event.target.closest('a')) animateTo(false);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && isOpen()) {
+      animateTo(false);
+      toggle.focus();
+    }
+  });
+
+  mobile.addEventListener('change', () => {
+    stopRunning();
+    setState(false);
+  });
+
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (Math.abs(y - lastY) < 4) return;
+    const goingDown = y > lastY;
+    const pastHeader = y > header.offsetTop + header.offsetHeight;
+    if (!isOpen()) header.classList.toggle('header--hidden', goingDown && pastHeader);
+    lastY = y;
+  }, { passive: true });
+
+  header.addEventListener('focusin', () => header.classList.remove('header--hidden'));
+})();
+
+// ---------- Пунктир за курсором ----------
+// Пунктир кнопки 5/3 сливается в сплошную линию там, куда подходит курсор
+// (идея 27 сентября, прототип prototypes/button-cursor-dashes.html).
+// Зона влияния 30 px (4 декабря 2026; было 60, затем 50). С клавиатуры — сплошной целиком; при уменьшенном
+// движении — сплошной целиком на наведении, без следования.
+(() => {
+  const RADIUS = 30;
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+  const smoothstep = (value) => value * value * (3 - 2 * value);
+
+  document.querySelectorAll('[data-dash-follow]').forEach((button) => {
+    const svg = button.querySelector('svg');
+    if (!svg) return;
+
+    const measure = document.createElementNS(svgNS, 'path');
+    measure.style.visibility = 'hidden';
+    const group = document.createElementNS(svgNS, 'g');
+    svg.append(measure, group);
+    button.classList.add('dash-follow');
+
+    const cursor = { x: 0, y: 0, targetX: 0, targetY: 0, mix: 0, inside: false };
+    let keyboardFocus = false;
+    let segments = [];
+    let perimeter = 0;
+    let period = 0;
+    let gap = 0;
+    let frame = 0;
+    let lastTime = 0;
+
+    const render = () => {
+      if (!segments.length) return;
+      const full = keyboardFocus || (reducedMotion.matches && cursor.inside);
+      const strength = segments.map((segment) => {
+        if (full) return 1;
+        const distance = Math.hypot(segment.gapPoint.x - cursor.x, segment.gapPoint.y - cursor.y);
+        const inner = RADIUS * 0.3;
+        const falloff = clamp((RADIUS - distance) / (RADIUS - inner), 0, 1);
+        return smoothstep(falloff) * cursor.mix;
+      });
+
+      segments.forEach((segment, index) => {
+        const previous = strength[(index - 1 + segments.length) % segments.length];
+        const next = strength[index];
+        const left = previous * (gap / 2 + 0.03);
+        const right = next * (gap / 2 + 0.03);
+        const start = index * period - left;
+        const length = period - gap + left + right;
+        segment.node.setAttribute('stroke-dasharray', `${length.toFixed(4)} ${(perimeter - length).toFixed(4)}`);
+        segment.node.setAttribute('stroke-dashoffset', (-start).toFixed(4));
+      });
+    };
+
+    const tick = (time) => {
+      frame = 0;
+      const dt = Math.min(48, lastTime ? time - lastTime : 16);
+      lastTime = time;
+      const follow = 1 - Math.exp(-dt / 38);
+      const fade = 1 - Math.exp(-dt / 72);
+      cursor.x += (cursor.targetX - cursor.x) * follow;
+      cursor.y += (cursor.targetY - cursor.y) * follow;
+      const target = cursor.inside ? 1 : 0;
+      cursor.mix += (target - cursor.mix) * fade;
+      const settled = Math.abs(target - cursor.mix) < 0.001 &&
+        Math.abs(cursor.x - cursor.targetX) < 0.02 && Math.abs(cursor.y - cursor.targetY) < 0.02;
+      if (settled) {
+        cursor.mix = target;
+        cursor.x = cursor.targetX;
+        cursor.y = cursor.targetY;
+      }
+      render();
+      if (!settled) frame = requestAnimationFrame(tick);
+      else lastTime = 0;
+    };
+
+    const schedule = () => {
+      if (reducedMotion.matches) {
+        cursor.mix = cursor.inside ? 1 : 0;
+        cursor.x = cursor.targetX;
+        cursor.y = cursor.targetY;
+        render();
+        return;
+      }
+      if (!frame) frame = requestAnimationFrame(tick);
+    };
+
+    const rebuild = () => {
+      const width = button.clientWidth;
+      const height = button.clientHeight;
+      if (!width || !height) return;
+      const inset = 1.5;
+      const r = (height - inset * 2) / 2;
+      const left = inset;
+      const right = width - inset;
+      const top = inset;
+      const bottom = height - inset;
+      const d = `M ${left + r} ${top} H ${right - r} ` +
+        `A ${r} ${r} 0 0 1 ${right} ${top + r} ` +
+        `A ${r} ${r} 0 0 1 ${right - r} ${bottom} ` +
+        `H ${left + r} A ${r} ${r} 0 0 1 ${left} ${bottom - r} ` +
+        `A ${r} ${r} 0 0 1 ${left + r} ${top} Z`;
+      svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+      measure.setAttribute('d', d);
+      perimeter = measure.getTotalLength();
+      const count = Math.max(12, Math.round(perimeter / 8));
+      period = perimeter / count;
+      gap = period * 3 / 8;
+      group.replaceChildren();
+      segments = Array.from({ length: count }, (_, index) => {
+        const node = document.createElementNS(svgNS, 'path');
+        node.setAttribute('d', d);
+        group.appendChild(node);
+        return { node, gapPoint: measure.getPointAtLength(index * period + period - gap / 2) };
+      });
+      render();
+    };
+
+    const move = (event) => {
+      const bounds = button.getBoundingClientRect();
+      cursor.targetX = event.clientX - bounds.left;
+      cursor.targetY = event.clientY - bounds.top;
+      if (!cursor.inside) {
+        cursor.x = cursor.targetX;
+        cursor.y = cursor.targetY;
+      }
+      cursor.inside = true;
+      schedule();
+    };
+
+    const leave = () => {
+      cursor.inside = false;
+      schedule();
+    };
+
+    button.addEventListener('pointerenter', move);
+    button.addEventListener('pointermove', move);
+    button.addEventListener('pointerleave', leave);
+    button.addEventListener('pointercancel', leave);
+    button.addEventListener('focus', () => {
+      keyboardFocus = button.matches(':focus-visible');
+      render();
+    });
+    button.addEventListener('blur', () => {
+      keyboardFocus = false;
+      render();
+    });
+
+    new ResizeObserver(rebuild).observe(button);
+    if (document.fonts) document.fonts.ready.then(rebuild);
+    rebuild();
+  });
+})();

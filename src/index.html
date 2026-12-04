@@ -3,13 +3,50 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SPBFOTO — photo studio in Saint Petersburg</title>
+  <title>Light in the Window — photo studio</title>
   <link rel="preload" href="fonts/lora-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/source-sans-3-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles/global.css">
+  <link rel="stylesheet" href="styles/components.css">
   <link rel="stylesheet" href="styles/page-home.css">
+  <script src="scripts/global.js" defer></script>
 </head>
 <body>
+  <header class="header" data-header>
+    <div class="header__bar" aria-hidden="true"></div>
+
+    <nav class="header__nav" id="header-menu" aria-label="Main">
+      <a class="header__link menu-item text-label-nav" href="#rooms">Rooms</a>
+      <a class="header__link menu-item text-label-nav" href="pages/photoshoots.html">Photoshoots</a>
+      <a class="header__link menu-item text-label-nav" href="pages/rules.html">Rules</a>
+      <a class="header__link menu-item text-label-nav" href="#contacts">Contacts</a>
+    </nav>
+
+    <a class="header__logo logo" href="./" aria-label="Light in the Window, home page">
+      <img class="logo__mark" src="images/logo-mark.svg" alt="" width="53" height="63">
+      <img class="logo__mark logo__mark--mobile" src="images/logo-mark-mobile.svg" alt="" width="35" height="42">
+    </a>
+
+    <div class="header__actions">
+      <a class="header__phone menu-item text-label-nav" href="tel:+35315550182">+353 1 555 0182</a>
+      <div class="header__lang" aria-label="Language">
+        <a class="header__lang-en menu-item text-label-nav" href="./" lang="en" aria-current="true">En</a>
+        <span class="header__lang-divider menu-item menu-item--dimmed text-label-nav" aria-hidden="true">·</span>
+        <a class="header__lang-ru menu-item menu-item--dimmed text-label-nav" href="ru/" lang="ru">Ru</a>
+      </div>
+      <a class="header-button text-label-button" href="#booking" data-dash-follow>
+        Book
+        <svg class="header-button__border" aria-hidden="true"><rect /></svg>
+      </a>
+    </div>
+
+    <button class="header__toggle menu-toggle" type="button" aria-expanded="false" aria-controls="header-menu" aria-label="Open menu" data-header-toggle>
+      <span class="menu-toggle__line"></span>
+      <span class="menu-toggle__line"></span>
+      <span class="menu-toggle__line"></span>
+    </button>
+  </header>
+
   <main class="page">
 
     <!-- Временный образец каркаса: уйдёт, когда появится первый блок. -->

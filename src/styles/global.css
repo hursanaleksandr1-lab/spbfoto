@@ -485,6 +485,16 @@
 :root {
   --font-serif: "Lora", Georgia, serif;
   --font-sans: "Source Sans 3", Arial, sans-serif;
+
+  /* Движение (tokens.md, «Движение») */
+  --duration-hover: 150ms;
+  --ease-hover: ease-out;
+  /* Прятание шапки: значения не утверждены, временно как у наведения. */
+  --duration-header: 150ms;
+  --ease-header: ease-out;
+  /* Раскрытие мобильного меню (утверждено 4 декабря 2026). */
+  --duration-menu: 400ms;
+  --ease-menu: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* ---------- Корень rem ----------

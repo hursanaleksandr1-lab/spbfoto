@@ -1,0 +1,405 @@
+/* components.css — компоненты, которые стоят на нескольких страницах. */
+
+/* ==========================================================================
+   Header — сквозная шапка (Figma: Header, ui kit)
+   desktop  — 1204 и шире, значения режимов 1920 / 1440
+   tablet   — 1148–1203, полный хедер со значениями режима 1440
+   mobile   — 1147 и уже, капсула и раскрытое меню со значениями режима 360
+   Липкая: прячется при прокрутке вниз, появляется при прокрутке вверх
+   (решение 1 октября; поведение — scripts/global.js).
+   ========================================================================== */
+
+.header {
+  --header-cap-ratio: 0.18742; /* ширина уголка полосы к высоте шапки: 13,68 / 73 */
+
+  position: fixed;
+  z-index: 100;
+  top: var(--space-screen-edge);
+  left: var(--space-page);
+  right: var(--space-page);
+  display: flex;
+  align-items: center;
+  gap: var(--space-50);
+  height: var(--size-header-height);
+  padding-left: var(--space-header-inset);
+  padding-right: var(--space-header-inset-end);
+  transition: transform var(--duration-header) var(--ease-header);
+}
+
+.header--hidden {
+  transform: translateY(calc(-100% - var(--space-screen-edge)));
+}
+
+/* Полоса: уголки, середина и круг под логотипом — одной маской,
+   цвет из токена. */
+.header__bar {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--color-accent-light);
+  mask-image:
+    url("../images/header/cap-left.svg"),
+    url("../images/header/cap-right.svg"),
+    linear-gradient(#000, #000),
+    radial-gradient(closest-side, #000 calc(100% - 0.5px), transparent 100%);
+  mask-repeat: no-repeat;
+  mask-position: left center, right center, center, center;
+  mask-size:
+    auto 83.333%,
+    auto 83.333%,
+    calc(100% - 2 * var(--header-cap-ratio) * var(--size-header-height) + 1px) 83.333%,
+    var(--size-header-notch-width) 100%;
+}
+
+.header__nav {
+  display: flex;
+  flex: 1 0 0;
+  align-items: center;
+  gap: var(--space-50);
+  min-width: var(--size-header-column-min);
+  padding-left: var(--space-header-nav-inset);
+  padding-top: var(--space-header-align-inset);
+}
+
+.header__actions {
+  display: flex;
+  flex: 1 0 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-30);
+  min-width: var(--size-header-column-min);
+  padding-left: var(--space-header-nav-inset);
+  padding-top: var(--space-header-align-inset);
+}
+
+.header__lang {
+  display: flex;
+  align-items: center;
+  gap: var(--space-tight);
+}
+
+.header .header__toggle {
+  display: none;
+}
+
+/* Пункт меню: при наведении на один пункт соседи приглушаются. */
+.menu-item {
+  color: var(--color-text-dark);
+  white-space: nowrap;
+  transition: color var(--duration-hover) var(--ease-hover);
+}
+
+.menu-item--dimmed {
+  color: var(--color-text-dark-60);
+}
+
+@media (hover: hover) {
+  /* Только в меню; в header__actions соседи не гаснут (4 декабря 2026). */
+  .header__nav:has(.menu-item:hover) .menu-item:not(:hover) {
+    color: var(--color-text-dark-60);
+  }
+
+  .menu-item--dimmed:hover {
+    color: var(--color-text-dark);
+  }
+}
+
+/* Логотип — знак (Figma: Logo variant=mark). Рисунок выходит за рамку
+   знака так же, как в макете: на 3 вверх и на 6 вниз при 1920. */
+.logo {
+  position: relative;
+  flex-shrink: 0;
+  width: var(--size-logo-mark-w);
+  height: var(--size-logo-mark-h);
+}
+
+.logo__mark {
+  position: absolute;
+  top: -5.263%;
+  left: -0.962%;
+  width: 101.923%;
+  max-width: none;
+  height: 110.526%;
+}
+
+.logo__mark--mobile {
+  display: none;
+}
+
+/* Кнопка шапки (Figma: HeaderButton). Пунктир 5/3 внутри, отбит на 1 от края;
+   на наведении заливка светлеет, а пунктир сливается в сплошную линию там,
+   куда подходит курсор (зона 30 px; scripts/global.js, «Пунктир за курсором»).
+   Без скрипта — обычный пунктир, на наведении сплошной целиком. */
+.header-button {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-header-button-width);
+  height: var(--size-header-button);
+  padding-inline: var(--space-40);
+  border-radius: var(--radius-button);
+  background-color: var(--color-button-dark);
+  color: var(--color-text-light);
+  white-space: nowrap;
+  transition: background-color var(--duration-hover) var(--ease-hover);
+}
+
+/* Известная проблема: в Chrome при наведении изредка мигает заливка
+   (один кадр исходного цвета в конце перехода). В Safari нет. Отдельный слой
+   для пунктира не помог; решено пока оставить (4 декабря 2026). */
+.header-button__border {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.header-button__border path {
+  fill: none;
+  stroke: var(--color-line-light);
+  stroke-width: 1px;
+  stroke-linecap: butt;
+}
+
+.dash-follow .header-button__border rect {
+  display: none;
+}
+
+.header-button__border rect {
+  x: 1.5px;
+  y: 1.5px;
+  width: calc(100% - 3px);
+  height: calc(100% - 3px);
+  rx: calc(var(--size-header-button) / 2 - 1.5px);
+  ry: calc(var(--size-header-button) / 2 - 1.5px);
+  fill: none;
+  stroke: var(--color-line-light);
+  stroke-width: 1px;
+  stroke-dasharray: 5 3;
+}
+
+@media (hover: hover) {
+  .header-button:hover {
+    background-color: var(--color-button-dark-hover);
+  }
+
+  .header-button:not(.dash-follow):hover .header-button__border rect {
+    stroke-dasharray: none;
+  }
+}
+
+:where(.header) a:focus-visible,
+:where(.header) button:focus-visible {
+  outline: 1px solid var(--color-line-dark);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* ---------- tablet: 1148–1203, значения режима 1440 ----------
+   Корень здесь 10 px, переменные — режима 768. Из переменных шапки между
+   режимами 1440 и 768 отличаются две, их и возвращаем к 1440. */
+@media (max-width: 1203px) {
+  .header {
+    --size-header-button: 3rem;
+    --space-header-align-inset: 0.1rem;
+  }
+}
+
+/* ---------- mobile: 1147 и уже — капсула, значения режима 360 ----------
+   На узком планшете (744–1147) стоит та же капсула с теми же размерами,
+   поэтому значения режима 360 закреплены здесь для всех ширин до 1147. */
+@media (max-width: 1147px) {
+  .header {
+    --space-header-inset: 1rem;
+    --space-tight: 0.8rem;
+    --space-30: 2.3rem;
+    --space-title: 2rem;
+    --font-nav: 2rem;
+    --font-label: 1.4rem;
+    --font-body-s: 1.4rem;
+    --size-header-button: 4rem;
+
+    left: 0;
+    right: 0;
+    width: max-content;
+    height: auto;
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "logo toggle";
+    align-items: center;
+    gap: 0 var(--space-tight);
+    padding: var(--space-header-capsule-pad) var(--space-header-inset);
+  }
+
+  /* Капсула и раскрытое меню — одна плашка: уголки, боковины и середина.
+     Поэтому капсула плавно растягивается в меню и обратно. */
+  .header__bar {
+    mask-image:
+      url("../images/header/menu-corner-lt.svg"),
+      url("../images/header/menu-corner-lb.svg"),
+      url("../images/header/menu-corner-rt.svg"),
+      url("../images/header/menu-corner-rb.svg"),
+      linear-gradient(#000, #000),
+      linear-gradient(#000, #000),
+      linear-gradient(#000, #000);
+    mask-repeat: no-repeat;
+    mask-position:
+      left 0 top 0.54px,
+      left 0 bottom 0.54px,
+      right 0 top 0.54px,
+      right 0 bottom 0.54px,
+      left center,
+      right center,
+      center;
+    mask-size:
+      1.0765rem 2.3895rem,
+      1.0765rem 2.3896rem,
+      1.0765rem 2.3895rem,
+      1.0765rem 2.3896rem,
+      1.0765rem calc(100% - 4.686rem),
+      1.0765rem calc(100% - 4.686rem),
+      calc(100% - 2.054rem) 100%;
+  }
+
+  .header__nav,
+  .header__actions {
+    display: none;
+  }
+
+  .logo {
+    grid-area: logo;
+    width: 3.4667rem;
+    height: 3.8rem;
+  }
+
+  .logo__mark {
+    display: none;
+  }
+
+  .logo__mark--mobile {
+    display: block;
+  }
+
+  .header .header__toggle {
+    grid-area: toggle;
+    justify-self: end;
+    display: block;
+    box-sizing: content-box;
+    padding-inline: var(--space-header-capsule-pad);
+  }
+
+  /* Раскрытое меню: на всю ширину в полях страницы. */
+  .header--open {
+    width: calc(100% - 2 * var(--space-page));
+    grid-template-areas:
+      "logo toggle"
+      "nav nav"
+      "button button"
+      "phone lang";
+    padding-bottom: var(--space-header-inset);
+  }
+
+  /* Пока плашка растягивается или сжимается, лишнее обрезается её краем. */
+  .header--animating {
+    overflow: clip;
+  }
+
+
+  .header--open .header__nav {
+    grid-area: nav;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-30);
+    min-width: 0;
+    padding: var(--space-subblock) 0;
+  }
+
+  .header--open .header__actions {
+    display: contents;
+  }
+
+  .header--open .header-button {
+    grid-area: button;
+    width: 100%;
+  }
+
+  .header--open .header__phone,
+  .header--open .header__lang {
+    padding: var(--space-title) var(--space-header-inset) var(--space-header-inset);
+  }
+
+  .header--open .header__phone {
+    grid-area: phone;
+    justify-self: start;
+  }
+
+  .header--open .header__lang {
+    grid-area: lang;
+    justify-self: end;
+  }
+
+  /* В раскрытом меню телефон и язык набраны text/body-s. */
+  .header--open .header__phone,
+  .header--open .header__lang .menu-item {
+    font-size: var(--font-body-s);
+    line-height: 1.4;
+    text-wrap: pretty;
+  }
+}
+
+/* Кнопка меню (Figma: MenuToggle): бургер и крестик, зона 22 × 38, линии 1. */
+.menu-toggle {
+  position: relative;
+  display: block;
+  width: 2.2rem;
+  height: 3.8rem;
+}
+
+.menu-toggle__line {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2.2rem;
+  height: 1px;
+  background-color: var(--color-line-dark);
+  transform: translate(-50%, -50%);
+}
+
+.menu-toggle__line:nth-child(1) { transform: translate(-50%, calc(-50% - 0.6rem)); }
+.menu-toggle__line:nth-child(3) { transform: translate(-50%, calc(-50% + 0.6rem)); }
+
+/* Наведение и фокус: линии светлеют, как заливка тёмных кнопок
+   (вариант A, 4 декабря 2026). */
+.menu-toggle__line {
+  transition: background-color var(--duration-hover) var(--ease-hover);
+}
+
+.menu-toggle:focus-visible .menu-toggle__line {
+  background-color: var(--color-button-dark-hover);
+}
+
+@media (hover: hover) {
+  .menu-toggle:hover .menu-toggle__line {
+    background-color: var(--color-button-dark-hover);
+  }
+}
+
+.header--open .menu-toggle__line { width: 2rem; }
+.header--open .menu-toggle__line:nth-child(1) { transform: translate(-50%, -50%) rotate(-45deg); }
+.header--open .menu-toggle__line:nth-child(2) { display: none; }
+.header--open .menu-toggle__line:nth-child(3) { transform: translate(-50%, -50%) rotate(45deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .menu-item,
+  .header-button,
+  .menu-toggle__line {
+    transition: none;
+  }
+}
