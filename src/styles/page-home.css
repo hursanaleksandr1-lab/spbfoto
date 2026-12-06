@@ -437,7 +437,9 @@
 
 .photoshoots.is-stacked .photoshoots__pin {
   position: sticky;
-  top: var(--photoshoots-pin-top, 0px);
+  /* По центру малой высоты окна (svh): она не меняется, когда Safari прячет
+     или показывает свою панель, — заголовок не прыгает (6 декабря 2026). */
+  top: round(calc((100svh - var(--photoshoots-pin-height, 0px)) / 2), 1px);
 }
 
 .photoshoots__title {
@@ -684,21 +686,13 @@
 }
 
 .certificate__video-media {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  /* Фон кадров перекрашен в цвет плашки, но не ровный (виньетка ±3), поэтому
-     края растушёваны — фон перетекает в плашку без шва (решения 6 декабря
-     2026). Сверху поле уже: печать на последнем кадре в 4 % от края; слева
-     в 7 % хвост тени — пусть гаснет. */
-  -webkit-mask:
-    linear-gradient(to right, transparent, #000 8%, #000 92%, transparent),
-    linear-gradient(to bottom, transparent, #000 3.5%, #000 92%, transparent);
-  -webkit-mask-composite: source-in;
-  mask:
-    linear-gradient(to right, transparent, #000 8%, #000 92%, transparent),
-    linear-gradient(to bottom, transparent, #000 3.5%, #000 92%, transparent);
-  mask-composite: intersect;
+  /* Видео с прозрачным фоном (HEVC с альфой для Safari, VP9 с альфой для
+     остальных): под конвертом сама плашка, совпадать фону не с чем, поэтому
+     растушёвка краёв больше не нужна (6 декабря 2026). */
 }
 
 @media (max-width: 1203px) {

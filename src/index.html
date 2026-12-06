@@ -6,15 +6,25 @@
   <title>Light in the Window — photo studio</title>
   <link rel="preload" href="fonts/lora-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/source-sans-3-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles/global.css?v=2026-12-06s">
-  <link rel="stylesheet" href="styles/components.css?v=2026-12-06s">
-  <link rel="stylesheet" href="styles/page-home.css?v=2026-12-06s">
-  <script src="scripts/global.js?v=2026-12-06s" defer></script>
-  <script src="scripts/page-home.js?v=2026-12-06s" defer></script>
+  <link rel="stylesheet" href="styles/global.css?v=2026-12-07a">
+  <link rel="stylesheet" href="styles/components.css?v=2026-12-07a">
+  <link rel="stylesheet" href="styles/page-home.css?v=2026-12-07a">
+  <script src="scripts/global.js?v=2026-12-07a" defer></script>
+  <script src="scripts/page-home.js?v=2026-12-07a" defer></script>
 </head>
 <body>
   <header class="header" data-header>
-    <div class="header__bar" aria-hidden="true"></div>
+    <div class="header__bar" aria-hidden="true">
+      <svg class="header__shape" data-header-shape>
+        <defs>
+          <path data-corner="lt" d="M10.7646 23.8945H0.00683594C0.00400178 23.7351 0 23.5747 0 23.4131C4.70626e-05 14.9891 3.8957 9.48945 5.84375 7.79199V4.39746H6.38184C8.80245 4.39746 10.7646 2.42855 10.7646 0V23.8945Z" />
+          <path data-corner="lb" d="M10.7646 23.8955C10.7646 21.4708 8.80249 19.5049 6.38184 19.5049H5.84375V16.1152C3.89562 14.4203 0 8.92885 0 0.518555C9.72767e-07 0.344433 0.00453444 0.171615 0.0078125 0H10.7646V23.8955Z" />
+          <path data-corner="rt" d="M0 0C6.0363e-05 2.42843 1.96238 4.39725 4.38281 4.39746H4.9209V7.79199C6.86888 9.48922 10.7646 14.9887 10.7646 23.4131C10.7646 23.5747 10.7606 23.7351 10.7578 23.8945H0V0Z" />
+          <path data-corner="rb" d="M10.7646 0.518555C10.7646 8.92923 6.86894 14.4206 4.9209 16.1152V19.5049H4.38281C1.96234 19.5051 0 21.4709 0 23.8955V0H10.7578C10.7611 0.171612 10.7646 0.344436 10.7646 0.518555Z" />
+        </defs>
+        <path class="header__shape-path" />
+      </svg>
+    </div>
 
     <nav class="header__nav" id="header-menu" aria-label="Main">
       <a class="header__link menu-item text-label-nav" href="#rooms">Rooms</a>
@@ -329,8 +339,9 @@
 
     <!-- Сертификат (Figma: certificate). Плашка CutPlate; текст и квадратное видео одной
          группой по центру. На 768 и 360 подпись с кнопкой уходят под видео. «Видео» —
-         анимированный WebP (цвет фона совпадает с плашкой во всех браузерах, у видео
-         нет): стартует, когда целиком в экране, играет один раз (аннотация блока). -->
+         видео с прозрачным фоном (HEVC с альфой для Safari, WebM VP9 с альфой для
+         остальных; WebP тормозил на старом iPhone): стартует, когда целиком в экране,
+         играет один раз (аннотация блока). -->
     <section class="certificate" id="certificate" aria-labelledby="certificate-title">
       <div class="certificate__plate cut-plate">
         <svg class="cut-plate__border" aria-hidden="true" data-cut-border><path /></svg>
@@ -356,7 +367,10 @@
             </div>
           </div>
           <div class="certificate__video">
-            <img class="certificate__video-media" src="images/certificate/envelope-opening-start.webp" width="720" height="720" alt="An envelope opens to show a Love Story gift certificate" loading="lazy" decoding="async" data-play-once="images/certificate/envelope-opening.webp" data-play-once-end="images/certificate/envelope-opening-end.webp">
+            <video class="certificate__video-media" width="720" height="720" muted playsinline preload="none" disablepictureinpicture poster="images/certificate/envelope-opening-start.webp" aria-label="An envelope opens to show a Love Story gift certificate" data-play-once data-play-once-end="images/certificate/envelope-opening-end.webp">
+              <source src="images/certificate/envelope-opening.mov" type='video/quicktime; codecs="hvc1"'>
+              <source src="images/certificate/envelope-opening.webm" type="video/webm">
+            </video>
           </div>
         </div>
       </div>

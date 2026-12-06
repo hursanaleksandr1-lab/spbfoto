@@ -453,3 +453,95 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     });
   });
 })();
+
+/* Капсула шапки (до 1147). Раньше — маска из семи слоёв (четыре уголка,
+   боковины, середина); старый iPhone дорисовывал их по одному, и плашка
+   появлялась кусками (6 декабря 2026). Теперь те же куски — подконтуры
+   одного path в одну сторону обхода: он закрашивается и сглаживается
+   целиком, без швов на стыках. Размеры и положения — как у слоёв маски:
+   уголок 1.0765 × 2.3895rem в 0.54 px от верха и низа, боковины между
+   уголками, середина на всю высоту без 1.027rem по краям. Уголки — контуры
+   из макета (в <defs>), здесь только сдвигаются и масштабируются. */
+(() => {
+  const svg = document.querySelector('[data-header-shape]');
+  if (!svg) return;
+  const bar = svg.parentElement;
+  const out = svg.querySelector('.header__shape-path');
+  const mobile = window.matchMedia('(max-width: 1147px)');
+
+  // Контур из M / H / V / C / Z (абсолютные) → отрезки с точками.
+  const parse = (d) => {
+    const tokens = d.match(/[MHVCZ]|-?\d*\.?\d+(?:e-?\d+)?/gi);
+    const segs = [];
+    let cmd = '';
+    let x = 0;
+    let y = 0;
+    let i = 0;
+    const num = () => parseFloat(tokens[i++]);
+    while (i < tokens.length) {
+      if (/[MHVCZ]/i.test(tokens[i])) cmd = tokens[i++].toUpperCase();
+      if (cmd === 'Z') continue;
+      if (cmd === 'M') { x = num(); y = num(); continue; }
+      const from = [x, y];
+      if (cmd === 'H') { x = num(); segs.push({ from, to: [x, y] }); }
+      else if (cmd === 'V') { y = num(); segs.push({ from, to: [x, y] }); }
+      else if (cmd === 'C') {
+        const c1 = [num(), num()];
+        const c2 = [num(), num()];
+        x = num(); y = num();
+        segs.push({ from, c1, c2, to: [x, y] });
+      }
+    }
+    return segs;
+  };
+  const area = (segs) => segs.reduce((sum, s) => sum + s.from[0] * s.to[1] - s.to[0] * s.from[1], 0);
+  const reverse = (segs) => segs.slice().reverse().map((s) =>
+    (s.c1 ? { from: s.to, c1: s.c2, c2: s.c1, to: s.from } : { from: s.to, to: s.from }));
+  // Все подконтуры по часовой (в координатах экрана площадь > 0).
+  const corners = {};
+  svg.querySelectorAll('[data-corner]').forEach((node) => {
+    const segs = parse(node.getAttribute('d'));
+    corners[node.dataset.corner] = area(segs) > 0 ? segs : reverse(segs);
+  });
+
+  const n = (v) => +v.toFixed(3);
+  const draw = () => {
+    if (!mobile.matches) return;
+    // Дробные размеры: во время раскрытия плашка бывает шириной 310,5,
+    // а clientWidth округлил бы до 311 и сдвинул правый край фигуры.
+    const box = bar.getBoundingClientRect();
+    const w = box.width;
+    const h = box.height;
+    if (!w || !h) return;
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 10;
+    const cw = 1.0765 * rem;
+    const ch = 2.3895 * rem;
+    const chb = 2.3896 * rem;
+    const sx = cw / 10.7646;
+    const parts = [];
+    const corner = (segs, ox, oy, sy) => {
+      const p = ([px, py]) => `${n(ox + px * sx)} ${n(oy + py * sy)}`;
+      parts.push(`M${p(segs[0].from)}`
+        + segs.map((s) => (s.c1 ? `C${p(s.c1)} ${p(s.c2)} ${p(s.to)}` : `L${p(s.to)}`)).join('')
+        + 'Z');
+    };
+    const rect = (x, y, rw, rh) => {
+      if (rw <= 0 || rh <= 0) return;
+      parts.push(`M${n(x)} ${n(y)}H${n(x + rw)}V${n(y + rh)}H${n(x)}Z`);
+    };
+    corner(corners.lt, 0, 0.54, ch / 23.8945);
+    corner(corners.lb, 0, h - 0.54 - chb, chb / 23.8955);
+    corner(corners.rt, w - cw, 0.54, ch / 23.8945);
+    corner(corners.rb, w - cw, h - 0.54 - chb, chb / 23.8955);
+    const side = h - 4.686 * rem;
+    rect(0, (h - side) / 2, cw, side);
+    rect(w - cw, (h - side) / 2, cw, side);
+    rect(1.027 * rem, 0, w - 2.054 * rem, h);
+    out.setAttribute('d', parts.join(''));
+    bar.classList.add('header__bar--shape');
+  };
+
+  draw();
+  new ResizeObserver(draw).observe(bar);
+  mobile.addEventListener('change', draw);
+})();

@@ -30,6 +30,17 @@
   transform: translateY(calc(-100% - var(--space-screen-edge)));
 }
 
+/* Капсула мобильной шапки — одна SVG-фигура, только до 1147. */
+.header__shape {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: var(--color-accent-light);
+}
+
 /* Полоса: уголки, середина и круг под логотипом — одной маской,
    цвет из токена. Уголки встроены в CSS, а не файлами: Safari после
    загрузки каждого файла маски перерисовывал только его участок, и шапка
@@ -236,6 +247,19 @@
     align-items: center;
     gap: 0 var(--space-tight);
     padding: var(--space-header-capsule-pad) var(--space-header-inset);
+  }
+
+  /* Капсула одной векторной фигурой (scripts/global.js, «Капсула шапки»):
+     старый iPhone рисовал слои маски по одному, и плашка появлялась кусками
+     (6 декабря 2026). Маска ниже — запасной вид без скрипта. */
+  .header__bar--shape {
+    background-color: transparent;
+    -webkit-mask: none;
+    mask: none;
+  }
+
+  .header__bar--shape .header__shape {
+    display: block;
   }
 
   /* Капсула и раскрытое меню — одна плашка: уголки, боковины и середина.

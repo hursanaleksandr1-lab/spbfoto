@@ -119,10 +119,9 @@
   let frame = 0;
 
   const measure = () => {
-    const viewport = window.innerHeight;
     const pinHeight = pin.offsetHeight;
-    const top = Math.round((viewport - pinHeight) / 2);
-    section.style.setProperty('--photoshoots-pin-top', `${top}px`);
+    section.style.setProperty('--photoshoots-pin-height', `${pinHeight}px`);
+    const top = parseFloat(getComputedStyle(pin).top) || 0;
     const sectionTop = section.getBoundingClientRect().top + window.scrollY;
     const travel = section.offsetHeight - pinHeight;
     pinStart = sectionTop - top;
@@ -131,7 +130,9 @@
 
   const progress = () => (window.scrollY - pinStart) / segment;
 
-  const render = (u) => {
+  const render = (raw) => {
+    // До закрепления и после него стопка стоит: при подлёте не растёт.
+    const u = Math.min(Math.max(raw, 0), n - 1);
     const reduced = motion.matches;
     const step = reduced ? (p) => (p < 0.5 ? 0 : 1) : backInOut;
     const fly = reduced ? (p) => (p < 0.5 ? 0 : 1) : power4In;
@@ -206,55 +207,48 @@
 })();
 
 // ---------- Сертификат: анимация один раз ----------
-// Аннотация блока certificate: запуск, когда «видео» целиком попало в экран,
-// проигрывается один раз и останавливается на последнем кадре. Это
-// анимированный WebP с одним проходом (решение 6 декабря 2026: у видео фон
-// в Safari светлее плашки). До запуска — первый кадр; файл анимации
-// подгружается заранее, на подлёте, и подменяет кадр, когда готов. При
-// уменьшенном движении — сразу последний кадр.
+// Аннотация блока certificate: запуск, когда видео целиком попало в экран,
+// проигрывается один раз и останавливается на последнем кадре. Видео
+// с прозрачным фоном (решение 6 декабря 2026: анимированный WebP на старом
+// iPhone шёл рывками, обычное видео давало фон не в цвет плашки). До запуска —
+// первый кадр (poster); на подлёте видео начинает грузиться. При уменьшенном
+// движении или если браузер не дал запустить (режим энергосбережения на
+// iPhone) — сразу последний кадр.
 (() => {
-  const images = document.querySelectorAll('img[data-play-once]');
-  if (!images.length) return;
+  const videos = document.querySelectorAll('video[data-play-once]');
+  if (!videos.length) return;
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
+  const showEnd = (video) => {
+    video.poster = video.dataset.playOnceEnd;
+    video.removeAttribute('autoplay');
+  };
   if (motion.matches || !('IntersectionObserver' in window)) {
-    images.forEach((img) => { img.src = img.dataset.playOnceEnd; });
+    videos.forEach(showEnd);
     return;
   }
-
-  const ready = new Map();
-  const preload = (img) => {
-    if (ready.has(img)) return ready.get(img);
-    // Заранее, но в память не декодируем: анимация должна начаться с начала
-    // в момент подмены, а не тогда, когда загрузилась.
-    const promise = fetch(img.dataset.playOnce).then((r) => r.blob()).then((blob) => URL.createObjectURL(blob));
-    ready.set(img, promise);
-    return promise;
-  };
-
   const near = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
       near.unobserve(entry.target);
-      preload(entry.target);
+      entry.target.preload = 'auto';
+      entry.target.load();
     });
   }, { rootMargin: '100% 0px' });
-
   const full = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
-      // Если картинка выше окна, «целиком» — сколько влезает.
+      // Если видео выше окна, «целиком» — сколько влезает.
       const need = Math.min(1, window.innerHeight / entry.boundingClientRect.height) - 0.01;
       if (!entry.isIntersecting || entry.intersectionRatio < need) return;
-      const img = entry.target;
-      full.unobserve(img);
-      preload(img)
-        .then((url) => { img.src = url; })
-        .catch(() => { img.src = img.dataset.playOnceEnd; });
+      const video = entry.target;
+      full.unobserve(video);
+      near.unobserve(video);
+      video.muted = true;
+      const started = video.play();
+      if (started) started.catch(() => showEnd(video));
     });
   }, { threshold: Array.from({ length: 21 }, (_, i) => i / 20).concat(0.99) });
-
-  images.forEach((img) => {
-    near.observe(img);
-    full.observe(img);
+  videos.forEach((video) => {
+    near.observe(video);
+    full.observe(video);
   });
 })();
