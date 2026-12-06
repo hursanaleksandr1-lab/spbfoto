@@ -545,3 +545,79 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   new ResizeObserver(draw).observe(bar);
   mobile.addEventListener('change', draw);
 })();
+
+// ---------- Кнопка «наверх» ----------
+// Появляется после прокрутки на высоту окна, по нажатию плавно ведёт к началу
+// страницы (описание компонента BackToTop). При уменьшенном движении — сразу.
+// Прячется, пока на экране подвал (решение 7 декабря 2026: «Прятать»), чтобы
+// не закрывать его ссылки.
+(() => {
+  const button = document.querySelector('[data-back-to-top]');
+  if (!button) return;
+
+  const footer = document.querySelector('.footer');
+  let footerShown = false;
+  let queued = false;
+  const update = () => {
+    queued = false;
+    button.classList.toggle(
+      'back-to-top--visible',
+      window.scrollY > window.innerHeight && !footerShown
+    );
+  };
+
+  if (footer && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      footerShown = entry.isIntersecting;
+      update();
+    }).observe(footer);
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!queued) { queued = true; requestAnimationFrame(update); }
+  }, { passive: true });
+
+  button.addEventListener('click', (event) => {
+    event.preventDefault();
+    window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+    button.blur();
+  });
+
+  update();
+})();
+
+// ---------- Кнопки на целых пикселях ----------
+// Пунктир кнопки — встроенный SVG; iPhone Safari ставит его на целый пиксель,
+// а заливку на дробный, и при дробной позиции кнопки пунктир съезжает
+// (решение 7 декабря 2026: «если это из за полупикселей, то нужно округлить
+// до целых»). Кнопка сдвигается на остаток до целого пикселя относительным
+// смещением — соседей это не двигает. Пересчёт при смене размера и после
+// загрузки шрифтов; у кнопок в закреплённых блоках позиция в покое.
+(() => {
+  const buttons = [...document.querySelectorAll('.button')];
+  if (!buttons.length) return;
+
+  const snap = () => {
+    buttons.forEach((button) => { button.style.top = ''; button.style.left = ''; });
+    const shifts = buttons.map((button) => {
+      const box = button.getBoundingClientRect();
+      const y = box.top + window.scrollY;
+      const x = box.left + window.scrollX;
+      return [Math.round(y) - y, Math.round(x) - x];
+    });
+    buttons.forEach((button, i) => {
+      const [dy, dx] = shifts[i];
+      if (Math.abs(dy) > 0.01) button.style.top = `${dy.toFixed(3)}px`;
+      if (Math.abs(dx) > 0.01) button.style.left = `${dx.toFixed(3)}px`;
+    });
+  };
+
+  let timer = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(timer);
+    timer = setTimeout(snap, 150);
+  });
+  window.addEventListener('load', snap);
+  if (document.fonts) document.fonts.ready.then(snap);
+  snap();
+})();

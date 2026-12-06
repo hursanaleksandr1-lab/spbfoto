@@ -6,11 +6,11 @@
   <title>Light in the Window — photo studio</title>
   <link rel="preload" href="fonts/lora-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/source-sans-3-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles/global.css?v=2026-12-07d">
-  <link rel="stylesheet" href="styles/components.css?v=2026-12-07d">
-  <link rel="stylesheet" href="styles/page-home.css?v=2026-12-07d">
-  <script src="scripts/global.js?v=2026-12-07d" defer></script>
-  <script src="scripts/page-home.js?v=2026-12-07d" defer></script>
+  <link rel="stylesheet" href="styles/global.css?v=2026-12-07f">
+  <link rel="stylesheet" href="styles/components.css?v=2026-12-07f">
+  <link rel="stylesheet" href="styles/page-home.css?v=2026-12-07f">
+  <script src="scripts/global.js?v=2026-12-07f" defer></script>
+  <script src="scripts/page-home.js?v=2026-12-07f" defer></script>
 </head>
 <body>
   <header class="header" data-header>
@@ -646,5 +646,11 @@
       <a class="footer__bottom-right" href="pages/terms.html">Terms of Use</a>
     </div>
   </footer>
+
+  <!-- Кнопка «наверх» (Figma: BackToTop). Только с 1204, как в макете; в правом
+       нижнем углу экрана, появляется после прокрутки на высоту окна. -->
+  <a class="back-to-top" href="#top" aria-label="Back to top" data-back-to-top>
+    <svg class="back-to-top__icon" viewBox="0 0 14 7" aria-hidden="true"><path d="M0 7L7 0L14 7" /></svg>
+  </a>
 </body>
 </html>

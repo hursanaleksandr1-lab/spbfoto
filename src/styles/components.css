@@ -1122,3 +1122,72 @@
     align-self: stretch;
   }
 }
+
+/* ==========================================================================
+   BackToTop — кнопка «наверх» (Figma: BackToTop, state default · hover).
+   Круг size/button, заливка тёмной кнопки, на наведении светлее; шеврон
+   size/back-to-top-icon-w × -h на space/back-to-top-icon-top от верха, линия 2
+   не уменьшается. Закреплена в правом нижнем углу в space/page от краёв,
+   видна с 1204 (на 1180 / 768 / 360 в макете скрыта). Появление — по
+   прокрутке на высоту окна (скрипт); плавность — моё предложение.
+   ========================================================================== */
+
+.back-to-top {
+  position: fixed;
+  right: var(--space-page);
+  bottom: var(--space-page);
+  z-index: 90;
+  width: var(--size-button);
+  height: var(--size-button);
+  border-radius: 50%;
+  background-color: var(--color-button-dark);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--duration-header) var(--ease-header),
+    visibility 0s linear var(--duration-header),
+    background-color var(--duration-hover) var(--ease-hover);
+}
+
+.back-to-top--visible {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity var(--duration-header) var(--ease-header),
+    visibility 0s,
+    background-color var(--duration-hover) var(--ease-hover);
+}
+
+.back-to-top:focus-visible {
+  background-color: var(--color-button-dark-hover);
+}
+
+@media (hover: hover) {
+  .back-to-top:hover {
+    background-color: var(--color-button-dark-hover);
+  }
+}
+
+.back-to-top__icon {
+  position: absolute;
+  top: var(--space-back-to-top-icon-top);
+  left: calc((var(--size-button) - var(--size-back-to-top-icon-w)) / 2);
+  width: var(--size-back-to-top-icon-w);
+  height: var(--size-back-to-top-icon-h);
+  overflow: visible;
+  fill: none;
+  stroke: var(--color-line-light);
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.back-to-top__icon path {
+  vector-effect: non-scaling-stroke;
+}
+
+@media (max-width: 1203px) {
+  .back-to-top {
+    display: none;
+  }
+}
