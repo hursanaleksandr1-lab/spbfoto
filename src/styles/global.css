@@ -86,6 +86,9 @@
   --color-button-light: #fffef1;
   --color-button-light-hover: #ffffff;
   --color-status-error: #ff3b30;
+  --color-overlay-dark: #000000;
+  --color-overlay-dark-39: rgb(0 0 0 / 0.39);
+  --color-overlay-dark-70: rgb(0 0 0 / 0.7);
 
   /* 1204 и шире: значения 1920 / 1440, между ними масштаб */
   --space-10: round(1rem, 1px);

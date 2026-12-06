@@ -405,7 +405,7 @@
 }
 
 /* ==========================================================================
-   Button — кнопка (Figma: Button). Пока только светлая (в подвале).
+   Button — кнопка (Figma: Button): светлая (подвал) и тёмная (первый экран).
    Пунктир 5/3 внутри, отбит на 1 от края; на наведении заливка светлеет,
    пунктир сливается у курсора (data-dash-follow, как у Book в шапке).
    ========================================================================== */
@@ -428,9 +428,19 @@
   color: var(--color-text-dark);
 }
 
+.button--dark {
+  --button-line: var(--color-line-light);
+  background-color: var(--color-button-dark);
+  color: var(--color-text-light);
+}
+
 @media (hover: hover) {
   .button--light:hover {
     background-color: var(--color-button-light-hover);
+  }
+
+  .button--dark:hover {
+    background-color: var(--color-button-dark-hover);
   }
 
   .button:not(.dash-follow):hover .button__border rect {

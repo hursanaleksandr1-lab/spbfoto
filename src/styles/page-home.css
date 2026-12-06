@@ -1,72 +1,160 @@
 /* page-home.css — блоки главной. */
 
-/* ---------- Временный образец каркаса ----------
-   Проверка шрифтов, масштаба и цвета на всех ширинах.
-   Удаляется вместе с разметкой, когда появится первый блок. */
+/* ==========================================================================
+   Hero — первый экран (Figma: hero на home-1920 / 1440 / 1180 / 768 / 360)
+   Высота — высота окна (аннотация макета: 100svh), не меньше содержимого.
+   Сейчас фото; потом в .hero__media встанет видео, фото станет его poster.
+   При прокрутке фото отстаёт (0,2 скорости) и гаснет в чёрный
+   (решение 6 декабря 2026, пример chapitreresidentiel.com) —
+   scripts/page-home.js.
+   ========================================================================== */
 
-.specimen {
+.hero {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
-  gap: var(--space-title);
-  padding: var(--space-block) var(--space-page);
+  align-items: center;
+  min-height: 100svh;
+  padding-top: var(--space-hero-top);
+  overflow: clip;
+  background-color: var(--color-overlay-dark);
+  color: var(--color-text-light);
+  text-align: center;
 }
 
-.specimen__range::before {
-  content: "1920 и шире · макет 1920";
+.hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  will-change: transform, opacity;
 }
 
-@media (max-width: 1919px) {
-  .specimen__range::before { content: "1440–1919 · масштаб от 1920 к 1440"; }
-}
-@media (max-width: 1439px) {
-  .specimen__range::before { content: "1204–1439 · значения 1440"; }
-}
-@media (max-width: 1203px) {
-  .specimen__range::before { content: "820–1203 · планшет, макет 1180"; }
-}
-@media (max-width: 819px) {
-  .specimen__range::before { content: "744–819 · планшет, макет 768"; }
-}
-@media (max-width: 743px) {
-  .specimen__range::before { content: "до 743 · мобильный, макет 360"; }
+.hero__image {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
 }
 
-.specimen__list {
+/* Постоянное затемнение фото, под текстом. */
+.hero__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-overlay-dark-39);
+}
+
+.hero__content {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-title-text);
+  width: 100%;
+  padding-inline: var(--space-page);
+}
+
+.hero__lead {
   display: flex;
   flex-direction: column;
-  gap: var(--space-group);
+  align-items: center;
+  gap: var(--space-button);
+  width: 100%;
 }
 
-.specimen__row {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-text);
+/* Ширина кнопки в макете задана числом: 394 при 1920 (296 при 1440),
+   330 на планшете, на всю ширину на мобильном. */
+.hero__button {
+  width: round(39.4rem, 1px);
 }
 
-.specimen__name {
-  color: var(--color-text-dark-60);
-}
+/* Зона стрелки: высотой как верхнее поле под шапкой, стрелка у низа. */
+.hero__scroll {
+  --hint-width: 4.4rem;
 
-.specimen__colors {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-card-gap);
-}
-
-.specimen__swatch {
   display: flex;
   align-items: flex-end;
-  width: var(--size-room-plate-w);
-  aspect-ratio: 1;
-  padding: var(--space-tight);
-  border: 1px solid var(--color-line-dark-30);
-  border-radius: var(--radius-photo);
-  background-color: var(--swatch);
-  color: var(--color-text-dark);
+  justify-content: center;
+  width: 100%;
+  height: var(--space-hero-top);
+  padding-bottom: var(--space-screen-edge);
 }
 
-.specimen__swatch span {
-  padding: var(--space-tight);
-  border-radius: var(--radius-panel);
-  background-color: var(--color-background-page);
+/* Стрелка — ссылка к следующему блоку (6 декабря 2026). Зона нажатия шире
+   самой стрелки: поля вокруг неё, сама стрелка стоит там же, где в макете. */
+.hero__scroll-link {
+  --hint-pad: 1.2rem;
+
+  display: block;
+  margin: calc(var(--hint-pad) * -1);
+  padding: var(--hint-pad);
+  border-radius: 999px;
+}
+
+/* Наведение: стрелка плавно уходит вниз и возвращается, пока курсор на ней.
+   Значения — моё предложение, в токенах движения их нет. */
+@media (hover: hover) {
+  .hero__scroll-link:hover .hero__scroll-hint {
+    animation: hero-hint-nudge 1.2s ease-in-out infinite;
+  }
+}
+
+.hero__scroll-link:focus-visible {
+  outline: 1px solid var(--color-line-light);
+  outline-offset: -2px;
+}
+
+@keyframes hero-hint-nudge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(calc(var(--hint-width) * 0.2)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__scroll-link:hover .hero__scroll-hint {
+    animation: none;
+  }
+}
+
+/* SVG стрелки чуть шире её рамки в макете (46 × 16 при рамке 44 × 14). */
+.hero__scroll-hint {
+  width: calc(var(--hint-width) * 46 / 44);
+  max-width: none;
+  height: auto;
+  margin-bottom: calc(var(--hint-width) * -1 / 44);
+}
+
+/* ---------- планшет: 1203 и уже ---------- */
+@media (max-width: 1203px) {
+  .hero__button {
+    width: 33rem;
+  }
+
+  .hero__scroll {
+    --hint-width: 2.5rem;
+  }
+}
+
+/* ---------- мобильный: 743 и уже — текст внизу ---------- */
+@media (max-width: 743px) {
+  .hero {
+    justify-content: flex-end;
+    gap: var(--space-button);
+    padding-top: 0;
+  }
+
+  .hero__content {
+    flex: none;
+  }
+
+  .hero__button {
+    width: 100%;
+  }
+
+  .hero__scroll {
+    height: auto;
+    padding-top: var(--space-text);
+  }
 }
