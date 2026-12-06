@@ -263,3 +263,31 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     rebuild();
   });
 })();
+
+// ---------- Отрисовка орнаментов подвала ----------
+// Орнамент рисуется из точки, когда подвал целиком появился на экране
+// (описание компонента Footer; прототип prototypes/ornament-variant-1-draw.html).
+// Один раз за загрузку страницы. При уменьшенном движении — сразу нарисован.
+(() => {
+  const ornaments = document.querySelectorAll('[data-ornament-draw]');
+  const footer = document.querySelector('.footer');
+  if (!ornaments.length || !footer || reducedMotion.matches || !('IntersectionObserver' in window)) return;
+
+  ornaments.forEach((svg) => svg.classList.add('ornament--waiting'));
+
+  const draw = () => ornaments.forEach((svg) => {
+    svg.classList.remove('ornament--waiting');
+    svg.classList.add('ornament--drawing');
+  });
+
+  // «Целиком на экране»: если подвал выше окна, хватает той доли, что влезает.
+  const ratio = () => Math.min(0.99, window.innerHeight / footer.offsetHeight);
+  const observer = new IntersectionObserver((entries) => {
+    if (entries.some((entry) => entry.intersectionRatio >= ratio())) {
+      observer.disconnect();
+      draw();
+    }
+  }, { threshold: Array.from({ length: 21 }, (_, i) => i / 20).concat(ratio()) });
+
+  observer.observe(footer);
+})();

@@ -403,3 +403,355 @@
     transition: none;
   }
 }
+
+/* ==========================================================================
+   Button — кнопка (Figma: Button). Пока только светлая (в подвале).
+   Пунктир 5/3 внутри, отбит на 1 от края; на наведении заливка светлеет,
+   пунктир сливается у курсора (data-dash-follow, как у Book в шапке).
+   ========================================================================== */
+
+.button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--size-button);
+  padding-inline: var(--space-40);
+  border-radius: var(--radius-button);
+  white-space: nowrap;
+  transition: background-color var(--duration-hover) var(--ease-hover);
+}
+
+.button--light {
+  --button-line: var(--color-line-dark);
+  background-color: var(--color-button-light);
+  color: var(--color-text-dark);
+}
+
+@media (hover: hover) {
+  .button--light:hover {
+    background-color: var(--color-button-light-hover);
+  }
+
+  .button:not(.dash-follow):hover .button__border rect {
+    stroke-dasharray: none;
+  }
+}
+
+.button__border {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.button__border path {
+  fill: none;
+  stroke: var(--button-line);
+  stroke-width: 1px;
+  stroke-linecap: butt;
+}
+
+.dash-follow .button__border rect {
+  display: none;
+}
+
+.button__border rect {
+  x: 1.5px;
+  y: 1.5px;
+  width: calc(100% - 3px);
+  height: calc(100% - 3px);
+  rx: calc(var(--size-button) / 2 - 1.5px);
+  ry: calc(var(--size-button) / 2 - 1.5px);
+  fill: none;
+  stroke: var(--button-line);
+  stroke-width: 1px;
+  stroke-dasharray: 5 3;
+}
+
+/* ==========================================================================
+   SocialIcon — иконка соцсети (Figma: SocialIcon). Кружок с вырезанным
+   знаком: форма из SVG макета маской, цвет из токена. На наведении меняется
+   цвет кружка, как у Button.
+   ========================================================================== */
+
+.social-icon {
+  display: block;
+  width: var(--size-social-icon);
+  height: var(--size-social-icon);
+  mask: var(--social-icon) center / 100% 100% no-repeat;
+  transition: background-color var(--duration-hover) var(--ease-hover);
+}
+
+.social-icon--light { background-color: var(--color-button-light); }
+.social-icon--telegram { --social-icon: url("../images/social/telegram.svg"); }
+.social-icon--whatsapp { --social-icon: url("../images/social/whatsapp.svg"); }
+.social-icon--vk { --social-icon: url("../images/social/vk.svg"); }
+
+@media (hover: hover) {
+  .social-icon--light:hover {
+    background-color: var(--color-button-light-hover);
+  }
+}
+
+/* ==========================================================================
+   Logo wordmark — текстовый логотип (Figma: Logo variant=wordmark)
+   ========================================================================== */
+
+.logo-wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--size-logo-gap-bottom);
+  color: var(--color-text-light);
+  white-space: nowrap;
+}
+
+.logo-wordmark__top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--size-logo-gap-top);
+}
+
+/* ==========================================================================
+   Footer — сквозной подвал (Figma: Footer, ui kit)
+   desktop  — 1204 и шире
+   tablet   — 744–1203 (макеты 768 и 1180); с 1148 меню дальше от логотипа
+   mobile   — 743 и уже
+   ========================================================================== */
+
+.menu-item--light {
+  color: var(--color-text-light);
+}
+
+@media (hover: hover) {
+  .footer__nav:has(.menu-item:hover) .menu-item:not(:hover) {
+    color: var(--color-text-light-60);
+  }
+}
+
+.footer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-footer-gap);
+  padding: var(--space-footer-top) var(--space-page) var(--space-footer-bottom);
+  overflow: clip;
+  background-color: var(--color-background-footer);
+  color: var(--color-text-light);
+}
+
+/* Орнаменты в верхних углах; правый — тот же рисунок, отражённый. */
+.footer__ornaments {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-page) var(--space-page) 0;
+  pointer-events: none;
+}
+
+.ornament {
+  width: var(--size-ornament);
+  height: var(--size-ornament);
+  max-width: none;
+  overflow: visible;
+}
+
+.ornament__line {
+  fill: none;
+  stroke: var(--color-line-light);
+  stroke-width: 1;
+}
+
+/* Отрисовка из точки (прототип prototypes/ornament-variant-1-draw.html):
+   каждая линия растёт от развилки, со своей длительностью и задержкой
+   (--len, --dur, --delay на линии), всего 1,71 с. Скрипт прячет линии,
+   когда подвал ещё не на экране, и запускает рост, когда он виден целиком.
+   Без скрипта и при уменьшенном движении орнамент просто нарисован.
+   Большой зазор в пунктире и запас смещения — иначе до старта видна точка
+   колпачка линии. */
+.ornament--waiting .ornament__line,
+.ornament--drawing .ornament__line {
+  stroke-dasharray: var(--len) 9999;
+  stroke-dashoffset: calc(var(--len) + 2);
+}
+
+.ornament--waiting .ornament__line--reverse,
+.ornament--drawing .ornament__line--reverse {
+  stroke-dashoffset: calc((var(--len) + 2) * -1);
+}
+
+.ornament--drawing .ornament__line {
+  animation: ornament-draw var(--dur) linear var(--delay) forwards;
+}
+
+@keyframes ornament-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+.ornament--right {
+  transform: scaleX(-1);
+}
+
+.footer__main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-40);
+}
+
+.footer__top {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-150);
+}
+
+.footer__nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-15);
+  width: var(--size-footer-nav-width);
+}
+
+.footer__button {
+  width: var(--size-footer-button-width);
+}
+
+.footer__reach {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-30);
+}
+
+.footer__contacts {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-15);
+  font-style: normal;
+}
+
+.footer__social {
+  display: flex;
+  gap: var(--space-15);
+}
+
+.footer__bottom {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  width: 100%;
+  color: var(--color-text-light-60);
+  white-space: nowrap;
+}
+
+/* Обрезка по буквам — на самих строках: у сетки своей строки текста нет. */
+.footer__bottom > * {
+  text-box: trim-both cap alphabetic;
+}
+
+.footer__bottom-left { justify-self: start; }
+.footer__bottom-right { justify-self: end; }
+
+/* Юридические ссылки: на наведении приглушение снимается (6 декабря 2026). */
+.footer__bottom a {
+  transition: color var(--duration-hover) var(--ease-hover);
+}
+
+@media (hover: hover) {
+  .footer__bottom a:hover {
+    color: var(--color-text-light);
+  }
+}
+
+:where(.footer) a:focus-visible {
+  outline: 1px solid var(--color-line-light);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* ---------- tablet: 1203 и уже ---------- */
+@media (max-width: 1203px) {
+  .footer__top { gap: var(--space-80); }
+  .footer__nav { gap: var(--space-link-row); }
+  .footer__contacts { gap: var(--space-text); }
+}
+
+/* На широком планшете меню отстоит от логотипа на space/150. */
+@media (min-width: 1148px) and (max-width: 1203px) {
+  .footer__top { gap: var(--space-150); }
+}
+
+/* ---------- mobile: 743 и уже ---------- */
+@media (max-width: 743px) {
+  .footer__main {
+    width: 100%;
+    gap: var(--space-group);
+  }
+
+  /* Логотип над меню, меню в две колонки. */
+  .footer__top {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "logo logo"
+      "rooms pages";
+    width: 100%;
+    gap: calc(var(--space-group) + var(--space-tight)) 0;
+  }
+
+  .footer__logo { grid-area: logo; justify-self: center; }
+  .footer__nav-rooms { grid-area: rooms; }
+  .footer__nav-pages { grid-area: pages; }
+
+  .footer__nav {
+    width: auto;
+  }
+
+  /* Пункты меню и контакты на мобильном набраны text/body-l. */
+  .footer__link,
+  .footer__contact {
+    font-size: var(--font-body-l);
+    text-wrap: pretty;
+  }
+
+  .footer__button {
+    width: 100%;
+  }
+
+  .footer__social {
+    gap: var(--space-tight);
+  }
+
+  /* Копирайт сверху по центру, юридические ссылки рядом под ним. */
+  .footer__bottom {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "center center"
+      "left right";
+    row-gap: var(--space-20);
+  }
+
+  .footer__bottom-center { grid-area: center; justify-self: center; }
+  .footer__bottom-left { grid-area: left; }
+  .footer__bottom-right { grid-area: right; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .social-icon,
+  .footer__bottom a {
+    transition: none;
+  }
+}
