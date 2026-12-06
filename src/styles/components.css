@@ -459,6 +459,14 @@
   pointer-events: none;
 }
 
+/* Safari на iPhone округляет позицию встроенного SVG до целого пикселя, а
+   заливку кнопки рисует на дробной — пунктир съезжал к краю (6 декабря 2026).
+   Отдельный слой: SVG стоит в его начале, округлять нечего. */
+.button__border,
+.header-button__border {
+  will-change: transform;
+}
+
 .button__border path {
   fill: none;
   stroke: var(--button-line);

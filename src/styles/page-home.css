@@ -512,6 +512,13 @@
   opacity: 1;
 }
 
+/* Описание всегда в две строки, по точке (решение 6 декабря 2026): разрыв
+   на всех ширинах, внутри строк не переносим. Длинная строка на телефоне
+   ~273 px, влезает и в 320. */
+.photoshoots__description {
+  white-space: nowrap;
+}
+
 .photoshoots__heading {
   display: flex;
   flex-direction: column;
@@ -581,10 +588,6 @@
 
   .photoshoots__stack {
     width: 100%;
-  }
-
-  .photoshoots__break {
-    display: none;
   }
 
   .photoshoots__button {
