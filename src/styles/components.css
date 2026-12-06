@@ -450,6 +450,7 @@
 
 .button {
   position: relative;
+  isolation: isolate;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -457,37 +458,41 @@
   padding-inline: var(--space-40);
   border-radius: var(--radius-button);
   white-space: nowrap;
-  transition: background-color var(--duration-hover) var(--ease-hover);
 }
 
 .button--light {
   --button-line: var(--color-line-dark);
-  background-color: var(--color-button-light);
+  --button-fill: var(--color-button-light);
   color: var(--color-text-dark);
 }
 
 .button--dark {
   --button-line: var(--color-line-light);
-  background-color: var(--color-button-dark);
+  --button-fill: var(--color-button-dark);
   color: var(--color-text-light);
 }
 
 @media (hover: hover) {
   .button--light:hover {
-    background-color: var(--color-button-light-hover);
+    --button-fill: var(--color-button-light-hover);
   }
 
   .button--dark:hover {
-    background-color: var(--color-button-dark-hover);
+    --button-fill: var(--color-button-dark-hover);
   }
 
-  .button:not(.dash-follow):hover .button__border rect {
+  .button:not(.dash-follow):hover .button__dash {
     stroke-dasharray: none;
   }
 }
 
+/* Заливка и пунктир рисуются одним SVG под текстом: iPhone Safari ставит
+   встроенный SVG на свою сетку пикселей, и пунктир съезжал относительно
+   заливки кнопки, нарисованной фоном (решение 7 декабря 2026). В одном SVG
+   они сдвигаются только вместе. */
 .button__border {
   position: absolute;
+  z-index: -1;
   inset: 0;
   width: 100%;
   height: 100%;
@@ -510,11 +515,20 @@
   stroke-linecap: butt;
 }
 
-.dash-follow .button__border rect {
+.button__fill {
+  width: 100%;
+  height: 100%;
+  rx: calc(var(--size-button) / 2);
+  ry: calc(var(--size-button) / 2);
+  fill: var(--button-fill);
+  transition: fill var(--duration-hover) var(--ease-hover);
+}
+
+.dash-follow .button__dash {
   display: none;
 }
 
-.button__border rect {
+.button__dash {
   x: 1.5px;
   y: 1.5px;
   width: calc(100% - 3px);
