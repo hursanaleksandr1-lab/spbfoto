@@ -765,3 +765,47 @@
     transition: none;
   }
 }
+
+/* ==========================================================================
+   RoomPlate — плашка с названием зала (Figma: RoomPlate).
+   Форма — прямоугольник с полукруглыми выступами по бокам, маской;
+   размер — токены size/room-plate-w / -h (220 × 50, на 1203 и уже 132 × 30).
+   ========================================================================== */
+
+.room-plate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-room-plate-w);
+  height: var(--size-room-plate-h);
+  background-color: var(--color-accent-light);
+  color: var(--color-text-dark);
+  -webkit-mask: url("../images/rooms/room-plate.svg") center / 100% 100% no-repeat;
+  mask: url("../images/rooms/room-plate.svg") center / 100% 100% no-repeat;
+}
+
+.room-plate__label {
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   InlineLink — подчёркнутая ссылка со стрелкой-завитком (Figma: InlineLink,
+   CurlArrow 36,5 × 12,6, линия 1). Состояний в макете нет.
+   ========================================================================== */
+
+.inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-tight);
+  color: var(--color-text-dark);
+}
+
+.curl-arrow {
+  /* Контур стрелки из Figma (CurlArrow 37 × 13, линия 1 с наконечником),
+     рисунок 39 × 14 выходит за рамку компонента на ширину линии. */
+  width: 3.9rem;
+  height: auto;
+  margin-right: -0.2rem;
+  overflow: visible;
+  fill: var(--color-line-dark);
+}

@@ -6,11 +6,11 @@
   <title>Light in the Window — photo studio</title>
   <link rel="preload" href="fonts/lora-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/source-sans-3-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles/global.css?v=2026-12-06b">
-  <link rel="stylesheet" href="styles/components.css?v=2026-12-06b">
-  <link rel="stylesheet" href="styles/page-home.css?v=2026-12-06b">
-  <script src="scripts/global.js?v=2026-12-06b" defer></script>
-  <script src="scripts/page-home.js?v=2026-12-06b" defer></script>
+  <link rel="stylesheet" href="styles/global.css?v=2026-12-06c">
+  <link rel="stylesheet" href="styles/components.css?v=2026-12-06c">
+  <link rel="stylesheet" href="styles/page-home.css?v=2026-12-06c">
+  <script src="scripts/global.js?v=2026-12-06c" defer></script>
+  <script src="scripts/page-home.js?v=2026-12-06c" defer></script>
 </head>
 <body>
   <header class="header" data-header>
@@ -75,6 +75,143 @@
           <img class="hero__scroll-hint" src="images/hero/scroll-hint.svg" alt="" width="46" height="16">
         </a>
       </div>
+    </section>
+
+    <!-- Залы (Figma: rooms, RoomTile). Изнанка — только при наведении курсором и на ширине от 1204;
+         без наведения карточка сразу ведёт на страницу зала (решение 6 декабря 2026). -->
+    <section class="rooms" id="rooms" aria-labelledby="rooms-title">
+      <svg class="rooms__defs" aria-hidden="true" focusable="false">
+        <defs>
+          <path id="curl-arrow" d="M0.415047 12.6518C0.142919 12.6987 -0.0396485 12.9574 0.00726995 13.2295C0.0541884 13.5016 0.312826 13.6842 0.584953 13.6373L0.5 13.1445L0.415047 12.6518ZM16 3.64453L16.495 3.71525L16 3.64453ZM0.5 13.1445L0.584953 13.6373C3.03509 13.2148 6.75916 12.2279 9.98446 10.6301C11.5975 9.83097 13.1065 8.86901 14.2698 7.73177C15.4342 6.59355 16.2747 5.25693 16.495 3.71525L16 3.64453L15.505 3.57382C15.3253 4.83214 14.6325 5.97885 13.5708 7.01668C12.5081 8.05548 11.0983 8.96227 9.54054 9.734C6.42418 11.2779 2.79825 12.2409 0.415047 12.6518L0.5 13.1445ZM16 3.64453L16.495 3.71525C16.6273 2.78925 16.5709 2.02225 16.32 1.41965C16.0618 0.799715 15.6111 0.388488 15.0423 0.175832C13.9601 -0.22876 12.5321 0.109359 11.2223 0.733908C9.88279 1.37264 8.53074 2.37455 7.53889 3.50042C6.56376 4.6073 5.85302 5.9321 6.00347 7.2033L6.5 7.14454L6.99653 7.08577C6.89698 6.24455 7.37374 5.20065 8.28924 4.16146C9.18801 3.14124 10.4297 2.21971 11.6527 1.63654C12.9054 1.0392 14.0086 0.856969 14.6921 1.11251C15.0061 1.22991 15.2468 1.44387 15.3968 1.8041C15.5541 2.18167 15.6227 2.74982 15.505 3.57382L16 3.64453ZM6.5 7.14454L6.00347 7.2033C6.09342 7.96338 6.66489 8.54094 7.39646 8.96337C8.14016 9.39281 9.14849 9.72297 10.3245 9.95638C12.6826 10.4244 15.829 10.5253 19.1787 10.1635C25.8492 9.44293 33.5307 6.86172 37.4069 1.43515L37 1.14453L36.5931 0.853912C32.9693 5.92734 25.6508 8.45855 19.0713 9.16923C15.796 9.52302 12.7549 9.41921 10.5192 8.97551C9.39839 8.75307 8.50828 8.45063 7.89651 8.09738C7.27261 7.73711 7.03158 7.3819 6.99653 7.08577L6.5 7.14454ZM37.4932 1.06233C37.4478 0.789947 37.1902 0.605937 36.9178 0.651334L32.479 1.39113C32.2066 1.43653 32.0226 1.69414 32.068 1.96653C32.1134 2.23891 32.371 2.42292 32.6434 2.37752L36.589 1.71993L37.2466 5.6655C37.292 5.93789 37.5496 6.1219 37.822 6.0765C38.0944 6.0311 38.2784 5.77349 38.233 5.5011L37.4932 1.06233Z" />
+      <path vector-effect="non-scaling-stroke" id="room-tile-line-victorian" transform="translate(20 20)" d="M354.774 0H45.2261V8C45.2261 28.4345 28.6607 45 8.22613 45H0V801H8.22612C28.6607 801 45.2261 817.565 45.2261 838V846H354.774V838C354.774 817.565 371.339 801 391.774 801H400V45H391.774C371.339 45 354.774 28.4345 354.774 8V0Z" />
+          <path vector-effect="non-scaling-stroke" id="room-tile-line-provence" transform="translate(20 20)" d="M400 200C400 89.5431 310.457 0 200 0C89.5431 0 0 89.5431 0 200V646C0 756.457 89.5431 846 200 846C310.457 846 400 756.457 400 646V200Z" />
+          <path vector-effect="non-scaling-stroke" id="room-tile-line-library" transform="translate(20 20)" d="M200 0C241.11 0 277.156 21.7485 297.237 54.4629L303.092 64H371C387.016 64 400 76.9837 400 93V753C400 769.016 387.016 782 371 782H303.092L297.237 791.537C277.156 824.252 241.11 846 200 846C158.89 846 122.844 824.252 102.763 791.537L96.9082 782H29C12.9838 782 0 769.016 0 753V93C0 76.9837 12.9838 64 29 64H96.9082L102.763 54.4629C122.844 21.7485 158.89 0 200 0Z" />
+          <path vector-effect="non-scaling-stroke" id="room-tile-line-cyclorama" transform="translate(20 20)" d="M257 846C335.977 846 400 781.977 400 703V0H143C64.0233 0 0 64.0233 0 143V846H257Z" />
+        </defs>
+      </svg>
+      <h2 class="rooms__title text-h2" id="rooms-title">Our rooms</h2>
+      <ul class="rooms__cards">
+        <li class="rooms__item">
+          <a class="room-tile room-tile--victorian" href="#">
+            <span class="room-tile__body">
+              <span class="room-tile__front">
+                <img class="room-tile__photo" src="images/rooms/victorian-440.jpg" srcset="images/rooms/victorian-440.jpg 440w, images/rooms/victorian-880.jpg 880w" sizes="(max-width: 743px) 50vw, 25vw" alt="" width="440" height="886" loading="lazy" decoding="async">
+                <svg class="room-tile__frame-line" viewBox="0 0 440 886" preserveAspectRatio="none" aria-hidden="true"><use href="#room-tile-line-victorian" /></svg>
+                <span class="room-tile__plate room-plate"><span class="room-plate__label text-h4">Victorian</span></span>
+              </span>
+              <span class="room-tile__back">
+                <svg class="room-tile__frame-line" viewBox="0 0 440 886" preserveAspectRatio="none" aria-hidden="true"><use href="#room-tile-line-victorian" /></svg>
+                <span class="room-tile__content">
+                  <span class="room-tile__header">
+                    <span class="room-tile__title">
+                      <span class="room-tile__name text-h4" aria-hidden="true">Victorian</span>
+                      <span class="room-tile__specs text-body-s">48 m² · ceiling 2.5 m</span>
+                    </span>
+                    <span class="room-tile__price text-body-s">from €50/hour</span>
+                  </span>
+                  <span class="room-tile__description text-body-s">Heavy light through lace, deep shadow, gold in the corners. Velvet and dark wood hold you the way a gilded frame holds a painting, posture finds itself, even an accidental gesture looks deliberate. The shots come out like painted portraits, their color and depth coming from the room itself, not from editing.</span>
+                </span>
+                <span class="room-tile__link-slot">
+                  <span class="inline-link">
+                    <span class="inline-link__label text-link-inline">View room</span>
+                    <svg class="inline-link__arrow curl-arrow" viewBox="0 0 39 14" aria-hidden="true"><use href="#curl-arrow" /></svg>
+                  </span>
+                </span>
+              </span>
+            </span>
+          </a>
+        </li>
+        <li class="rooms__item">
+          <a class="room-tile room-tile--provence" href="#">
+            <span class="room-tile__body">
+              <span class="room-tile__front">
+                <img class="room-tile__photo" src="images/rooms/provence-440.jpg" srcset="images/rooms/provence-440.jpg 440w, images/rooms/provence-880.jpg 880w" sizes="(max-width: 743px) 50vw, 25vw" alt="" width="440" height="886" loading="lazy" decoding="async">
+                <svg class="room-tile__frame-line" viewBox="0 0 440 886" preserveAspectRatio="none" aria-hidden="true"><use href="#room-tile-line-provence" /></svg>
+                <span class="room-tile__plate room-plate"><span class="room-plate__label text-h4">Provence</span></span>
+              </span>
+              <span class="room-tile__back">
+                <svg class="room-tile__frame-line" viewBox="0 0 440 886" preserveAspectRatio="none" aria-hidden="true"><use href="#room-tile-line-provence" /></svg>
+                <span class="room-tile__content">
+                  <span class="room-tile__header">
+                    <span class="room-tile__title">
+                      <span class="room-tile__name text-h4" aria-hidden="true">Provence</span>
+                      <span class="room-tile__specs text-body-s">42 m² · ceiling 3.5 m</span>
+                    </span>
+                    <span class="room-tile__price text-body-s">from €50/hour</span>
+                  </span>
+                  <span class="room-tile__description text-body-s">Everything here is pink and cream, and that color comes back onto faces, looking tired takes real effort. The room sets the mood on its own, people start smiling before anyone asks. The shots come out light and festive, like someone's dressed-up day, not a session.</span>
+                </span>
+                <span class="room-tile__link-slot">
+                  <span class="inline-link">
+                    <span class="inline-link__label text-link-inline">View room</span>
+                    <svg class="inline-link__arrow curl-arrow" viewBox="0 0 39 14" aria-hidden="true"><use href="#curl-arrow" /></svg>
+                  </span>
+                </span>
+              </span>
+            </span>
+          </a>
+        </li>
+        <li class="rooms__item">
+          <a class="room-tile room-tile--library" href="#">
+            <span class="room-tile__body">
+              <span class="room-tile__front">
+                <img class="room-tile__photo" src="images/rooms/library-440.jpg" srcset="images/rooms/library-440.jpg 440w, images/rooms/library-880.jpg 880w" sizes="(max-width: 743px) 50vw, 25vw" alt="" width="440" height="886" loading="lazy" decoding="async">
+                <svg class="room-tile__frame-line" viewBox="0 0 440 886" preserveAspectRatio="none" aria-hidden="true"><use href="#room-tile-line-library" /></svg>
+                <span class="room-tile__plate room-plate"><span class="room-plate__label text-h4">Library</span></span>
+              </span>
+              <span class="room-tile__back">
+                <svg class="room-tile__frame-line" viewBox="0 0 440 886" preserveAspectRatio="none" aria-hidden="true"><use href="#room-tile-line-library" /></svg>
+                <span class="room-tile__content">
+                  <span class="room-tile__header">
+                    <span class="room-tile__title">
+                      <span class="room-tile__name text-h4" aria-hidden="true">Library</span>
+                      <span class="room-tile__specs text-body-s">60 m² · ceiling 2.5 m</span>
+                    </span>
+                    <span class="room-tile__price text-body-s">from €50/hour</span>
+                  </span>
+                  <span class="room-tile__description text-body-s">Low afternoon light, ivy over the shelves, spines in every colour. The room gives you something to do, a book, a globe to turn, so nobody worries about their hands. The shots come out warm and unhurried, like someone caught mid-moment, not posed.</span>
+                </span>
+                <span class="room-tile__link-slot">
+                  <span class="inline-link">
+                    <span class="inline-link__label text-link-inline">View room</span>
+                    <svg class="inline-link__arrow curl-arrow" viewBox="0 0 39 14" aria-hidden="true"><use href="#curl-arrow" /></svg>
+                  </span>
+                </span>
+              </span>
+            </span>
+          </a>
+        </li>
+        <li class="rooms__item">
+          <a class="room-tile room-tile--cyclorama" href="#">
+            <span class="room-tile__body">
+              <span class="room-tile__front">
+                <img class="room-tile__photo" src="images/rooms/cyclorama-440.jpg" srcset="images/rooms/cyclorama-440.jpg 440w, images/rooms/cyclorama-880.jpg 880w" sizes="(max-width: 743px) 50vw, 25vw" alt="" width="440" height="886" loading="lazy" decoding="async">
+                <svg class="room-tile__frame-line" viewBox="0 0 440 886" preserveAspectRatio="none" aria-hidden="true"><use href="#room-tile-line-cyclorama" /></svg>
+                <span class="room-tile__plate room-plate"><span class="room-plate__label text-h4">Cyclorama</span></span>
+              </span>
+              <span class="room-tile__back">
+                <svg class="room-tile__frame-line" viewBox="0 0 440 886" preserveAspectRatio="none" aria-hidden="true"><use href="#room-tile-line-cyclorama" /></svg>
+                <span class="room-tile__content">
+                  <span class="room-tile__header">
+                    <span class="room-tile__title">
+                      <span class="room-tile__name text-h4" aria-hidden="true">Cyclorama</span>
+                      <span class="room-tile__specs text-body-s">70 m² · ceiling 3.5 m</span>
+                    </span>
+                    <span class="room-tile__price text-body-s">from €40/hour</span>
+                  </span>
+                  <span class="room-tile__description text-body-s">A seamless white background with no corners and no joins: light falls evenly, and the shadow doesn't break at the bend. Nothing in the frame competes with the person — not the furniture, not the color of the walls. Paper and fabric backdrops are free.</span>
+                </span>
+                <span class="room-tile__link-slot">
+                  <span class="inline-link">
+                    <span class="inline-link__label text-link-inline">View room</span>
+                    <svg class="inline-link__arrow curl-arrow" viewBox="0 0 39 14" aria-hidden="true"><use href="#curl-arrow" /></svg>
+                  </span>
+                </span>
+              </span>
+            </span>
+          </a>
+        </li>
+      </ul>
     </section>
 
   </main>

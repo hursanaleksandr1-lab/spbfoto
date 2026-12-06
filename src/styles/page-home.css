@@ -158,3 +158,199 @@
     padding-top: var(--space-text);
   }
 }
+
+/* ==========================================================================
+   Rooms — «Our rooms» (Figma: rooms на home-1920 / 1440 / 1180 / 768 / 360)
+   Заголовок по центру, под ним четыре RoomTile: в ряд до 744, на мобильном
+   2 × 2. Колонки заданы явно: на 744–767 четыре карточки по 160 упирались
+   бы в size/room-tile-min и ряд рассыпался бы на 3 + 1.
+   ========================================================================== */
+
+.rooms {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-title);
+  padding-inline: var(--space-page);
+  background-color: var(--color-background-page);
+}
+
+.rooms__defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.rooms__cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-card-gap);
+  width: 100%;
+  /* Сверх 1920 ряд не растёт (tokens.md, «Резиновая вёрстка»): ширина ряда
+     как в кадре 1920, 192rem минус поля страницы. */
+  max-width: calc(192rem - 2 * var(--space-page));
+  /* На 1440 ряд в макете отбит на 2 / 1 px — округление ширины карточек. */
+  padding-inline: var(--space-card-row-rounding-start) var(--space-card-row-rounding-end);
+}
+
+@media (max-width: 743px) {
+  .rooms__cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================================================
+   RoomTile — карточка зала (Figma: RoomTile, room × side).
+   Пропорция 440 : 886 на всех ширинах. Силуэт — маска на теле карточки,
+   рамка — SVG в той же системе координат, линия 1 px при любом размере.
+   Лицо: фото, светлая рамка, плашка по центру. Изнанка: светлая подложка,
+   тёмная рамка, текст; появляется поверх лица (Fade overlay, tokens.md →
+   «Движение → RoomTile»).
+   ========================================================================== */
+
+.room-tile {
+  display: block;
+  color: var(--color-text-dark);
+}
+
+.room-tile__body {
+  position: relative;
+  display: block;
+  aspect-ratio: 440 / 886;
+  overflow: hidden;
+  -webkit-mask: var(--room-tile-shape) center / 100% 100% no-repeat;
+  mask: var(--room-tile-shape) center / 100% 100% no-repeat;
+}
+
+.room-tile--victorian { --room-tile-shape: url("../images/rooms/shape-victorian.svg"); }
+.room-tile--provence { --room-tile-shape: url("../images/rooms/shape-provence.svg"); }
+.room-tile--library { --room-tile-shape: url("../images/rooms/shape-library.svg"); }
+.room-tile--cyclorama { --room-tile-shape: url("../images/rooms/shape-cyclorama.svg"); }
+
+.room-tile__front,
+.room-tile__back {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.room-tile__photo {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.room-tile__frame-line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--color-line-light);
+  stroke-width: 1px;
+}
+
+/* Плашка: центр на 446 из 886 по высоте, как якорь в макете. */
+.room-tile__plate {
+  position: absolute;
+  top: calc(446 / 886 * 100%);
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Изнанка — только при наведении курсором и на десктопной раскладке:
+   уже 1204 колонка текста в карточку не помещается. Без наведения
+   карточка — ссылка на страницу зала (решение 6 декабря 2026). */
+.room-tile__back {
+  display: none;
+}
+
+.room-tile:focus-visible {
+  outline: 1px solid var(--color-line-dark);
+  outline-offset: var(--space-tight);
+}
+
+@media (hover: hover) and (min-width: 1204px) {
+  .room-tile__back {
+    display: block;
+    background-color: var(--color-accent-light);
+    opacity: 0;
+    transition: opacity 400ms ease;
+  }
+
+  .room-tile__back .room-tile__frame-line {
+    stroke: var(--color-line-dark);
+  }
+
+  .room-tile:hover .room-tile__back,
+  .room-tile:focus-visible .room-tile__back {
+    opacity: 1;
+  }
+
+  /* Фокус с клавиатуры виден по изнанке, рамку вокруг не рисуем. */
+  .room-tile:focus-visible {
+    outline: none;
+  }
+
+  /* Колонка 262 (в компоненте числом). Содержимое держится от центра
+     карточки, как в компоненте (CENTER): верх на 211 выше середины, при 1920
+     это 232 от верха. Доля высоты не годится: на узкой карточке текст
+     упирается в View room. */
+  .room-tile__content {
+    position: absolute;
+    top: calc(50% - 21.1rem);
+    left: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-room-tile-price-description);
+    width: 26.2rem;
+    text-align: center;
+    translate: -50% 12px;
+    transition: translate 450ms cubic-bezier(0.22, 0.8, 0.24, 1);
+  }
+
+  .room-tile:hover .room-tile__content,
+  .room-tile:focus-visible .room-tile__content {
+    translate: -50% 0;
+  }
+
+  .room-tile__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-room-tile-specs-price);
+  }
+
+  .room-tile__title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-room-tile-name-specs);
+  }
+
+  .room-tile__name,
+  .room-tile__specs,
+  .room-tile__price,
+  .room-tile__description {
+    display: block;
+  }
+
+  /* View room — по центру полосы 700–787 из 886. */
+  .room-tile__link-slot {
+    position: absolute;
+    top: calc(743.5 / 886 * 100%);
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+}
+
+@media (hover: hover) and (min-width: 1204px) and (prefers-reduced-motion: reduce) {
+  .room-tile__content {
+    translate: -50% 0;
+    transition: none;
+  }
+}
