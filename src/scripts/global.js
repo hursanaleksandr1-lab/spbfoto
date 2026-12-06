@@ -265,7 +265,7 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 })();
 
 // ---------- Отрисовка орнаментов подвала ----------
-// Орнамент рисуется из точки, когда подвал целиком появился на экране
+// Орнамент рисуется из точки, когда на экране 80 % подвала (решение 6 декабря 2026)
 // (описание компонента Footer; прототип prototypes/ornament-variant-1-draw.html).
 // Один раз за загрузку страницы. При уменьшенном движении — сразу нарисован.
 (() => {
@@ -280,8 +280,8 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     svg.classList.add('ornament--drawing');
   });
 
-  // «Целиком на экране»: если подвал выше окна, хватает той доли, что влезает.
-  const ratio = () => Math.min(0.99, window.innerHeight / footer.offsetHeight);
+  // 80 % подвала на экране; если подвал выше окна, хватает той доли, что влезает.
+  const ratio = () => Math.min(0.8, window.innerHeight / footer.offsetHeight);
   const observer = new IntersectionObserver((entries) => {
     if (entries.some((entry) => entry.intersectionRatio >= ratio())) {
       observer.disconnect();

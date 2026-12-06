@@ -164,6 +164,8 @@
   --size-decorative-star-w: round(1.7rem, 1px);
   --size-decorative-star-h: round(3rem, 1px);
   --size-ornament: round(25rem, 1px);
+  /* Линия орнамента подвала на экране: 1 на 1920 и 1440 (как в макете). */
+  --size-ornament-line: 1px;
   --size-logo-mark-w: round(5.2rem, 1px);
   --size-logo-mark-h: round(5.7rem, 1px);
   --size-header-height: round(7.3rem, 1px);
@@ -337,6 +339,8 @@
     --size-decorative-star-w: 1.3rem;
     --size-decorative-star-h: 2.3rem;
     --size-ornament: 13rem;
+    /* Линия орнамента подвала на экране, не тоньше 0,7 (решение 6 декабря 2026). */
+    --size-ornament-line: 0.07rem;
     --size-logo-mark-w: 3.9rem;
     --size-logo-mark-h: 4.3rem;
     --size-header-height: 5.5rem;
@@ -669,4 +673,6 @@ ol {
   display: flex;
   flex-direction: column;
   gap: var(--space-block);
+  /* Подвал в макете стоит в том же ряду секций, через тот же промежуток. */
+  padding-bottom: var(--space-block);
 }

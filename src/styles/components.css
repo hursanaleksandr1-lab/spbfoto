@@ -333,6 +333,15 @@
   /* Пока плашка растягивается или сжимается, лишнее обрезается её краем. */
   .header--animating {
     overflow: clip;
+    /* Левая колонка сжимается до нуля, чтобы кнопка меню шла за правым
+       краем плашки, а не уезжала за него (решение 6 декабря 2026). */
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  /* Язык на время анимации — на всю строку, прижат вправо (на вид то же
+     место): иначе его ширина держит правую колонку и сдвигает кнопку. */
+  .header.header--animating .header__lang {
+    grid-column: 1 / -1;
   }
 
 
@@ -416,10 +425,13 @@
   }
 }
 
-.header--open .menu-toggle__line { width: 2rem; }
-.header--open .menu-toggle__line:nth-child(1) { transform: translate(-50%, -50%) rotate(-45deg); }
-.header--open .menu-toggle__line:nth-child(2) { display: none; }
-.header--open .menu-toggle__line:nth-child(3) { transform: translate(-50%, -50%) rotate(45deg); }
+/* Крест по состоянию самой кнопки: при закрытии шапка держит раскладку
+   меню до конца сворачивания, а бургер должен вернуться сразу по нажатию
+   (решение 7 декабря 2026). */
+.menu-toggle[aria-expanded="true"] .menu-toggle__line { width: 2rem; }
+.menu-toggle[aria-expanded="true"] .menu-toggle__line:nth-child(1) { transform: translate(-50%, -50%) rotate(-45deg); }
+.menu-toggle[aria-expanded="true"] .menu-toggle__line:nth-child(2) { display: none; }
+.menu-toggle[aria-expanded="true"] .menu-toggle__line:nth-child(3) { transform: translate(-50%, -50%) rotate(45deg); }
 
 @media (prefers-reduced-motion: reduce) {
   .header,
@@ -616,13 +628,16 @@
 .ornament__line {
   fill: none;
   stroke: var(--color-line-light);
-  stroke-width: 1;
+  /* Толщина на экране — --size-ornament-line. Ширина линии в SVG меряется в
+     единицах viewBox (252), поэтому делим на размер орнамента:
+     tan(atan2(a, b)) = a / b для двух длин. */
+  stroke-width: calc(252px * tan(atan2(var(--size-ornament-line), var(--size-ornament))));
 }
 
 /* Отрисовка из точки (прототип prototypes/ornament-variant-1-draw.html):
    каждая линия растёт от развилки, со своей длительностью и задержкой
    (--len, --dur, --delay на линии), всего 1,71 с. Скрипт прячет линии,
-   когда подвал ещё не на экране, и запускает рост, когда он виден целиком.
+   когда подвал ещё не на экране, и запускает рост, когда видно 80 % подвала.
    Без скрипта и при уменьшенном движении орнамент просто нарисован.
    Большой зазор в пунктире и запас смещения — иначе до старта видна точка
    колпачка линии. */
@@ -648,6 +663,7 @@
 .ornament--right {
   transform: scaleX(-1);
 }
+
 
 .footer__main {
   position: relative;

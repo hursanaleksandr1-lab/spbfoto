@@ -920,3 +920,174 @@
     height: 37.8rem;
   }
 }
+
+/* ==========================================================================
+   Финальный призыв (Figma: final-cta на home-1920 / 1440 / 1180 / 768 / 360).
+   Три раскладки, как в макете:
+   — с 1204: фото свободно по бокам. По горизонтали всё в долях ширины секции
+     (кадр 1920), по вертикали в rem: ниже 1440 корень не уменьшается, высоты
+     держатся, а ширины сжимаются (в Figma — привязка Scale / Top). Колонка
+     текста 657 / 1440 ширины (tokens.md, «Финальный заголовок»);
+   — 1148–1203 (кадр 1180): фото на постоянных расстояниях от центра;
+   — до 1147 (кадры 768 и 360): столбиком, группы фото растут с шириной.
+   Ширины абзаца и кнопок — числами из макета, без токенов (решение
+   7 декабря 2026). Координаты фото — числа кадров макета (x, y, ширина,
+   высота).
+   ========================================================================== */
+
+.final-cta {
+  container-type: inline-size;
+  position: relative;
+  height: 83.1rem;
+  padding-top: 25rem;
+}
+
+.final-cta__photos-primary,
+.final-cta__photos-secondary {
+  display: contents;
+}
+
+.final-cta__photo {
+  position: absolute;
+  left: calc(var(--x) * 100cqw / 1920);
+  top: calc(var(--y) * 0.1rem);
+  width: calc(var(--w) * 100cqw / 1920);
+  height: calc(var(--h) * 0.1rem);
+  border-radius: var(--radius-photo);
+  object-fit: cover;
+}
+
+.final-cta__photo--shoulder { --x: 97;   --y: 286; --w: 274; --h: 274; }
+.final-cta__photo--hands    { --x: 1421; --y: 0;   --w: 209; --h: 278.7; }
+.final-cta__photo--couple   { --x: 274;  --y: 33;  --w: 170; --h: 212.5; }
+.final-cta__photo--legs     { --x: 300;  --y: 591; --w: 192; --h: 240; }
+.final-cta__photo--girl     { --x: 1480; --y: 357; --w: 299; --h: 398.7; }
+
+.final-cta__content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-group);
+  width: calc(100cqw * 657 / 1440);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.final-cta__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-title-text);
+}
+
+.final-cta__text {
+  width: 46.4rem;
+  max-width: 100%;
+}
+
+.final-cta__buttons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-tight);
+  width: 59rem;
+  max-width: 100%;
+}
+
+/* 1148–1203: кадр 1180. Фото от центра секции, колонка по заголовку. */
+@media (max-width: 1203px) {
+  .final-cta {
+    height: 51.1rem;
+    padding-top: 18.6rem;
+  }
+
+  .final-cta__photo {
+    left: calc(50% + var(--dx) * 0.1rem);
+    width: calc(var(--w) * 0.1rem);
+  }
+
+  .final-cta__photo--shoulder { --dx: -530; --y: 176; --w: 168; --h: 168; }
+  .final-cta__photo--hands    { --dx: 283;  --y: 0;   --w: 128; --h: 171; }
+  .final-cta__photo--couple   { --dx: -422; --y: 20;  --w: 104; --h: 131; }
+  .final-cta__photo--legs     { --dx: -406; --y: 363; --w: 118; --h: 148; }
+  .final-cta__photo--girl     { --dx: 346;  --y: 219; --w: 184; --h: 245; }
+
+  .final-cta__content {
+    gap: var(--space-button);
+    width: 65.7rem;
+  }
+
+  .final-cta__star {
+    display: none;
+  }
+
+  .final-cta__text,
+  .final-cta__buttons {
+    width: 33rem;
+  }
+}
+
+/* До 1147: столбиком (кадры 768 и 360). Группы фото — в полях страницы,
+   пропорция кадра макета; фото внутри в долях группы. */
+@media (max-width: 1147px) {
+  .final-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-subblock);
+    height: auto;
+    padding: 0 var(--space-page);
+  }
+
+  .final-cta__photos-primary,
+  .final-cta__photos-secondary {
+    position: relative;
+    display: block;
+    align-self: stretch;
+  }
+
+  .final-cta__photos-primary { aspect-ratio: 708 / 228; }
+  .final-cta__photos-secondary { aspect-ratio: 708 / 251; }
+
+  .final-cta__photo {
+    left: calc(var(--x) * 100% / var(--gw));
+    top: calc(var(--y) * 100% / var(--gh));
+    width: calc(var(--w) * 100% / var(--gw));
+    height: calc(var(--h) * 100% / var(--gh));
+  }
+
+  .final-cta__photos-primary { --gw: 708; --gh: 228; }
+  .final-cta__photos-secondary { --gw: 708; --gh: 251; }
+
+  .final-cta__photo--shoulder { --x: 0;   --y: 56; --w: 172; --h: 172; }
+  .final-cta__photo--hands    { --x: 334; --y: 0;  --w: 132; --h: 176; }
+  .final-cta__photo--couple   { --x: 595; --y: 87; --w: 108; --h: 134; }
+  .final-cta__photo--legs     { --x: 72;  --y: 28; --w: 120; --h: 151; }
+  .final-cta__photo--girl     { --x: 492; --y: 0;  --w: 189; --h: 251; }
+
+  .final-cta__content {
+    width: 54.6rem;
+    max-width: 100%;
+  }
+
+  .final-cta__text,
+  .final-cta__buttons {
+    width: 100%;
+  }
+}
+
+/* До 743: кадр 360, своя раскладка фото в группах. */
+@media (max-width: 743px) {
+  .final-cta__photos-primary { aspect-ratio: 330 / 163; --gw: 330; --gh: 163; }
+  .final-cta__photos-secondary { aspect-ratio: 330 / 179; --gw: 330; --gh: 179; }
+
+  .final-cta__photo--shoulder { --x: 0;   --y: 40; --w: 123; --h: 123; }
+  .final-cta__photo--hands    { --x: 137; --y: 0;  --w: 94;  --h: 126; }
+  .final-cta__photo--couple   { --x: 251; --y: 62; --w: 77;  --h: 96; }
+  .final-cta__photo--legs     { --x: 30;  --y: 20; --w: 86;  --h: 108; }
+  .final-cta__photo--girl     { --x: 185; --y: 0;  --w: 135; --h: 179; }
+
+  .final-cta__content {
+    width: 100%;
+  }
+}

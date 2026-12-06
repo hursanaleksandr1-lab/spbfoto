@@ -252,3 +252,140 @@
     full.observe(video);
   });
 })();
+
+// ---------- Финальный призыв: фото за курсором ----------
+// Курсор вправо — фото влево (вниз — вверх), каждое на свою глубину: крупные
+// ближе и сдвигаются сильнее (решение 7 декабря 2026, «очень мягко и с
+// минимальным смещением»). Сдвиг не больше запаса до текста и кнопок минус
+// поле, поэтому фото не заходят на центр ни на одной ширине; запас
+// пересчитывается при смене размера. Только мышь, без уменьшенного движения,
+// и только пока блок на экране. Числа ниже — моё предложение, в токенах
+// движения их нет.
+(() => {
+  const section = document.querySelector('.final-cta');
+  if (!section) return;
+
+  const pointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const AMPLITUDE = 1.6;   // rem, наибольший сдвиг по горизонтали (глубина 1)
+  const VERTICAL = 0.6;    // доля горизонтального сдвига по вертикали
+  const SAFETY = 8;        // px, поле до текста, которое фото не пересекают
+  const TOUCH = 2;         // px, касание габаритов, которое не считается соседством
+  const LAG = 0.45;        // с, за сколько сдвиг проходит ~2/3 пути к цели
+  const DEPTH = { girl: 1, shoulder: 0.8, legs: 0.65, hands: 0.5, couple: 0.4 };
+
+  const photos = [...section.querySelectorAll('.final-cta__photo')].map((node) => ({
+    node,
+    depth: DEPTH[[...node.classList].find((c) => c.startsWith('final-cta__photo--')).split('--')[1]] || 0.5,
+    capX: 0, capY: 0, x: 0, y: 0,
+  }));
+
+  let target = { x: 0, y: 0 };
+  let visible = false;
+  let frame = 0;
+  let last = 0;
+
+  const enabled = () => pointer.matches && !motion.matches;
+
+  // Запас до содержимого: строки текста (по глифам), звёздочка, кнопки.
+  const measure = () => {
+    photos.forEach((p) => { p.node.style.transform = ''; });
+    const boxes = [];
+    section.querySelectorAll('.final-cta__title, .final-cta__text').forEach((el) => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      boxes.push(...range.getClientRects());
+    });
+    section.querySelectorAll('.final-cta__star, .final-cta__button').forEach((el) => {
+      const box = el.getBoundingClientRect();
+      if (box.width) boxes.push(box);
+    });
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    photos.forEach((p) => {
+      const b = p.node.getBoundingClientRect();
+      let dx = Infinity;
+      let dy = Infinity;
+      // Касание в пару пикселей (габарит букв выше самих букв) не считается
+      // соседством по этой оси: на 1180 руки в макете стоят над заголовком
+      // вплотную к габариту, по горизонтали им двигаться можно.
+      boxes.forEach((c) => {
+        if (b.top < c.bottom - TOUCH && b.bottom > c.top + TOUCH) {
+          dx = Math.min(dx, b.right <= c.left ? c.left - b.right : b.left >= c.right ? b.left - c.right : 0);
+        }
+        if (b.left < c.right - TOUCH && b.right > c.left + TOUCH) {
+          dy = Math.min(dy, b.bottom <= c.top ? c.top - b.bottom : b.top >= c.bottom ? b.top - c.bottom : 0);
+        }
+      });
+      const amp = AMPLITUDE * rem * p.depth;
+      p.capX = Math.min(amp, Math.max(0, dx - SAFETY));
+      p.capY = Math.min(amp * VERTICAL, Math.max(0, dy - SAFETY));
+    });
+    apply();
+  };
+
+  const apply = () => {
+    photos.forEach((p) => {
+      p.node.style.transform = p.x || p.y
+        ? `translate3d(${p.x.toFixed(2)}px, ${p.y.toFixed(2)}px, 0)`
+        : '';
+    });
+  };
+
+  const tick = (now) => {
+    frame = 0;
+    const dt = last ? Math.min((now - last) / 1000, 0.1) : 0.016;
+    last = now;
+    const k = 1 - Math.exp(-dt / LAG);
+    let moving = false;
+    photos.forEach((p) => {
+      const tx = -target.x * p.capX;
+      const ty = -target.y * p.capY;
+      p.x += (tx - p.x) * k;
+      p.y += (ty - p.y) * k;
+      if (Math.abs(tx - p.x) > 0.05 || Math.abs(ty - p.y) > 0.05) moving = true;
+      else { p.x = tx; p.y = ty; }
+    });
+    apply();
+    if (moving && visible) frame = requestAnimationFrame(tick);
+    else last = 0;
+  };
+
+  const run = () => {
+    if (!frame && visible && enabled()) frame = requestAnimationFrame(tick);
+  };
+
+  window.addEventListener('pointermove', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    target = {
+      x: (event.clientX / window.innerWidth) * 2 - 1,
+      y: (event.clientY / window.innerHeight) * 2 - 1,
+    };
+    run();
+  }, { passive: true });
+
+  document.documentElement.addEventListener('pointerleave', () => {
+    target = { x: 0, y: 0 };
+    run();
+  });
+
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    run();
+  }).observe(section);
+
+  const reset = () => {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    photos.forEach((p) => { p.x = 0; p.y = 0; });
+    measure();
+  };
+
+  let resizeTimer = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(measure, 150);
+  });
+  [pointer, motion].forEach((query) => query.addEventListener('change', reset));
+  if (document.fonts) document.fonts.ready.then(measure);
+  measure();
+})();

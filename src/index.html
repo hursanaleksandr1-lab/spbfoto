@@ -6,11 +6,11 @@
   <title>Light in the Window — photo studio</title>
   <link rel="preload" href="fonts/lora-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/source-sans-3-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles/global.css?v=2026-12-07a">
-  <link rel="stylesheet" href="styles/components.css?v=2026-12-07a">
-  <link rel="stylesheet" href="styles/page-home.css?v=2026-12-07a">
-  <script src="scripts/global.js?v=2026-12-07a" defer></script>
-  <script src="scripts/page-home.js?v=2026-12-07a" defer></script>
+  <link rel="stylesheet" href="styles/global.css?v=2026-12-07d">
+  <link rel="stylesheet" href="styles/components.css?v=2026-12-07d">
+  <link rel="stylesheet" href="styles/page-home.css?v=2026-12-07d">
+  <script src="scripts/global.js?v=2026-12-07d" defer></script>
+  <script src="scripts/page-home.js?v=2026-12-07d" defer></script>
 </head>
 <body>
   <header class="header" data-header>
@@ -495,6 +495,39 @@
           <img class="contacts__map-image" src="images/contacts/map-placeholder-1920.jpg" srcset="images/contacts/map-placeholder-960.jpg 960w, images/contacts/map-placeholder-1920.jpg 1920w" sizes="100vw" width="1920" height="758" alt="Map of Dublin city centre around the studio" loading="lazy" decoding="async">
           <p class="contacts__map-credit">© OpenStreetMap contributors</p>
         </div>
+      </div>
+    </section>
+
+    <!-- Финальный призыв (Figma: final-cta). Текст по центру, вокруг пять фото.
+         С 1204 фото разбросаны по бокам, с 1148 стоят от центра, до 1147
+         столбиком: три фото, текст, два фото. Группы фото в разметке — для
+         столбика; на широких они прозрачны (display: contents). -->
+    <section class="final-cta" id="final-cta" aria-labelledby="final-cta-title">
+      <div class="final-cta__photos-primary">
+        <img class="final-cta__photo final-cta__photo--shoulder" src="images/final-cta/shoulder-300.jpg" srcset="images/final-cta/shoulder-300.jpg 300w, images/final-cta/shoulder-600.jpg 600w" sizes="300px" alt="" width="600" height="600" loading="lazy" decoding="async">
+        <img class="final-cta__photo final-cta__photo--hands" src="images/final-cta/hands-300.jpg" srcset="images/final-cta/hands-300.jpg 300w, images/final-cta/hands-600.jpg 600w" sizes="300px" alt="" width="600" height="800" loading="lazy" decoding="async">
+        <img class="final-cta__photo final-cta__photo--couple" src="images/final-cta/couple-300.jpg" srcset="images/final-cta/couple-300.jpg 300w, images/final-cta/couple-600.jpg 600w" sizes="300px" alt="" width="600" height="750" loading="lazy" decoding="async">
+      </div>
+      <div class="final-cta__content">
+        <div class="final-cta__copy">
+          <h2 class="final-cta__title text-h2" id="final-cta-title">Choose a room and a time, everything else is ready</h2>
+          <p class="final-cta__text text-body-l">Bring your people, and wear the thing that's been waiting for an occasion. We'll call within the hour and confirm your booking.</p>
+        </div>
+        <svg class="final-cta__star decorative-star" viewBox="0 0 17 30" aria-hidden="true"><path d="M8.5 0L9.07541 4.96807C9.60647 9.55323 12.6896 13.4453 17 15C12.6896 16.5547 9.60647 20.4468 9.07541 25.0319L8.5 30L7.92459 25.0319C7.39352 20.4468 4.31041 16.5547 0 15C4.31041 13.4453 7.39352 9.55323 7.92459 4.96807L8.5 0Z" /></svg>
+        <div class="final-cta__buttons">
+          <a class="final-cta__button button button--dark text-label-button" href="#booking" data-dash-follow>
+            Book
+            <svg class="button__border" aria-hidden="true"><rect /></svg>
+          </a>
+          <a class="final-cta__button button button--light text-label-button" href="tel:+35315550182" data-dash-follow>
+            Call
+            <svg class="button__border" aria-hidden="true"><rect /></svg>
+          </a>
+        </div>
+      </div>
+      <div class="final-cta__photos-secondary">
+        <img class="final-cta__photo final-cta__photo--legs" src="images/final-cta/legs-300.jpg" srcset="images/final-cta/legs-300.jpg 300w, images/final-cta/legs-600.jpg 600w" sizes="300px" alt="" width="600" height="750" loading="lazy" decoding="async">
+        <img class="final-cta__photo final-cta__photo--girl" src="images/final-cta/girl-300.jpg" srcset="images/final-cta/girl-300.jpg 300w, images/final-cta/girl-600.jpg 600w" sizes="300px" alt="" width="600" height="800" loading="lazy" decoding="async">
       </div>
     </section>
 
