@@ -291,3 +291,52 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   observer.observe(footer);
 })();
+
+// ---------- Пунктир плашек с вырезанными уголками ----------
+// Прямоугольник, отбитый от края плашки на --cut-border-inset, минус четыре
+// круга радиусом --cut-border-radius с центрами в углах плашки (как SUBTRACT
+// в Figma). Линия 1 px внутрь: контур сдвинут на полпикселя внутрь.
+// Пересчитывается при каждом изменении размера плашки.
+(() => {
+  const svgs = document.querySelectorAll('[data-cut-border]');
+  if (!svgs.length) return;
+
+  const draw = (svg) => {
+    const path = svg.querySelector('path');
+    const plate = svg.parentElement;
+    const style = getComputedStyle(plate);
+    const w = plate.clientWidth;
+    const h = plate.clientHeight;
+    const e = parseFloat(style.getPropertyValue('--cut-border-inset')) + 0.5;
+    const r = parseFloat(style.getPropertyValue('--cut-border-radius')) + 0.5;
+    if (!w || !h || !(r > e)) return;
+
+    // Точка, где круг из угла плашки пересекает сторону контура.
+    const a = Math.sqrt(r * r - e * e);
+    const n = (v) => +v.toFixed(3);
+    svg.setAttribute('viewBox', `0 0 ${n(w)} ${n(h)}`);
+    path.setAttribute('d', [
+      `M ${n(a)} ${n(e)}`,
+      `H ${n(w - a)}`,
+      `A ${n(r)} ${n(r)} 0 0 0 ${n(w - e)} ${n(a)}`,
+      `V ${n(h - a)}`,
+      `A ${n(r)} ${n(r)} 0 0 0 ${n(w - a)} ${n(h - e)}`,
+      `H ${n(a)}`,
+      `A ${n(r)} ${n(r)} 0 0 0 ${n(e)} ${n(h - a)}`,
+      `V ${n(a)}`,
+      `A ${n(r)} ${n(r)} 0 0 0 ${n(a)} ${n(e)}`,
+      'Z',
+    ].join(' '));
+  };
+
+  const observer = new ResizeObserver((entries) => {
+    entries.forEach((entry) => {
+      const svg = entry.target.querySelector(':scope > [data-cut-border]');
+      if (svg) draw(svg);
+    });
+  });
+  svgs.forEach((svg) => {
+    draw(svg);
+    observer.observe(svg.parentElement);
+  });
+})();

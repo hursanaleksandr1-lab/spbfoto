@@ -6,11 +6,11 @@
   <title>Light in the Window — photo studio</title>
   <link rel="preload" href="fonts/lora-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/source-sans-3-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles/global.css?v=2026-12-06c">
-  <link rel="stylesheet" href="styles/components.css?v=2026-12-06c">
-  <link rel="stylesheet" href="styles/page-home.css?v=2026-12-06c">
-  <script src="scripts/global.js?v=2026-12-06c" defer></script>
-  <script src="scripts/page-home.js?v=2026-12-06c" defer></script>
+  <link rel="stylesheet" href="styles/global.css?v=2026-12-06f">
+  <link rel="stylesheet" href="styles/components.css?v=2026-12-06f">
+  <link rel="stylesheet" href="styles/page-home.css?v=2026-12-06f">
+  <script src="scripts/global.js?v=2026-12-06f" defer></script>
+  <script src="scripts/page-home.js?v=2026-12-06f" defer></script>
 </head>
 <body>
   <header class="header" data-header>
@@ -212,6 +212,119 @@
           </a>
         </li>
       </ul>
+    </section>
+
+    <!-- Что входит в аренду (Figma: rental, RentalFeatureCard). Пары rental__row — как в макете,
+         сетку держит rental__cards: карточки в ряду одной высоты (решение 6 декабря 2026). -->
+    <section class="rental" id="rental" aria-labelledby="rental-title">
+      <div class="rental__heading">
+        <h2 class="rental__title text-h2" id="rental-title">What the rental includes</h2>
+        <p class="rental__lead text-body-l">The full equipment list is on the room page</p>
+      </div>
+      <div class="rental__cards">
+        <div class="rental__row">
+          <div class="rental-feature-card">
+            <svg class="rental-feature-card__border" aria-hidden="true" data-cut-border><path /></svg>
+            <div class="rental-feature-card__content">
+              <h3 class="rental-feature-card__title text-h3">Strobe lighting</h3>
+              <p class="rental-feature-card__body text-body-l">Two to three strobe heads in every room, with softboxes, umbrellas, reflectors and stands beside them. Triggers are at reception, and you're welcome to bring your own gear.</p>
+            </div>
+          </div>
+          <div class="rental-feature-card">
+            <svg class="rental-feature-card__border" aria-hidden="true" data-cut-border><path /></svg>
+            <div class="rental-feature-card__content">
+              <h3 class="rental-feature-card__title text-h3">Dressing room</h3>
+              <p class="rental-feature-card__body text-body-l">A separate room, not a corner of the studio: full-length mirror, a rail with hangers, sockets for irons and curlers. Opens an hour before your slot, so you're ready before the shoot starts.</p>
+            </div>
+          </div>
+        </div>
+        <div class="rental__row">
+          <div class="rental-feature-card">
+            <svg class="rental-feature-card__border" aria-hidden="true" data-cut-border><path /></svg>
+            <div class="rental-feature-card__content">
+              <h3 class="rental-feature-card__title text-h3">Props</h3>
+              <p class="rental-feature-card__body text-body-l">Everything that stands in the room: vintage china and candlesticks in Provence, books and lamps in the Library, armchairs and mirrors in the Victorian. Move and shoot whatever you need — no need to ask.</p>
+            </div>
+          </div>
+          <div class="rental-feature-card">
+            <svg class="rental-feature-card__border" aria-hidden="true" data-cut-border><path /></svg>
+            <div class="rental-feature-card__content">
+              <h3 class="rental-feature-card__title text-h3">Backdrops</h3>
+              <p class="rental-feature-card__body text-body-l">Paper and fabric backdrops in the Cyclorama — paper for a clean seamless sweep, fabric when you want texture. We roll them out and put them away ourselves; just tell us which one you'd like.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Фотосессии (Figma: photoshoots, Polaroid). Блок закрепляется, прокрутка снимает
+         переднюю карточку, текст меняется вместе с ней; механика и тайминги по
+         lxlcreative.co.uk, одна на всех ширинах (решение 6 декабря 2026). -->
+    <section class="photoshoots" id="photoshoots" aria-labelledby="photoshoots-title" data-photoshoots>
+      <div class="photoshoots__pin">
+        <h2 class="photoshoots__title text-h2" id="photoshoots-title">Photoshoots</h2>
+        <div class="photoshoots__row">
+          <div class="photoshoots__stack-column">
+            <div class="photoshoots__stack" aria-hidden="true">
+          <div class="photoshoots__card polaroid" data-photoshoots-card>
+            <img class="polaroid__photo" src="images/photoshoots/lovestory-560.jpg" srcset="images/photoshoots/lovestory-560.jpg 560w, images/photoshoots/lovestory-1100.jpg 1100w" sizes="(max-width: 1203px) 263px, 528px" alt="" width="1100" height="1100" loading="lazy" decoding="async">
+          </div>
+          <div class="photoshoots__card polaroid" data-photoshoots-card>
+            <img class="polaroid__photo" src="images/photoshoots/family-560.jpg" srcset="images/photoshoots/family-560.jpg 560w, images/photoshoots/family-1100.jpg 1100w" sizes="(max-width: 1203px) 263px, 528px" alt="" width="1100" height="1100" loading="lazy" decoding="async">
+          </div>
+          <div class="photoshoots__card polaroid" data-photoshoots-card>
+            <img class="polaroid__photo" src="images/photoshoots/kids-560.jpg" srcset="images/photoshoots/kids-560.jpg 560w, images/photoshoots/kids-1100.jpg 1100w" sizes="(max-width: 1203px) 263px, 528px" alt="" width="1100" height="1100" loading="lazy" decoding="async">
+          </div>
+          <div class="photoshoots__card polaroid" data-photoshoots-card>
+            <img class="polaroid__photo" src="images/photoshoots/portrait-560.jpg" srcset="images/photoshoots/portrait-560.jpg 560w, images/photoshoots/portrait-1100.jpg 1100w" sizes="(max-width: 1203px) 263px, 528px" alt="" width="1100" height="1100" loading="lazy" decoding="async">
+          </div>
+            </div>
+          </div>
+          <div class="photoshoots__info-column">
+            <div class="photoshoots__info">
+              <div class="photoshoots__texts">
+              <div class="photoshoots__text is-active" data-photoshoots-text>
+                <div class="photoshoots__heading">
+                  <h3 class="photoshoots__name text-h3">Love story</h3>
+                  <p class="photoshoots__description text-body-l">Shot by the studio photographer.<br class="photoshoots__break"> The room and the lighting are already included</p>
+                </div>
+                <p class="photoshoots__audience text-body-l">For two, before the wedding or for no reason</p>
+                <p class="photoshoots__price text-body-l">€179 · 1 hour</p>
+              </div>
+              <div class="photoshoots__text" data-photoshoots-text>
+                <div class="photoshoots__heading">
+                  <h3 class="photoshoots__name text-h3">Family</h3>
+                  <p class="photoshoots__description text-body-l" aria-hidden="true">Shot by the studio photographer.<br class="photoshoots__break"> The room and the lighting are already included</p>
+                </div>
+                <p class="photoshoots__audience text-body-l">The whole family, pets too</p>
+                <p class="photoshoots__price text-body-l">€229 · 1 hour</p>
+              </div>
+              <div class="photoshoots__text" data-photoshoots-text>
+                <div class="photoshoots__heading">
+                  <h3 class="photoshoots__name text-h3">Kids</h3>
+                  <p class="photoshoots__description text-body-l" aria-hidden="true">Shot by the studio photographer.<br class="photoshoots__break"> The room and the lighting are already included</p>
+                </div>
+                <p class="photoshoots__audience text-body-l">Children and teenagers, without rushing them</p>
+                <p class="photoshoots__price text-body-l">€199 · 1 hour</p>
+              </div>
+              <div class="photoshoots__text" data-photoshoots-text>
+                <div class="photoshoots__heading">
+                  <h3 class="photoshoots__name text-h3">Portrait</h3>
+                  <p class="photoshoots__description text-body-l" aria-hidden="true">Shot by the studio photographer.<br class="photoshoots__break"> The room and the lighting are already included</p>
+                </div>
+                <p class="photoshoots__audience text-body-l">For yourself, for social media or a CV</p>
+                <p class="photoshoots__price text-body-l">€179 · 1 hour</p>
+              </div>
+              </div>
+              <svg class="photoshoots__star decorative-star" viewBox="0 0 17 30" aria-hidden="true"><path d="M8.5 0L9.07541 4.96807C9.60647 9.55323 12.6896 13.4453 17 15C12.6896 16.5547 9.60647 20.4468 9.07541 25.0319L8.5 30L7.92459 25.0319C7.39352 20.4468 4.31041 16.5547 0 15C4.31041 13.4453 7.39352 9.55323 7.92459 4.96807L8.5 0Z" /></svg>
+              <a class="photoshoots__button button button--dark text-label-button" href="pages/photoshoots.html" data-dash-follow>
+                Learn more
+                <svg class="button__border" aria-hidden="true"><rect /></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
   </main>

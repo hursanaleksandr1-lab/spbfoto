@@ -31,15 +31,17 @@
 }
 
 /* Полоса: уголки, середина и круг под логотипом — одной маской,
-   цвет из токена. */
+   цвет из токена. Уголки встроены в CSS, а не файлами: Safari после
+   загрузки каждого файла маски перерисовывал только его участок, и шапка
+   появлялась кусками (6 декабря 2026). */
 .header__bar {
   position: absolute;
   inset: 0;
   z-index: -1;
   background-color: var(--color-accent-light);
   mask-image:
-    url("../images/header/cap-left.svg"),
-    url("../images/header/cap-right.svg"),
+    url("data:image/svg+xml,%3Csvg width='13.6807' height='60.8333' viewBox='0 0 13.6807 60.8333' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M13.6807 60.8333V60.1482C13.6807 57.0668 11.1866 54.5688 8.11035 54.5688H7.42676V50.2618C4.95117 48.1083 0 41.1292 0 30.4404C5.96246e-05 19.7345 4.9512 12.7453 7.42676 10.5884V6.27443H8.11035C11.1866 6.27443 13.6807 3.77251 13.6807 0.686157V0V60.8333Z' fill='%23FFFEF1'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg width='13.6807' height='60.8333' viewBox='0 0 13.6807 60.8333' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 60.8333V60.1482C0 57.0668 2.49407 54.5688 5.57031 54.5688H6.25391V50.2618C8.7295 48.1083 13.6807 41.1292 13.6807 30.4404C13.6806 19.7345 8.72946 12.7453 6.25391 10.5884V6.27443H5.57031C2.49407 6.27443 0 3.77251 0 0.686157V0V60.8333Z' fill='%23FFFEF1'/%3E%3C/svg%3E"),
     linear-gradient(#000, #000),
     radial-gradient(closest-side, #000 calc(100% - 0.5px), transparent 100%);
   mask-repeat: no-repeat;
@@ -240,10 +242,10 @@
      Поэтому капсула плавно растягивается в меню и обратно. */
   .header__bar {
     mask-image:
-      url("../images/header/menu-corner-lt.svg"),
-      url("../images/header/menu-corner-lb.svg"),
-      url("../images/header/menu-corner-rt.svg"),
-      url("../images/header/menu-corner-rb.svg"),
+      url("data:image/svg+xml,%3Csvg width='10.7646' height='23.8945' viewBox='0 0 10.7646 23.8945' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10.7646 23.8945H0.00683594C0.00400178 23.7351 0 23.5747 0 23.4131C4.70626e-05 14.9891 3.8957 9.48945 5.84375 7.79199V4.39746H6.38184C8.80245 4.39746 10.7646 2.42855 10.7646 0V23.8945Z' fill='%23FFFEF1'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg width='10.7646' height='23.8955' viewBox='0 0 10.7646 23.8955' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10.7646 23.8955C10.7646 21.4708 8.80249 19.5049 6.38184 19.5049H5.84375V16.1152C3.89562 14.4203 0 8.92885 0 0.518555C9.72767e-07 0.344433 0.00453444 0.171615 0.0078125 0H10.7646V23.8955Z' fill='%23FFFEF1'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg width='10.7646' height='23.8945' viewBox='0 0 10.7646 23.8945' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0C6.0363e-05 2.42843 1.96238 4.39725 4.38281 4.39746H4.9209V7.79199C6.86888 9.48922 10.7646 14.9887 10.7646 23.4131C10.7646 23.5747 10.7606 23.7351 10.7578 23.8945H0V0Z' fill='%23FFFEF1'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg width='10.7646' height='23.8955' viewBox='0 0 10.7646 23.8955' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10.7646 0.518555C10.7646 8.92923 6.86894 14.4206 4.9209 16.1152V19.5049H4.38281C1.96234 19.5051 0 21.4709 0 23.8955V0H10.7578C10.7611 0.171612 10.7646 0.344436 10.7646 0.518555Z' fill='%23FFFEF1'/%3E%3C/svg%3E"),
       linear-gradient(#000, #000),
       linear-gradient(#000, #000),
       linear-gradient(#000, #000);
@@ -807,5 +809,126 @@
   height: auto;
   margin-right: -0.2rem;
   overflow: visible;
+  fill: var(--color-line-dark);
+}
+
+/* ==========================================================================
+   Плашки с вырезанными уголками (Figma: *__corner-anchor — круги центрами
+   в углах). Заливка вырезается маской без скрипта. Пунктир по вогнутым
+   уголкам рисует scripts/global.js ([data-cut-border]): ему нужны радиус
+   круга пунктира и отступ пунктира от края в px, поэтому оба значения —
+   зарегистрированные свойства (их вычисленное значение — длина).
+   ========================================================================== */
+
+@property --cut-border-radius {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --cut-border-inset {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+/* ==========================================================================
+   RentalFeatureCard — пункт «что входит» (Figma: RentalFeatureCard).
+   Плашка color/accent/light, уголки — круги size/rental-corner центрами
+   в углах; пунктир 5/3 линией 1 внутрь, его уголки — круги
+   size/rental-corner-border (концентричны вырезам плашки).
+   Поля space/50 сверху и снизу, space/card-pad по бокам. Состояний нет.
+   ========================================================================== */
+
+.rental-feature-card {
+  --cut-corner-radius: calc(var(--size-rental-corner) / 2);
+  --cut-border-radius: calc(var(--size-rental-corner-border) / 2);
+  /* Пунктир концентричен вырезам (tokens.md: круг пунктира = вырез + 20),
+     поэтому отступ от края — полуразность диаметров: 10 на всех ширинах. */
+  --cut-border-inset: calc((var(--size-rental-corner-border) - var(--size-rental-corner)) / 2);
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-50) var(--space-card-pad);
+  color: var(--color-text-dark);
+}
+
+.rental-feature-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--color-accent-light);
+  -webkit-mask:
+    radial-gradient(circle at 0 0, transparent var(--cut-corner-radius), #000 calc(var(--cut-corner-radius) + 0.5px)),
+    radial-gradient(circle at 100% 0, transparent var(--cut-corner-radius), #000 calc(var(--cut-corner-radius) + 0.5px)),
+    radial-gradient(circle at 0 100%, transparent var(--cut-corner-radius), #000 calc(var(--cut-corner-radius) + 0.5px)),
+    radial-gradient(circle at 100% 100%, transparent var(--cut-corner-radius), #000 calc(var(--cut-corner-radius) + 0.5px));
+  -webkit-mask-composite: source-in;
+  mask:
+    radial-gradient(circle at 0 0, transparent var(--cut-corner-radius), #000 calc(var(--cut-corner-radius) + 0.5px)),
+    radial-gradient(circle at 100% 0, transparent var(--cut-corner-radius), #000 calc(var(--cut-corner-radius) + 0.5px)),
+    radial-gradient(circle at 0 100%, transparent var(--cut-corner-radius), #000 calc(var(--cut-corner-radius) + 0.5px)),
+    radial-gradient(circle at 100% 100%, transparent var(--cut-corner-radius), #000 calc(var(--cut-corner-radius) + 0.5px));
+  mask-composite: intersect;
+}
+
+.rental-feature-card__border {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  overflow: visible;
+  fill: none;
+  stroke: var(--color-line-dark);
+  stroke-width: 1px;
+  stroke-dasharray: 5 3;
+}
+
+/* Заголовок → текст: space/text, как на всех кадрах главной (в мастере
+   ui kit стоит space/30; на 1920 значения совпадают, ниже — нет). */
+.rental-feature-card__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-text);
+}
+
+/* ==========================================================================
+   Polaroid — карточка-полароид (Figma: RoomTile/Polaroid, 570 × 630).
+   Рамка всегда белая и не перекрашивается вместе с плоскостями; фото
+   квадратное, поля 10 сверху и по бокам, снизу 70. Белый и тень заданы
+   в макете значениями, переменных под них нет.
+   ========================================================================== */
+
+.polaroid {
+  --polaroid-frame: #ffffff;
+  --polaroid-shadow: 0 5px 8px rgb(0 0 0 / 0.1);
+  position: relative;
+  aspect-ratio: 570 / 630;
+  background-color: var(--polaroid-frame);
+  box-shadow: var(--polaroid-shadow);
+}
+
+.polaroid__photo {
+  position: absolute;
+  top: calc(10 / 570 * 100%);
+  left: calc(10 / 570 * 100%);
+  width: calc(550 / 570 * 100%);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+/* DecorativeStar — четырёхлучевая звезда-разделитель (Figma: DecorativeStar). */
+
+.decorative-star {
+  display: block;
+  width: var(--size-decorative-star-w);
+  height: var(--size-decorative-star-h);
   fill: var(--color-line-dark);
 }

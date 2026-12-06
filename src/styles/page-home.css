@@ -354,3 +354,240 @@
     transition: none;
   }
 }
+
+/* ==========================================================================
+   Rental — «What the rental includes» (Figma: rental на home-1920 / 1440 /
+   1180 / 768 / 360). Заголовок с подзаголовком по центру, под ними четыре
+   RentalFeatureCard. Колонки заданы явно (tokens.md, «Карточки аренды на
+   планшете»): от 1148 четыре в ряд, 744–1147 — 2 × 2, на мобильном столбик;
+   ниже 1148 карточка не шире size/rental-card-max, сетка по центру.
+   Пары rental__row остаются в разметке, но сетку держит rental__cards —
+   все карточки ряда одной высоты (решение 6 декабря 2026).
+   ========================================================================== */
+
+.rental {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-title);
+  padding-inline: var(--space-page);
+}
+
+.rental__heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-title-text);
+  text-align: center;
+}
+
+.rental__cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, var(--size-rental-card-max)));
+  justify-content: center;
+  gap: var(--space-card-gap);
+  width: 100%;
+  /* На 1440 ряд в макете отбит на 2 / 1 px — округление ширины карточек. */
+  padding-inline: var(--space-card-row-rounding-start) var(--space-card-row-rounding-end);
+}
+
+.rental__row {
+  display: contents;
+}
+
+@media (max-width: 1147px) {
+  .rental__cards {
+    grid-template-columns: repeat(2, minmax(0, var(--size-rental-card-max)));
+  }
+}
+
+@media (max-width: 743px) {
+  .rental__cards {
+    grid-template-columns: minmax(0, var(--size-rental-card-max));
+  }
+}
+
+/* ==========================================================================
+   Фотосессии (Figma: photoshoots). Стопка полароидов, справа текст передней
+   карточки. Закрепление и смена карточек — scripts/page-home.js; пока скрипт
+   не включил стопку (класс is-stacked), блок стоит статично, как в макете.
+   ========================================================================== */
+
+.photoshoots {
+  --photoshoots-cards: 4;
+  /* Улетающая карточка поворачивается и растёт — вбок за край не прокручивать. */
+  overflow-x: clip;
+}
+
+/* По экрану прокрутки на карточку, как у примера: трек = блок + (N − 1) экранов.
+   Распорка, а не padding: липкий элемент держится только в контентной области. */
+.photoshoots.is-stacked::after {
+  content: "";
+  display: block;
+  height: calc((var(--photoshoots-cards) - 1) * 100svh);
+}
+
+.photoshoots__pin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-title);
+  padding-inline: var(--space-page);
+}
+
+.photoshoots.is-stacked .photoshoots__pin {
+  position: sticky;
+  top: var(--photoshoots-pin-top, 0px);
+}
+
+.photoshoots__title {
+  text-align: center;
+}
+
+.photoshoots__row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.photoshoots__stack-column,
+.photoshoots__info-column {
+  display: flex;
+  flex: 1 1 0;
+  justify-content: center;
+  min-width: 0;
+  padding-inline: var(--space-subblock);
+}
+
+.photoshoots__stack {
+  position: relative;
+  width: 100%;
+  max-width: var(--size-stack-max);
+  /* Передняя карточка 547 × 605 и выглядывающие снизу задние — 675. */
+  aspect-ratio: 547 / 675;
+}
+
+.photoshoots__card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  backface-visibility: hidden;
+}
+
+/* Статичная раскладка без скрипта — глубина как в макете: 0.92 / 0.85 / 0.79
+   по ширине, низ выглядывает на 5 / 8.8 / 11.7 % высоты передней. */
+.photoshoots__card:nth-child(1) { z-index: 4; }
+.photoshoots__card:nth-child(2) { z-index: 3; transform: translateY(calc((0.5 + 0.05 - 0.92 / 2) * 100%)) scale(0.92); }
+.photoshoots__card:nth-child(3) { z-index: 2; transform: translateY(calc((0.5 + 0.088 - 0.85 / 2) * 100%)) scale(0.85); }
+.photoshoots__card:nth-child(4) { z-index: 1; transform: translateY(calc((0.5 + 0.117 - 0.79 / 2) * 100%)) scale(0.79); }
+
+.photoshoots__info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-group);
+  text-align: center;
+}
+
+/* Тексты всех карточек в одной ячейке: высота по самому длинному, при смене
+   ничего не прыгает. */
+.photoshoots__texts {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+}
+
+.photoshoots__text {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-text);
+  opacity: 0;
+  transition: opacity var(--duration-menu) var(--ease-menu);
+}
+
+.photoshoots__text.is-active {
+  opacity: 1;
+}
+
+.photoshoots__heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-text);
+}
+
+.photoshoots__button {
+  width: round(39.4rem, 1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photoshoots__text {
+    transition: none;
+  }
+}
+
+@media (max-width: 1203px) {
+  .photoshoots__row {
+    justify-content: center;
+    gap: var(--space-subblock);
+  }
+
+  .photoshoots__stack-column {
+    flex: none;
+    padding-inline: 0;
+  }
+
+  .photoshoots__stack {
+    width: var(--size-stack-max);
+  }
+
+  .photoshoots__info-column {
+    flex: 0 1 var(--size-text-column);
+    padding-inline: 0;
+  }
+
+  .photoshoots__info {
+    width: 100%;
+  }
+
+  .photoshoots__star {
+    display: none;
+  }
+
+  .photoshoots__button {
+    width: 33rem;
+  }
+}
+
+@media (max-width: 819px) {
+  .photoshoots__row {
+    flex-direction: column;
+  }
+
+  .photoshoots__info-column {
+    flex: none;
+    width: 100%;
+    max-width: var(--size-text-column);
+  }
+}
+
+@media (max-width: 743px) {
+  .photoshoots__stack-column {
+    align-self: stretch;
+  }
+
+  .photoshoots__stack {
+    width: 100%;
+  }
+
+  .photoshoots__break {
+    display: none;
+  }
+
+  .photoshoots__button {
+    width: 100%;
+  }
+}
