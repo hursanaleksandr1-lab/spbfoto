@@ -340,3 +340,116 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     observer.observe(svg.parentElement);
   });
 })();
+
+/* Лента с перетаскиванием мышью (data-drag-scroll). Палец и тачпад листают
+   нативно, доводка CSS (не дальше одной карточки за жест). Мышью ленту тянут;
+   на отпускании едем к ближайшей карточке, а при броске к соседней в сторону
+   броска, не дальше. Нативная доводка выключена, пока лента не доехала:
+   если включить её раньше, Chrome обрывает плавный ход и прыгает
+   (6 декабря 2026). */
+(() => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const FLING = 0.4; // px/мс — быстрее считается броском
+  const WINDOW = 100; // мс — по этому отрезку считается скорость
+
+  document.querySelectorAll('[data-drag-scroll]').forEach((el) => {
+    let dragging = false;
+    let moved = false;
+    let startX = 0;
+    let startLeft = 0;
+    let samples = [];
+    let settle = null;
+
+    const snapTargets = () => {
+      const pad = parseFloat(getComputedStyle(el).scrollPaddingInlineStart) || 0;
+      const max = el.scrollWidth - el.clientWidth;
+      const xs = [...el.firstElementChild.children].map((item) =>
+        Math.min(max, Math.max(0, item.offsetLeft - pad)));
+      return [...new Set(xs.map(Math.round))].sort((a, b) => a - b);
+    };
+
+    const stopSettle = () => {
+      if (!settle) return;
+      el.removeEventListener('scroll', settle.onScroll);
+      clearTimeout(settle.timer);
+      settle = null;
+    };
+
+    const finish = () => {
+      stopSettle();
+      el.classList.remove('is-dragging');
+    };
+
+    el.addEventListener('pointerdown', (event) => {
+      if (event.pointerType !== 'mouse' || event.button !== 0) return;
+      stopSettle();
+      dragging = true;
+      moved = false;
+      startX = event.clientX;
+      startLeft = el.scrollLeft;
+      samples = [[event.timeStamp, event.clientX]];
+    });
+
+    el.addEventListener('pointermove', (event) => {
+      if (!dragging) return;
+      const dx = event.clientX - startX;
+      if (!moved) {
+        if (Math.abs(dx) < 4) return;
+        moved = true;
+        el.setPointerCapture(event.pointerId);
+        el.classList.add('is-dragging');
+        window.getSelection()?.removeAllRanges();
+      }
+      el.scrollLeft = startLeft - dx;
+      samples.push([event.timeStamp, event.clientX]);
+      while (samples.length > 2 && event.timeStamp - samples[0][0] > WINDOW) samples.shift();
+    });
+
+    const release = (event) => {
+      if (!dragging) return;
+      dragging = false;
+      if (!moved) return;
+
+      // Скорость по последним ~100 мс, а не по последнему событию: у Chrome
+      // соседние события мыши бывают в долях миллисекунды друг от друга.
+      const first = samples[0];
+      const dt = event.timeStamp - first[0];
+      const velocity = dt > 0 && dt <= WINDOW * 1.5 ? (event.clientX - first[1]) / dt : 0;
+
+      const targets = snapTargets();
+      const x = el.scrollLeft;
+      let target;
+      if (velocity <= -FLING) target = targets.find((t) => t > x + 1) ?? targets[targets.length - 1];
+      else if (velocity >= FLING) target = [...targets].reverse().find((t) => t < x - 1) ?? targets[0];
+      else target = targets.reduce((best, t) => (Math.abs(t - x) < Math.abs(best - x) ? t : best), targets[0]);
+
+      if (Math.abs(target - x) < 1) {
+        finish();
+        return;
+      }
+      el.scrollTo({ left: target, behavior: reduce.matches ? 'auto' : 'smooth' });
+      settle = {
+        onScroll: () => {
+          if (Math.abs(el.scrollLeft - target) < 1) finish();
+        },
+        timer: setTimeout(finish, 1500),
+      };
+      el.addEventListener('scroll', settle.onScroll, { passive: true });
+    };
+
+    el.addEventListener('pointerup', release);
+    el.addEventListener('pointercancel', release);
+    el.addEventListener('wheel', () => { if (settle) finish(); }, { passive: true });
+    el.addEventListener('click', (event) => {
+      if (moved) {
+        event.preventDefault();
+        event.stopPropagation();
+        moved = false;
+      }
+    }, true);
+    el.addEventListener('dragstart', (event) => event.preventDefault());
+    el.addEventListener('selectstart', (event) => {
+      if (dragging) event.preventDefault();
+    });
+  });
+})();

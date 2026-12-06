@@ -6,11 +6,11 @@
   <title>Light in the Window — photo studio</title>
   <link rel="preload" href="fonts/lora-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/source-sans-3-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles/global.css?v=2026-12-06g">
-  <link rel="stylesheet" href="styles/components.css?v=2026-12-06g">
-  <link rel="stylesheet" href="styles/page-home.css?v=2026-12-06g">
-  <script src="scripts/global.js?v=2026-12-06g" defer></script>
-  <script src="scripts/page-home.js?v=2026-12-06g" defer></script>
+  <link rel="stylesheet" href="styles/global.css?v=2026-12-06s">
+  <link rel="stylesheet" href="styles/components.css?v=2026-12-06s">
+  <link rel="stylesheet" href="styles/page-home.css?v=2026-12-06s">
+  <script src="scripts/global.js?v=2026-12-06s" defer></script>
+  <script src="scripts/page-home.js?v=2026-12-06s" defer></script>
 </head>
 <body>
   <header class="header" data-header>
@@ -223,15 +223,15 @@
       </div>
       <div class="rental__cards">
         <div class="rental__row">
-          <div class="rental-feature-card">
-            <svg class="rental-feature-card__border" aria-hidden="true" data-cut-border><path /></svg>
+          <div class="rental-feature-card cut-plate">
+            <svg class="cut-plate__border" aria-hidden="true" data-cut-border><path /></svg>
             <div class="rental-feature-card__content">
               <h3 class="rental-feature-card__title text-h3">Strobe lighting</h3>
               <p class="rental-feature-card__body text-body-l">Two to three strobe heads in every room, with softboxes, umbrellas, reflectors and stands beside them. Triggers are at reception, and you're welcome to bring your own gear.</p>
             </div>
           </div>
-          <div class="rental-feature-card">
-            <svg class="rental-feature-card__border" aria-hidden="true" data-cut-border><path /></svg>
+          <div class="rental-feature-card cut-plate">
+            <svg class="cut-plate__border" aria-hidden="true" data-cut-border><path /></svg>
             <div class="rental-feature-card__content">
               <h3 class="rental-feature-card__title text-h3">Dressing room</h3>
               <p class="rental-feature-card__body text-body-l">A separate room, not a corner of the studio: full-length mirror, a rail with hangers, sockets for irons and curlers. Opens an hour before your slot, so you're ready before the shoot starts.</p>
@@ -239,15 +239,15 @@
           </div>
         </div>
         <div class="rental__row">
-          <div class="rental-feature-card">
-            <svg class="rental-feature-card__border" aria-hidden="true" data-cut-border><path /></svg>
+          <div class="rental-feature-card cut-plate">
+            <svg class="cut-plate__border" aria-hidden="true" data-cut-border><path /></svg>
             <div class="rental-feature-card__content">
               <h3 class="rental-feature-card__title text-h3">Props</h3>
               <p class="rental-feature-card__body text-body-l">Everything that stands in the room: vintage china and candlesticks in Provence, books and lamps in the Library, armchairs and mirrors in the Victorian. Move and shoot whatever you need — no need to ask.</p>
             </div>
           </div>
-          <div class="rental-feature-card">
-            <svg class="rental-feature-card__border" aria-hidden="true" data-cut-border><path /></svg>
+          <div class="rental-feature-card cut-plate">
+            <svg class="cut-plate__border" aria-hidden="true" data-cut-border><path /></svg>
             <div class="rental-feature-card__content">
               <h3 class="rental-feature-card__title text-h3">Backdrops</h3>
               <p class="rental-feature-card__body text-body-l">Paper and fabric backdrops in the Cyclorama — paper for a clean seamless sweep, fabric when you want texture. We roll them out and put them away ourselves; just tell us which one you'd like.</p>
@@ -323,6 +323,163 @@
               </a>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Сертификат (Figma: certificate). Плашка CutPlate; текст и квадратное видео одной
+         группой по центру. На 768 и 360 подпись с кнопкой уходят под видео. «Видео» —
+         анимированный WebP (цвет фона совпадает с плашкой во всех браузерах, у видео
+         нет): стартует, когда целиком в экране, играет один раз (аннотация блока). -->
+    <section class="certificate" id="certificate" aria-labelledby="certificate-title">
+      <div class="certificate__plate cut-plate">
+        <svg class="cut-plate__border" aria-hidden="true" data-cut-border><path /></svg>
+        <div class="certificate__row">
+          <div class="certificate__text-column">
+            <div class="certificate__info">
+              <div class="certificate__details">
+                <div class="certificate__heading">
+                  <h2 class="certificate__title text-h2" id="certificate-title">A photo session you can give as a gift</h2>
+                  <p class="certificate__text text-body-l">Thirty photographs to keep. Session can be booked any day within three months.</p>
+                </div>
+                <p class="certificate__price text-body-l">from €179</p>
+                <p class="certificate__note text-body-l">4 photoshoots to choose from</p>
+              </div>
+              <svg class="certificate__star decorative-star decorative-star--light" viewBox="0 0 17 30" aria-hidden="true"><path d="M8.5 0L9.07541 4.96807C9.60647 9.55323 12.6896 13.4453 17 15C12.6896 16.5547 9.60647 20.4468 9.07541 25.0319L8.5 30L7.92459 25.0319C7.39352 20.4468 4.31041 16.5547 0 15C4.31041 13.4453 7.39352 9.55323 7.92459 4.96807L8.5 0Z" /></svg>
+              <div class="certificate__cta">
+                <p class="certificate__cta-note text-body-s">Sent to your email right after payment</p>
+                <a class="certificate__button button button--light text-label-button" href="pages/certificates.html" data-dash-follow>
+                  Choose a gift
+                  <svg class="button__border" aria-hidden="true"><rect /></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="certificate__video">
+            <img class="certificate__video-media" src="images/certificate/envelope-opening-start.webp" width="720" height="720" alt="An envelope opens to show a Love Story gift certificate" loading="lazy" decoding="async" data-play-once="images/certificate/envelope-opening.webp" data-play-once-end="images/certificate/envelope-opening-end.webp">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Отзывы (Figma: reviews, ReviewCard). Лента в один ряд от левого поля страницы,
+         уходит за правый край; листается свайпом, тачпадом и перетаскиванием мышью,
+         карточка доводится к левому полю (решение 6 декабря 2026). Карточки одной
+         высоты по самой высокой, подпись прижата к низу (аннотация блока). -->
+    <section class="reviews" id="reviews" aria-labelledby="reviews-title">
+      <svg class="reviews__defs" aria-hidden="true" focusable="false">
+        <defs>
+          <path id="rating-star" d="M17 0L21.0132 12.2229L34 12.2229L23.4934 19.7771L27.5066 32L17 24.4458L6.49342 32L10.5066 19.7771L0 12.2229L12.9868 12.2229L17 0Z" />
+        </defs>
+      </svg>
+      <h2 class="reviews__title text-h2" id="reviews-title">What people think about us</h2>
+      <div class="reviews__gallery">
+        <div class="reviews__viewport" tabindex="0" role="region" aria-label="Reviews" data-drag-scroll>
+          <div class="reviews__track">
+            <article class="review-card">
+              <svg class="review-card__border" aria-hidden="true"><rect /></svg>
+              <div class="rating-row" role="img" aria-label="Rated 5 out of 5">
+                <svg class="rating-row__star" viewBox="0 0 34 32" aria-hidden="true"><use href="#rating-star" /></svg>
+                <svg class="rating-row__star" viewBox="0 0 34 32" aria-hidden="true"><use href="#rating-star" /></svg>
+                <svg class="rating-row__star" viewBox="0 0 34 32" aria-hidden="true"><use href="#rating-star" /></svg>
+                <svg class="rating-row__star" viewBox="0 0 34 32" aria-hidden="true"><use href="#rating-star" /></svg>
+                <svg class="rating-row__star" viewBox="0 0 34 32" aria-hidden="true"><use href="#rating-star" /></svg>
+              </div>
+              <p class="review-card__review text-body-l">I shoot families here about once a month, always the Provence. People walk in and relax on their own. No ten minutes of small talk first. Lighting is set, props are in place; I bring a camera and nothing else.</p>
+              <p class="review-card__meta">
+                <span class="review-card__name text-body-s">Daniel R.</span>
+                <time class="review-card__date text-body-s" datetime="2026-07-21">21 July 2026</time>
+              </p>
+            </article>
+            <article class="review-card">
+              <svg class="review-card__border" aria-hidden="true"><rect /></svg>
+              <div class="rating-row" role="img" aria-label="Rated 5 out of 5">
+                <svg class="rating-row__star" viewBox="0 0 34 32" aria-hidden="true"><use href="#rating-star" /></svg>
+                <svg class="rating-row__star" viewBox="0 0 34 32" aria-hidden="true"><use href="#rating-star" /></svg>
+                <svg class="rating-row__star" viewBox="0 0 34 32" aria-hidden="true"><use href="#rating-star" /></svg>
+                <svg class="rating-row__star" viewBox="0 0 34 32" aria-hidden="true"><use href="#rating-star" /></svg>
+                <svg class="rating-row__star" viewBox="0 0 34 32" aria-hidden="true"><use href="#rating-star" /></svg>
+              </div>
+              <p class="review-card__review text-body-l">I was sure we'd freeze up and look posed. Half the shots came out mid-movement, and choosing favourites from thirty is impossible.</p>
+              <p class="review-card__meta">
+                <span class="review-card__name text-body-s">Hannah P.</span>
+                <time class="review-card__date text-body-s" datetime="2026-06-03">3 June 2026</time>
+              </p>
+            </article>
+            <article class="review-card">
+              <svg class="review-card__border" aria-hidden="true"><rect /></svg>
+              <div class="rating-row" role="img" aria-label="Rated 5 out of 5">
+                <svg class="rating-row__star" viewBox="0 0 34 32" aria-hidden="true"><use href="#rating-star" /></svg>
+                <svg class="rating-row__star" viewBox="0 0 34 32" aria-hidden="true"><use href="#rating-star" /></svg>
+                <svg class="rating-row__star" viewBox="0 0 34 32" aria-hidden="true"><use href="#rating-star" /></svg>
+                <svg class="rating-row__star" viewBox="0 0 34 32" aria-hidden="true"><use href="#rating-star" /></svg>
+                <svg class="rating-row__star" viewBox="0 0 34 32" aria-hidden="true"><use href="#rating-star" /></svg>
+              </div>
+              <p class="review-card__review text-body-l">Bought my sister a certificate the evening before her birthday. It was in my inbox within a minute.</p>
+              <p class="review-card__meta">
+                <span class="review-card__name text-body-s">Claire M.</span>
+                <time class="review-card__date text-body-s" datetime="2026-05-29">29 May 2026</time>
+              </p>
+            </article>
+            <article class="review-card">
+              <svg class="review-card__border" aria-hidden="true"><rect /></svg>
+              <div class="rating-row" role="img" aria-label="Rated 5 out of 5">
+                <svg class="rating-row__star" viewBox="0 0 34 32" aria-hidden="true"><use href="#rating-star" /></svg>
+                <svg class="rating-row__star" viewBox="0 0 34 32" aria-hidden="true"><use href="#rating-star" /></svg>
+                <svg class="rating-row__star" viewBox="0 0 34 32" aria-hidden="true"><use href="#rating-star" /></svg>
+                <svg class="rating-row__star" viewBox="0 0 34 32" aria-hidden="true"><use href="#rating-star" /></svg>
+                <svg class="rating-row__star" viewBox="0 0 34 32" aria-hidden="true"><use href="#rating-star" /></svg>
+              </div>
+              <p class="review-card__review text-body-l">Needed headshots for work. We shot in the Cyclorama: clean background, nothing competing. The first ones I actually like.</p>
+              <p class="review-card__meta">
+                <span class="review-card__name text-body-s">Mark T.</span>
+                <time class="review-card__date text-body-s" datetime="2026-04-14">14 April 2026</time>
+              </p>
+            </article>
+          </div>
+        </div>
+        <div class="reviews__cta">
+          <a class="reviews__button button button--light text-label-button" href="#" data-dash-follow>
+            See more reviews
+            <svg class="button__border" aria-hidden="true"><rect /></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Контакты (Figma: contacts, address-card). Карта подложкой на всю ширину,
+         карточка адреса поверх у левого поля, по центру по высоте; на 360 карточка
+         над картой с нахлёстом. Карта — заглушка-картинка (OpenStreetMap, решение
+         1 декабря 2026), интерактивная встанет позже. -->
+    <section class="contacts" id="contacts" aria-labelledby="contacts-title">
+      <h2 class="contacts__title text-h2" id="contacts-title">Contacts</h2>
+      <div class="contacts__body">
+        <div class="address-card cut-plate">
+          <svg class="cut-plate__border" aria-hidden="true" data-cut-border><path /></svg>
+          <div class="address-card__content">
+            <address class="address-card__location">
+              <p class="address-card__address text-body-l">18 Alderwick Mews, Dublin 8</p>
+              <p class="address-card__entrance text-body-l">Entrance 1, from the street, 3rd floor</p>
+            </address>
+            <a class="address-card__button button button--dark text-label-button" href="#" data-dash-follow>
+              Find us on Google Maps
+              <svg class="button__border" aria-hidden="true"><rect /></svg>
+            </a>
+            <div class="address-card__reach">
+              <p class="address-card__opening-hours text-body-l">Daily, 9:00–22:00</p>
+              <a class="address-card__phone text-body-l" href="tel:+35315550182">+353 1 555 0182</a>
+              <a class="address-card__email text-body-l" href="mailto:info@lightinthewindow.com">info@lightinthewindow.com</a>
+              <ul class="address-card__social">
+                <li><a class="social-icon social-icon--dark social-icon--telegram" href="#" aria-label="Telegram"></a></li>
+                <li><a class="social-icon social-icon--dark social-icon--whatsapp" href="#" aria-label="WhatsApp"></a></li>
+                <li><a class="social-icon social-icon--dark social-icon--vk" href="#" aria-label="VK"></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="contacts__map">
+          <img class="contacts__map-image" src="images/contacts/map-placeholder-1920.jpg" srcset="images/contacts/map-placeholder-960.jpg 960w, images/contacts/map-placeholder-1920.jpg 1920w" sizes="100vw" width="1920" height="758" alt="Map of Dublin city centre around the studio" loading="lazy" decoding="async">
+          <p class="contacts__map-credit">© OpenStreetMap contributors</p>
         </div>
       </div>
     </section>

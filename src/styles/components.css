@@ -506,13 +506,18 @@
 }
 
 .social-icon--light { background-color: var(--color-button-light); }
+.social-icon--dark { background-color: var(--color-button-dark); }
 .social-icon--telegram { --social-icon: url("../images/social/telegram.svg"); }
 .social-icon--whatsapp { --social-icon: url("../images/social/whatsapp.svg"); }
 .social-icon--vk { --social-icon: url("../images/social/vk.svg"); }
 
 @media (hover: hover) {
   .social-icon--light:hover {
-    background-color: var(--color-button-light-hover);
+    background-color: var(--color-accent-light-60);
+  }
+
+  .social-icon--dark:hover {
+    background-color: var(--color-button-dark-hover);
   }
 }
 
@@ -821,11 +826,17 @@
 }
 
 /* ==========================================================================
-   Плашки с вырезанными уголками (Figma: *__corner-anchor — круги центрами
-   в углах). Заливка вырезается маской без скрипта. Пунктир по вогнутым
-   уголкам рисует scripts/global.js ([data-cut-border]): ему нужны радиус
-   круга пунктира и отступ пунктира от края в px, поэтому оба значения —
-   зарегистрированные свойства (их вычисленное значение — длина).
+   CutPlate — плашка с вырезанными уголками (Figma: *__corner-anchor — круги
+   центрами в углах; RentalFeatureCard, certificate__plate). Один носитель
+   приёма: плашка задаёт заливку, цвет пунктира и три размера.
+   Заливка вырезается маской без скрипта. Пунктир 5/3 линией 1 внутрь по
+   вогнутым уголкам рисует scripts/global.js ([data-cut-border]): ему нужны
+   радиус круга пунктира и отступ пунктира от края в px, поэтому оба
+   значения — зарегистрированные свойства (их вычисленное значение — длина).
+     --cut-corner-radius  радиус выреза заливки
+     --cut-border-radius  радиус уголка пунктира (концентричен вырезу)
+     --cut-border-inset   отступ пунктира от края
+     --cut-plate-fill / --cut-plate-line  цвета заливки и пунктира
    ========================================================================== */
 
 @property --cut-border-radius {
@@ -840,35 +851,17 @@
   initial-value: 0px;
 }
 
-/* ==========================================================================
-   RentalFeatureCard — пункт «что входит» (Figma: RentalFeatureCard).
-   Плашка color/accent/light, уголки — круги size/rental-corner центрами
-   в углах; пунктир 5/3 линией 1 внутрь, его уголки — круги
-   size/rental-corner-border (концентричны вырезам плашки).
-   Поля space/50 сверху и снизу, space/card-pad по бокам. Состояний нет.
-   ========================================================================== */
-
-.rental-feature-card {
-  --cut-corner-radius: calc(var(--size-rental-corner) / 2);
-  --cut-border-radius: calc(var(--size-rental-corner-border) / 2);
-  /* Пунктир концентричен вырезам (tokens.md: круг пунктира = вырез + 20),
-     поэтому отступ от края — полуразность диаметров: 10 на всех ширинах. */
-  --cut-border-inset: calc((var(--size-rental-corner-border) - var(--size-rental-corner)) / 2);
-
+.cut-plate {
   position: relative;
   isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  padding: var(--space-50) var(--space-card-pad);
-  color: var(--color-text-dark);
 }
 
-.rental-feature-card::before {
+.cut-plate::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-color: var(--color-accent-light);
+  background-color: var(--cut-plate-fill);
   -webkit-mask:
     radial-gradient(circle at 0 0, transparent var(--cut-corner-radius), #000 calc(var(--cut-corner-radius) + 0.5px)),
     radial-gradient(circle at 100% 0, transparent var(--cut-corner-radius), #000 calc(var(--cut-corner-radius) + 0.5px)),
@@ -883,7 +876,7 @@
   mask-composite: intersect;
 }
 
-.rental-feature-card__border {
+.cut-plate__border {
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -892,9 +885,32 @@
   max-width: none;
   overflow: visible;
   fill: none;
-  stroke: var(--color-line-dark);
+  stroke: var(--cut-plate-line);
   stroke-width: 1px;
   stroke-dasharray: 5 3;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   RentalFeatureCard — пункт «что входит» (Figma: RentalFeatureCard).
+   CutPlate: заливка color/accent/light, уголки — круги size/rental-corner;
+   уголки пунктира — круги size/rental-corner-border.
+   Поля space/50 сверху и снизу, space/card-pad по бокам. Состояний нет.
+   ========================================================================== */
+
+.rental-feature-card {
+  --cut-plate-fill: var(--color-accent-light);
+  --cut-plate-line: var(--color-line-dark);
+  --cut-corner-radius: calc(var(--size-rental-corner) / 2);
+  --cut-border-radius: calc(var(--size-rental-corner-border) / 2);
+  /* Пунктир концентричен вырезам (tokens.md: круг пунктира = вырез + 20),
+     поэтому отступ от края — полуразность диаметров: 10 на всех ширинах. */
+  --cut-border-inset: calc((var(--size-rental-corner-border) - var(--size-rental-corner)) / 2);
+
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-50) var(--space-card-pad);
+  color: var(--color-text-dark);
 }
 
 /* Заголовок → текст: space/text, как на всех кадрах главной (в мастере
@@ -939,4 +955,130 @@
   width: var(--size-decorative-star-w);
   height: var(--size-decorative-star-h);
   fill: var(--color-line-dark);
+}
+
+.decorative-star--light {
+  fill: var(--color-line-light);
+}
+
+/* ==========================================================================
+   ReviewCard — карточка отзыва (Figma: ReviewCard). Светлая плашка, внутри
+   пунктирная рамка на отступе space/card-border; звёзды, текст, подпись
+   с именем и датой. Подпись прижата к низу: в ленте карточки одной высоты
+   по самой высокой (аннотация блока reviews).
+   ========================================================================== */
+
+.review-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-30);
+  flex-shrink: 0;
+  width: var(--size-review-card-width);
+  padding: var(--space-card-pad);
+  border-radius: var(--radius-card);
+  background-color: var(--color-accent-light);
+  color: var(--color-text-dark);
+}
+
+.review-card__border {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.review-card__border rect {
+  x: calc(var(--space-card-border) + 0.5px);
+  y: calc(var(--space-card-border) + 0.5px);
+  width: calc(100% - 2 * var(--space-card-border) - 1px);
+  height: calc(100% - 2 * var(--space-card-border) - 1px);
+  rx: calc(var(--radius-card-border) - 0.5px);
+  ry: calc(var(--radius-card-border) - 0.5px);
+  fill: none;
+  stroke: var(--color-line-dark);
+  stroke-width: 1px;
+  stroke-dasharray: 5 3;
+}
+
+.review-card__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  color: var(--color-text-dark-60);
+}
+
+/* RatingRow — ряд из пяти звёзд (Figma: RatingRow). */
+
+.rating-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-tight);
+}
+
+.rating-row__star {
+  width: var(--size-rating-star-w);
+  height: var(--size-rating-star-h);
+  fill: currentColor;
+}
+
+/* ==========================================================================
+   AddressCard — карточка адреса (Figma: address-card). CutPlate: заливка
+   color/accent/light, вырезы size/address-corner, рамка сплошная (не
+   пунктир) по кругам size/address-corner-line. Содержимое по центру:
+   адрес и вход → кнопка → часы, телефон, почта, соцсети.
+   ========================================================================== */
+
+.address-card {
+  --cut-plate-fill: var(--color-accent-light);
+  --cut-plate-line: var(--color-line-dark);
+  --cut-corner-radius: calc(var(--size-address-corner) / 2);
+  --cut-border-radius: calc(var(--size-address-corner-line) / 2);
+  --cut-border-inset: calc((var(--size-address-corner-line) - var(--size-address-corner)) / 2);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--size-address-card-width);
+  height: var(--size-address-card-height);
+  color: var(--color-text-dark);
+  text-align: center;
+}
+
+.address-card .cut-plate__border {
+  stroke-dasharray: none;
+}
+
+.address-card__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-button);
+  width: var(--size-address-content-width);
+}
+
+.address-card__location,
+.address-card__reach {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-text);
+  font-style: normal;
+}
+
+.address-card__social {
+  display: flex;
+  gap: var(--space-inline-gap);
+}
+
+@media (max-width: 1203px) {
+  .address-card__location,
+  .address-card__reach,
+  .address-card__button {
+    align-self: stretch;
+  }
 }

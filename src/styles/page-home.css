@@ -594,3 +594,335 @@
     width: 100%;
   }
 }
+
+/* ==========================================================================
+   Сертификат (Figma: certificate). Плашка CutPlate в полях страницы: уголки
+   size/cert-corner, пунктир size/cert-corner-border с отступом
+   space/plate-border (концентричны). Текст и видео — группа по центру с
+   зазором space/subblock; при сужении сжимается видео, текст своей ширины.
+   На 768 и 360 колонка рассыпается: текст, видео, подпись с кнопкой. Кадров
+   между 1180 и 768 нет; столбиком с 1147 (брейкпоинт колонок rental), иначе
+   видео в ряду сжималось до 120.
+   ========================================================================== */
+
+.certificate {
+  padding-inline: var(--space-page);
+}
+
+.certificate__plate {
+  --cut-plate-fill: var(--color-accent-dark);
+  --cut-plate-line: var(--color-line-light);
+  --cut-corner-radius: calc(var(--size-cert-corner) / 2);
+  --cut-border-radius: calc(var(--size-cert-corner-border) / 2);
+  --cut-border-inset: var(--space-plate-border);
+
+  padding: var(--space-cta-plate-y) var(--space-cta-plate-x);
+  color: var(--color-text-light);
+  text-align: center;
+}
+
+.certificate__row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-subblock);
+}
+
+.certificate__text-column {
+  display: flex;
+  flex: 0 1 var(--size-text-column);
+  justify-content: center;
+  min-width: 0;
+}
+
+.certificate__info,
+.certificate__details,
+.certificate__heading,
+.certificate__cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.certificate__info {
+  width: 100%;
+  gap: var(--space-group);
+}
+
+.certificate__details {
+  width: 100%;
+  gap: var(--space-text);
+}
+
+.certificate__heading {
+  width: 100%;
+  gap: var(--space-title-text);
+}
+
+.certificate__title {
+  width: 100%;
+}
+
+.certificate__text {
+  width: 100%;
+  max-width: var(--size-cert-text);
+}
+
+.certificate__cta {
+  gap: var(--space-tight);
+}
+
+.certificate__button {
+  width: round(38.6rem, 1px);
+}
+
+/* Видео сжимается первым: большая доля сжатия. */
+.certificate__video {
+  flex: 0 1000 var(--size-video-max);
+  min-width: 0;
+  aspect-ratio: 1;
+}
+
+.certificate__video-media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Фон кадров перекрашен в цвет плашки, но не ровный (виньетка ±3), поэтому
+     края растушёваны — фон перетекает в плашку без шва (решения 6 декабря
+     2026). Сверху поле уже: печать на последнем кадре в 4 % от края; слева
+     в 7 % хвост тени — пусть гаснет. */
+  -webkit-mask:
+    linear-gradient(to right, transparent, #000 8%, #000 92%, transparent),
+    linear-gradient(to bottom, transparent, #000 3.5%, #000 92%, transparent);
+  -webkit-mask-composite: source-in;
+  mask:
+    linear-gradient(to right, transparent, #000 8%, #000 92%, transparent),
+    linear-gradient(to bottom, transparent, #000 3.5%, #000 92%, transparent);
+  mask-composite: intersect;
+}
+
+@media (max-width: 1203px) {
+  .certificate__star {
+    display: none;
+  }
+
+  .certificate__button {
+    width: 33rem;
+  }
+}
+
+@media (max-width: 1147px) {
+  .certificate__row {
+    flex-direction: column;
+  }
+
+  .certificate__text-column,
+  .certificate__info {
+    display: contents;
+  }
+
+  .certificate__details {
+    max-width: var(--size-text-column);
+  }
+
+  .certificate__video {
+    flex: none;
+    order: 1;
+    width: 100%;
+    max-width: var(--size-video-max);
+  }
+
+  .certificate__cta {
+    order: 2;
+    width: 100%;
+  }
+}
+
+@media (max-width: 743px) {
+  .certificate__details,
+  .certificate__cta {
+    padding-inline: var(--space-card-gap);
+  }
+
+  .certificate__button {
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
+   Отзывы (Figma: reviews). Лента от левого поля страницы, уходит за правый
+   край; прокрутка нативная с доводкой к полю, мышью перетаскивается
+   (global.js, data-drag-scroll). Полосы прокрутки нет, как в макете.
+   ========================================================================== */
+
+.reviews {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-title);
+}
+
+.reviews__defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.reviews__title {
+  padding-inline: var(--space-page);
+  text-align: center;
+}
+
+.reviews__gallery {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-button);
+  align-self: stretch;
+}
+
+.reviews__viewport {
+  position: relative;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--space-page);
+  scrollbar-width: none;
+}
+
+.reviews__viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.reviews__viewport:focus-visible {
+  outline-offset: -2px;
+}
+
+.reviews__viewport.is-dragging {
+  scroll-snap-type: none;
+  user-select: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .reviews__viewport {
+    cursor: grab;
+  }
+
+  .reviews__viewport.is-dragging {
+    cursor: grabbing;
+  }
+}
+
+.reviews__track {
+  display: flex;
+  gap: var(--space-card-gap);
+  width: max-content;
+  padding-inline: var(--space-page);
+}
+
+.reviews__track > .review-card {
+  min-height: var(--size-shoots-review-card-height);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.reviews__cta {
+  display: flex;
+  justify-content: center;
+  padding-inline: var(--space-page);
+}
+
+.reviews__button {
+  width: round(29rem, 1px);
+}
+
+@media (max-width: 1203px) {
+  .reviews__track > .review-card {
+    min-height: 0;
+  }
+
+  .reviews__button {
+    width: 33rem;
+  }
+}
+
+@media (max-width: 743px) {
+  .reviews__button {
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
+   Контакты (Figma: contacts). Карта подложкой на всю ширину, карточка адреса
+   поверх у левого поля (space/page), по центру по высоте; высоту блока
+   задают карточка и поля space/group. На 360 карточка над картой, нахлёст
+   −96, карта 378 (оба числом, tokens.md). Карта — заглушка-картинка,
+   обрезается по центру.
+   ========================================================================== */
+
+.contacts {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-title);
+}
+
+.contacts__title {
+  padding-inline: var(--space-page);
+  text-align: center;
+}
+
+.contacts__body {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  padding-block: var(--space-group);
+  padding-inline-start: var(--space-page);
+}
+
+.contacts__body > .address-card {
+  z-index: 1;
+}
+
+.contacts__map {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.contacts__map-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.contacts__map-credit {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding-inline: var(--space-tight);
+  background-color: var(--color-accent-light-60);
+  color: var(--color-text-dark);
+  font-size: var(--font-body-s);
+  line-height: 1.4;
+}
+
+@media (max-width: 743px) {
+  .contacts__body {
+    flex-direction: column;
+    padding: 0;
+  }
+
+  .contacts__body > .address-card {
+    margin-bottom: -9.6rem;
+  }
+
+  .contacts__map {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: 37.8rem;
+  }
+}

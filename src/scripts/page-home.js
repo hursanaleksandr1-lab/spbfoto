@@ -204,3 +204,57 @@
   window.addEventListener('load', remeasure);
   motion.addEventListener('change', queue);
 })();
+
+// ---------- Сертификат: анимация один раз ----------
+// Аннотация блока certificate: запуск, когда «видео» целиком попало в экран,
+// проигрывается один раз и останавливается на последнем кадре. Это
+// анимированный WebP с одним проходом (решение 6 декабря 2026: у видео фон
+// в Safari светлее плашки). До запуска — первый кадр; файл анимации
+// подгружается заранее, на подлёте, и подменяет кадр, когда готов. При
+// уменьшенном движении — сразу последний кадр.
+(() => {
+  const images = document.querySelectorAll('img[data-play-once]');
+  if (!images.length) return;
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (motion.matches || !('IntersectionObserver' in window)) {
+    images.forEach((img) => { img.src = img.dataset.playOnceEnd; });
+    return;
+  }
+
+  const ready = new Map();
+  const preload = (img) => {
+    if (ready.has(img)) return ready.get(img);
+    // Заранее, но в память не декодируем: анимация должна начаться с начала
+    // в момент подмены, а не тогда, когда загрузилась.
+    const promise = fetch(img.dataset.playOnce).then((r) => r.blob()).then((blob) => URL.createObjectURL(blob));
+    ready.set(img, promise);
+    return promise;
+  };
+
+  const near = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      near.unobserve(entry.target);
+      preload(entry.target);
+    });
+  }, { rootMargin: '100% 0px' });
+
+  const full = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      // Если картинка выше окна, «целиком» — сколько влезает.
+      const need = Math.min(1, window.innerHeight / entry.boundingClientRect.height) - 0.01;
+      if (!entry.isIntersecting || entry.intersectionRatio < need) return;
+      const img = entry.target;
+      full.unobserve(img);
+      preload(img)
+        .then((url) => { img.src = url; })
+        .catch(() => { img.src = img.dataset.playOnceEnd; });
+    });
+  }, { threshold: Array.from({ length: 21 }, (_, i) => i / 20).concat(0.99) });
+
+  images.forEach((img) => {
+    near.observe(img);
+    full.observe(img);
+  });
+})();
