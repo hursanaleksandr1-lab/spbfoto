@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="../styles/global.css?v=2026-12-08m">
   <link rel="stylesheet" href="../styles/components.css?v=2026-12-08m">
   <link rel="stylesheet" href="../styles/page-room.css?v=2026-12-08o">
+  <script src="../scripts/page-room.js?v=2026-12-08m" defer></script>
   <script src="../scripts/global.js?v=2026-12-08m" defer></script>
 </head>
 <body>
@@ -133,6 +134,195 @@
             <dd class="room-spec-card__value text-body-l">Seamless white, 6 × 5 m,<br> 2.5 m curve</dd>
           </div>
         </dl>
+      </div>
+    </section>
+
+    <!-- Цены (Figma: RoomPrices, cyclorama-1920 / 1180 / 768 / 360). Как у других залов,
+         плюс строки Циклорамы: фоны и дым-машина в «входит», четвёртая строка
+         аккордеона Backdrops, снег, порванный фон и залог за фон в «добавить». -->
+    <section class="room-prices" aria-labelledby="room-prices-title">
+      <h2 class="room-prices__title text-h2" id="room-prices-title">Prices</h2>
+      <div class="room-prices__body">
+        <div class="room-prices__included">
+          <p class="room-prices__lead text-h4">What is included in the rental for €40 per hour:</p>
+          <div class="room-prices__plate">
+            <ul class="room-prices__list">
+              <li class="room-prices__item"><svg class="room-prices__marker list-marker" viewBox="0 0 9 16" aria-hidden="true"><path d="M4.5 0L4.80463 2.64964C5.08578 5.09505 6.71802 7.17081 9 8C6.71802 8.82919 5.08578 10.9049 4.80463 13.3504L4.5 16L4.19537 13.3504C3.91422 10.9049 2.28198 8.82919 0 8C2.28198 7.17081 3.91422 5.09505 4.19537 2.64964L4.5 0Z" /></svg><span class="room-prices__item-label text-body-l">Up to 8 people</span></li>
+              <li class="room-prices__item"><svg class="room-prices__marker list-marker" viewBox="0 0 9 16" aria-hidden="true"><path d="M4.5 0L4.80463 2.64964C5.08578 5.09505 6.71802 7.17081 9 8C6.71802 8.82919 5.08578 10.9049 4.80463 13.3504L4.5 16L4.19537 13.3504C3.91422 10.9049 2.28198 8.82919 0 8C2.28198 7.17081 3.91422 5.09505 4.19537 2.64964L4.5 0Z" /></svg><span class="room-prices__item-label text-body-l">Dressing room, an hour before the shoot</span></li>
+              <li class="room-prices__item"><svg class="room-prices__marker list-marker" viewBox="0 0 9 16" aria-hidden="true"><path d="M4.5 0L4.80463 2.64964C5.08578 5.09505 6.71802 7.17081 9 8C6.71802 8.82919 5.08578 10.9049 4.80463 13.3504L4.5 16L4.19537 13.3504C3.91422 10.9049 2.28198 8.82919 0 8C2.28198 7.17081 3.91422 5.09505 4.19537 2.64964L4.5 0Z" /></svg><span class="room-prices__item-label text-body-l">Paper, fabric and latex backdrops</span></li>
+              <li class="room-prices__item"><svg class="room-prices__marker list-marker" viewBox="0 0 9 16" aria-hidden="true"><path d="M4.5 0L4.80463 2.64964C5.08578 5.09505 6.71802 7.17081 9 8C6.71802 8.82919 5.08578 10.9049 4.80463 13.3504L4.5 16L4.19537 13.3504C3.91422 10.9049 2.28198 8.82919 0 8C2.28198 7.17081 3.91422 5.09505 4.19537 2.64964L4.5 0Z" /></svg><span class="room-prices__item-label text-body-l">Smoke machine</span></li>
+            </ul>
+            <div class="room-prices__accordion" data-accordion>
+                <div class="accordion-row">
+                  <h3 class="accordion-row__heading">
+                    <button class="accordion-row__head" type="button" aria-expanded="false" aria-controls="room-prices-equipment-1" id="room-prices-equipment-1-head">
+                      <span class="accordion-row__title text-body-l">Lighting</span>
+                      <svg class="accordion-row__marker accordion-marker" viewBox="0 0 16 16" aria-hidden="true"><rect x="0" y="7.5" width="16" height="1" /><rect x="7.5" y="0" width="1" height="16" /></svg>
+                    </button>
+                  </h3>
+                  <div class="accordion-row__panel" id="room-prices-equipment-1" role="region" aria-labelledby="room-prices-equipment-1-head" inert>
+                    <div class="accordion-row__clip">
+                      <div class="accordion-row__content">
+                        <ul class="accordion-row__column">
+                          <li class="accordion-row__item text-body-s">Godox QS400II strobes</li>
+                          <li class="accordion-row__item text-body-s">Aputure Amaran T2C</li>
+                        </ul>
+                        <ul class="accordion-row__column">
+                          <li class="accordion-row__item text-body-s">Godox SL II 200W</li>
+                          <li class="accordion-row__item text-body-s">GreenBean 200 bw</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="accordion-row">
+                  <h3 class="accordion-row__heading">
+                    <button class="accordion-row__head" type="button" aria-expanded="false" aria-controls="room-prices-equipment-2" id="room-prices-equipment-2-head">
+                      <span class="accordion-row__title text-body-l">Modifiers</span>
+                      <svg class="accordion-row__marker accordion-marker" viewBox="0 0 16 16" aria-hidden="true"><rect x="0" y="7.5" width="16" height="1" /><rect x="7.5" y="0" width="1" height="16" /></svg>
+                    </button>
+                  </h3>
+                  <div class="accordion-row__panel" id="room-prices-equipment-2" role="region" aria-labelledby="room-prices-equipment-2-head" inert>
+                    <div class="accordion-row__clip">
+                      <div class="accordion-row__content">
+                        <ul class="accordion-row__column">
+                          <li class="accordion-row__item text-body-s">Godox octabox 120 cm with grid</li>
+                          <li class="accordion-row__item text-body-s">Godox strip box 35 × 160 cm with grid</li>
+                          <li class="accordion-row__item text-body-s">Godox softbox 60 × 90 cm with grid</li>
+                        </ul>
+                        <ul class="accordion-row__column">
+                          <li class="accordion-row__item text-body-s">Godox beauty dish with grid</li>
+                          <li class="accordion-row__item text-body-s">Godox CS85D spherical softbox</li>
+                          <li class="accordion-row__item text-body-s">Godox UB-165W umbrella</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="accordion-row">
+                  <h3 class="accordion-row__heading">
+                    <button class="accordion-row__head" type="button" aria-expanded="false" aria-controls="room-prices-equipment-3" id="room-prices-equipment-3-head">
+                      <span class="accordion-row__title text-body-l">Colour and shape of light</span>
+                      <svg class="accordion-row__marker accordion-marker" viewBox="0 0 16 16" aria-hidden="true"><rect x="0" y="7.5" width="16" height="1" /><rect x="7.5" y="0" width="1" height="16" /></svg>
+                    </button>
+                  </h3>
+                  <div class="accordion-row__panel" id="room-prices-equipment-3" role="region" aria-labelledby="room-prices-equipment-3-head" inert>
+                    <div class="accordion-row__clip">
+                      <div class="accordion-row__content">
+                        <ul class="accordion-row__column">
+                          <li class="accordion-row__item text-body-s">Aputure Amaran 300C RGB</li>
+                          <li class="accordion-row__item text-body-s">Aputure Amaran Spotlight SE 36° with gobos</li>
+                          <li class="accordion-row__item text-body-s">Falcon Eyes FEA-OST2 BW with gobos</li>
+                        </ul>
+                        <ul class="accordion-row__column">
+                          <li class="accordion-row__item text-body-s">Colour gels in seven colours</li>
+                          <li class="accordion-row__item text-body-s">Black and white flags</li>
+                          <li class="accordion-row__item text-body-s">Gold and silver reflectors</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="accordion-row">
+                  <h3 class="accordion-row__heading">
+                    <button class="accordion-row__head" type="button" aria-expanded="false" aria-controls="room-prices-equipment-4" id="room-prices-equipment-4-head">
+                      <span class="accordion-row__title text-body-l">Backdrops</span>
+                      <svg class="accordion-row__marker accordion-marker" viewBox="0 0 16 16" aria-hidden="true"><rect x="0" y="7.5" width="16" height="1" /><rect x="7.5" y="0" width="1" height="16" /></svg>
+                    </button>
+                  </h3>
+                  <div class="accordion-row__panel" id="room-prices-equipment-4" role="region" aria-labelledby="room-prices-equipment-4-head" inert>
+                    <div class="accordion-row__clip">
+                      <div class="accordion-row__content">
+                        <ul class="accordion-row__column">
+                          <li class="accordion-row__item text-body-s">Paper: white, grey, black</li>
+                          <li class="accordion-row__item text-body-s">Paper: beige, pink, red</li>
+                          <li class="accordion-row__item text-body-s">Paper: orange, green, blue</li>
+                        </ul>
+                        <ul class="accordion-row__column">
+                          <li class="accordion-row__item text-body-s">Fabric: grey, beige</li>
+                          <li class="accordion-row__item text-body-s">Latex: pink, black</li>
+                          <li class="accordion-row__item text-body-s">Wall-mounted backdrop system</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+            </div>
+          </div>
+        </div>
+        <div class="room-prices__extras">
+          <p class="room-prices__lead text-h4">What can be added:</p>
+          <div class="room-prices__plate">
+            <ul class="room-prices__list">
+              <li class="room-prices__item"><svg class="room-prices__marker list-marker" viewBox="0 0 9 16" aria-hidden="true"><path d="M4.5 0L4.80463 2.64964C5.08578 5.09505 6.71802 7.17081 9 8C6.71802 8.82919 5.08578 10.9049 4.80463 13.3504L4.5 16L4.19537 13.3504C3.91422 10.9049 2.28198 8.82919 0 8C2.28198 7.17081 3.91422 5.09505 4.19537 2.64964L4.5 0Z" /></svg><span class="room-prices__item-label text-body-l">Each person over eight: +&#8288;€5/hour</span></li>
+              <li class="room-prices__item"><svg class="room-prices__marker list-marker" viewBox="0 0 9 16" aria-hidden="true"><path d="M4.5 0L4.80463 2.64964C5.08578 5.09505 6.71802 7.17081 9 8C6.71802 8.82919 5.08578 10.9049 4.80463 13.3504L4.5 16L4.19537 13.3504C3.91422 10.9049 2.28198 8.82919 0 8C2.28198 7.17081 3.91422 5.09505 4.19537 2.64964L4.5 0Z" /></svg><span class="room-prices__item-label text-body-l">Extra hour in the dressing room: +&#8288;€10</span></li>
+              <li class="room-prices__item"><svg class="room-prices__marker list-marker" viewBox="0 0 9 16" aria-hidden="true"><path d="M4.5 0L4.80463 2.64964C5.08578 5.09505 6.71802 7.17081 9 8C6.71802 8.82919 5.08578 10.9049 4.80463 13.3504L4.5 16L4.19537 13.3504C3.91422 10.9049 2.28198 8.82919 0 8C2.28198 7.17081 3.91422 5.09505 4.19537 2.64964L4.5 0Z" /></svg><span class="room-prices__item-label text-body-l">Snow machine: +&#8288;€50</span></li>
+              <li class="room-prices__item"><svg class="room-prices__marker list-marker" viewBox="0 0 9 16" aria-hidden="true"><path d="M4.5 0L4.80463 2.64964C5.08578 5.09505 6.71802 7.17081 9 8C6.71802 8.82919 5.08578 10.9049 4.80463 13.3504L4.5 16L4.19537 13.3504C3.91422 10.9049 2.28198 8.82919 0 8C2.28198 7.17081 3.91422 5.09505 4.19537 2.64964L4.5 0Z" /></svg><span class="room-prices__item-label text-body-l">Torn backdrop: +&#8288;€15 per metre</span></li>
+              <li class="room-prices__item"><svg class="room-prices__marker list-marker" viewBox="0 0 9 16" aria-hidden="true"><path d="M4.5 0L4.80463 2.64964C5.08578 5.09505 6.71802 7.17081 9 8C6.71802 8.82919 5.08578 10.9049 4.80463 13.3504L4.5 16L4.19537 13.3504C3.91422 10.9049 2.28198 8.82919 0 8C2.28198 7.17081 3.91422 5.09505 4.19537 2.64964L4.5 0Z" /></svg><span class="room-prices__item-label text-body-l">Backdrop deposit: €50</span></li>
+              <li class="room-prices__item"><svg class="room-prices__marker list-marker" viewBox="0 0 9 16" aria-hidden="true"><path d="M4.5 0L4.80463 2.64964C5.08578 5.09505 6.71802 7.17081 9 8C6.71802 8.82919 5.08578 10.9049 4.80463 13.3504L4.5 16L4.19537 13.3504C3.91422 10.9049 2.28198 8.82919 0 8C2.28198 7.17081 3.91422 5.09505 4.19537 2.64964L4.5 0Z" /></svg><span class="room-prices__item-label text-body-l">Party, hen night, gender reveal: +&#8288;€25/hour, three hours minimum, €150 security deposit</span></li>
+            </ul>
+          </div>
+          <p class="room-prices__prepayment text-body-l">A booking is confirmed by a 50% prepayment</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Призыв (Figma: RoomCta, cyclorama-1920 / 1180 / 768 / 360).
+         Плашка CutPlate, как сертификат на главной. Надзаголовок и звезда
+         только с 1204 (hasOverline / hasStar выключены на 1180 / 768 / 360). -->
+    <section class="room-cta" aria-labelledby="room-cta-title">
+      <div class="room-cta__plate cut-plate">
+        <svg class="cut-plate__border" aria-hidden="true" data-cut-border><path /></svg>
+        <div class="room-cta__row">
+          <div class="room-cta__text">
+            <div class="room-cta__head">
+              <p class="room-cta__overline text-h3">A white space, clean as a canvas</p>
+              <h2 class="room-cta__heading text-h2" id="room-cta-title">All that’s left is to choose your time</h2>
+            </div>
+            <p class="room-cta__paragraph text-body-l">Choose a day that works for you. We'll confirm by phone and hold the room with half the sum</p>
+          </div>
+          <svg class="room-cta__star decorative-star decorative-star--light" viewBox="0 0 17 30" aria-hidden="true"><path d="M8.5 0L9.07541 4.96807C9.60647 9.55323 12.6896 13.4453 17 15C12.6896 16.5547 9.60647 20.4468 9.07541 25.0319L8.5 30L7.92459 25.0319C7.39352 20.4468 4.31041 16.5547 0 15C4.31041 13.4453 7.39352 9.55323 7.92459 4.96807L8.5 0Z" /></svg>
+          <div class="room-cta__buttons">
+            <a class="room-cta__button button button--light text-label-button" href="#booking">
+              Book the Cyclorama
+              <svg class="button__border" aria-hidden="true"><rect class="button__fill" /><rect class="button__dash" /></svg>
+            </a>
+            <a class="room-cta__button button button--dark text-label-button" href="tel:+35315550182">
+              Call us
+              <svg class="button__border" aria-hidden="true"><rect class="button__fill" /><rect class="button__dash" /></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Другие залы (Figma: OtherRooms, cyclorama-1920 / 1180 / 768 / 360).
+         Три RoomCard поровну, пропорция 593 : 700, не уже size/room-card-min.
+         Пока три помещаются — ряд; не помещаются (768, 360) — лента
+         как у отзывов на главной. Ссылки на страницы залов. -->
+    <section class="other-rooms" aria-labelledby="other-rooms-title">
+      <h2 class="other-rooms__title text-h2" id="other-rooms-title">Other rooms</h2>
+      <div class="other-rooms__viewport" tabindex="0" role="region" aria-label="Other rooms" data-drag-scroll>
+        <div class="other-rooms__track">
+            <a class="room-card" href="provence.html">
+              <img class="room-card__photo" src="../images/rooms/provence-card-594.jpg" srcset="../images/rooms/provence-card-594.jpg 594w, ../images/rooms/provence-card-1187.jpg 1187w" sizes="(min-width: 870px) 31vw, 260px" width="594" height="701" alt="" loading="lazy" decoding="async">
+              <span class="room-card__border">
+                <span class="room-plate"><span class="room-plate__label text-h4">Provence</span></span>
+              </span>
+            </a>
+            <a class="room-card" href="library.html">
+              <img class="room-card__photo" src="../images/rooms/library-card-594.jpg" srcset="../images/rooms/library-card-594.jpg 594w, ../images/rooms/library-card-1187.jpg 1187w" sizes="(min-width: 870px) 31vw, 260px" width="594" height="701" alt="" loading="lazy" decoding="async">
+              <span class="room-card__border">
+                <span class="room-plate"><span class="room-plate__label text-h4">Library</span></span>
+              </span>
+            </a>
+            <a class="room-card" href="victorian.html">
+              <img class="room-card__photo" src="../images/rooms/victorian-card-594.jpg" srcset="../images/rooms/victorian-card-594.jpg 594w, ../images/rooms/victorian-card-1187.jpg 1187w" sizes="(min-width: 870px) 31vw, 260px" width="594" height="701" alt="" loading="lazy" decoding="async">
+              <span class="room-card__border">
+                <span class="room-plate"><span class="room-plate__label text-h4">Victorian</span></span>
+              </span>
+            </a>
+        </div>
       </div>
     </section>
   </main>
