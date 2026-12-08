@@ -197,3 +197,120 @@
     max-width: var(--size-text-column);
   }
 }
+
+/* ==========================================================================
+   Заказ сертификата (Figma: checkout). Плашка CutPlate в полях страницы, как
+   RoomCta: заливка color/accent/dark, вырезы size/cert-corner, пунктир
+   size/cert-corner-border с отступом space/plate-border, поля
+   space/cta-plate-y / -x. Колонка по центру через space/group: шапка (не шире
+   size/text-column, заголовок → подпись space/title-text), звезда (только
+   с 1204), форма (не шире size/form-width, части через space/button).
+   Пилюли через space/inline-gap: с 1204 по тексту, 744–1203 одной строкой
+   равной ширины по самой длинной, до 743 сеткой в две колонки (аннотации
+   кадров 1180 / 768 / 360). Поля и согласие через space/text, галочка →
+   подпись space/inline-gap, галочка по центру подписи на всех ширинах, и
+   на 360 при двух строках (решение 8 декабря 2026); цена → кнопка space/20.
+   ========================================================================== */
+
+.checkout {
+  padding-inline: var(--space-page);
+}
+
+.checkout__plate {
+  --cut-plate-fill: var(--color-accent-dark);
+  --cut-plate-line: var(--color-line-light);
+  --cut-corner-radius: calc(var(--size-cert-corner) / 2);
+  --cut-border-radius: calc(var(--size-cert-corner-border) / 2);
+  --cut-border-inset: var(--space-plate-border);
+
+  /* Сверх 1920 плашка не растёт (tokens.md, «Резиновая вёрстка»). */
+  max-width: calc(192rem - 2 * var(--space-page));
+  margin-inline: auto;
+  padding: var(--space-cta-plate-y) var(--space-cta-plate-x);
+  color: var(--color-text-light);
+}
+
+.checkout__row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-group);
+  padding-inline: var(--space-cta-inner-x);
+}
+
+.checkout__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-title-text);
+  width: 100%;
+  max-width: var(--size-text-column);
+  text-align: center;
+}
+
+.checkout__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-button);
+  width: 100%;
+  max-width: var(--size-form-width);
+}
+
+.checkout__nominals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-inline-gap);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.checkout__fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-text);
+}
+
+.checkout__consent {
+  display: flex;
+  align-items: center;
+  gap: var(--space-inline-gap);
+  cursor: pointer;
+}
+
+.checkout__pay {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+}
+
+.checkout__price {
+  text-align: center;
+}
+
+.checkout__price[hidden] {
+  display: none;
+}
+
+@media (max-width: 1203px) {
+  .checkout__star {
+    display: none;
+  }
+
+  .checkout__nominals {
+    display: inline-grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    justify-self: start;
+    width: fit-content;
+  }
+}
+
+@media (max-width: 743px) {
+  .checkout__nominals {
+    display: grid;
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, 1fr);
+    width: auto;
+  }
+}

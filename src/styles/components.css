@@ -508,6 +508,19 @@
   stroke-dasharray: none;
 }
 
+/* Недоступная — вся кнопка под 40%, нажатия нет (tokens.md, «Неактивное
+   состояние»; Figma: Button State=Disabled). Ховер и нажатие не меняют вид. */
+.button:disabled {
+  --button-fill: var(--color-button-light);
+  opacity: 0.4;
+  cursor: default;
+  pointer-events: none;
+}
+
+.button--dark:disabled {
+  --button-fill: var(--color-button-dark);
+}
+
 /* Нажатие на сенсорном экране — как ховер (решение 8 декабря 2026). */
 @media (hover: none) {
   .button--light:active {
@@ -1855,6 +1868,198 @@
 
 @media (prefers-reduced-motion: reduce) {
   .toc-item {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   NominalPill — выбор номинала (Figma: Nominal Pill). Радиокнопка в подписи:
+   выбор ставится щелчком и не снимается, гаснет, только когда выбрана другая
+   (решение 27 сентября). Высота size/button, поля space/30, полное
+   скругление, подпись text/body-l. Обводка 1 внутрь, вне раскладки (тенью):
+   у залитого и контурного состояний одна ширина. Светлый тип — на бордовой
+   подложке: покой — обводка; наведение — заливка color/button/dark;
+   выбрано — заливка color/accent/light, текст тёмный, у выбранного реакций
+   нет. Переходы 150 мс ease-out.
+   ========================================================================== */
+
+.nominal-pill {
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--size-button);
+  padding-inline: var(--space-30);
+  border-radius: var(--radius-button);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-hover) var(--ease-hover),
+    color var(--duration-hover) var(--ease-hover),
+    box-shadow var(--duration-hover) var(--ease-hover);
+}
+
+.nominal-pill--light {
+  color: var(--color-text-light);
+  box-shadow: inset 0 0 0 1px var(--color-line-light);
+}
+
+.nominal-pill__input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+/* Фокус с клавиатуры — как наведение, по образцу Button. */
+.nominal-pill--light:has(.nominal-pill__input:focus-visible) {
+  background-color: var(--color-button-dark);
+}
+
+@media (hover: hover) {
+  .nominal-pill--light:hover {
+    background-color: var(--color-button-dark);
+  }
+}
+
+.nominal-pill--light:has(.nominal-pill__input:checked) {
+  background-color: var(--color-accent-light);
+  color: var(--color-text-dark);
+  box-shadow: inset 0 0 0 1px transparent;
+  cursor: default;
+}
+
+/* ==========================================================================
+   InputField — поле ввода (Figma: Input Field). Обёртка: строка с линией
+   (input-field__field) и под ней через space/tight сообщение об ошибке.
+   Строка — text/body-s, под ней через space/tight линия 1. Светлый тип —
+   на бордовой подложке: плейсхолдер color/text/light-60, введённое
+   значение и курсор color/text/light, линия color/line/light. В фокусе
+   плейсхолдер скрыт. Error (.input-field--error): линия и сообщение
+   color/status/error, плейсхолдер прежний (таблица в components.md).
+   Строка поля — size/input-row-height, буквы по её центру.
+   ========================================================================== */
+
+.input-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-tight);
+}
+
+.input-field__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-tight);
+}
+
+.input-field__field::after {
+  content: "";
+  height: 1px;
+  background-color: var(--input-line);
+}
+
+.input-field--light {
+  --input-line: var(--color-line-light);
+  color: var(--color-text-light);
+}
+
+.input-field--error {
+  --input-line: var(--color-status-error);
+}
+
+.input-field__input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  /* Поле ввода не обрезается text-box. Строка поля в Figma —
+     size/input-row-height, буквы (по заглавной и базовой линии) по её
+     центру. Заглавная Source Sans 3 начинается на 0,35 кегля ниже верха
+     строки 1.4, базовая линия на 0,394 выше низа, высота заглавной 0,656
+     (замер шрифта в браузере): поля внутрь сводят коробку к строке Figma. */
+  --input-row-gap: calc((var(--size-input-row-height) - 0.656em) / 2);
+  height: 1lh;
+  margin-block:
+    calc(var(--input-row-gap) - 0.35em)
+    calc(var(--input-row-gap) - 0.394em);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  outline: none;
+  caret-color: currentColor;
+  text-box: none;
+  appearance: none;
+}
+
+.input-field__input::placeholder {
+  color: var(--color-text-light-60);
+  opacity: 1;
+}
+
+.input-field__input:focus::placeholder {
+  color: transparent;
+}
+
+.input-field__error {
+  color: var(--color-status-error);
+}
+
+.input-field__error[hidden] {
+  display: none;
+}
+
+/* ==========================================================================
+   Checkbox — галочка согласия (Figma: Checkbox). Размер size/checkbox,
+   скругление radius/checkbox (пятая часть стороны), обводка 1 внутрь. Поставленная:
+   плашка заливается цветом типа, знак — противоположным. Светлый тип:
+   обводка color/line/light, поставленная — заливка color/accent/light,
+   знак color/accent/dark (12 × 9, отбит 4 слева и 5,5 сверху).
+   ========================================================================== */
+
+.checkbox {
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+  width: var(--size-checkbox);
+  height: var(--size-checkbox);
+  margin: 0;
+  border-radius: var(--radius-checkbox);
+  appearance: none;
+  cursor: pointer;
+  transition: background-color var(--duration-hover) var(--ease-hover);
+}
+
+.checkbox--light {
+  --checkbox-mark: var(--color-accent-dark);
+  box-shadow: inset 0 0 0 1px var(--color-line-light);
+}
+
+.checkbox--light:checked {
+  background-color: var(--color-accent-light);
+  box-shadow: none;
+}
+
+.checkbox::after {
+  content: "";
+  position: absolute;
+  top: calc(5.5 / 20 * 100%);
+  left: calc(4 / 20 * 100%);
+  width: calc(12 / 20 * 100%);
+  height: calc(8.4 / 20 * 100%);
+  background-color: var(--checkbox-mark);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8.4'%3E%3Cpath d='M11.1 0L12 .9 4.5 8.4 0 3.9 .9 3 4.5 6.6z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  opacity: 0;
+}
+
+.checkbox:checked::after {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nominal-pill,
+  .checkbox {
     transition: none;
   }
 }

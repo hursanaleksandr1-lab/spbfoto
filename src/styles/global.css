@@ -259,6 +259,7 @@
   --size-rental-row-min: round(clamp(535px, calc(535px + 179 * (100vw - 1440px) / 480), 714px), 1px);
   --radius-photo-mid: round(2.5rem, 1px);
   --radius-photo-far: round(2rem, 1px);
+  --radius-checkbox: round(0.4rem, 1px);
   --size-timeline-ornament: round(2rem, 1px);
   --size-timeline-star: round(1.7rem, 1px);
 }
@@ -362,7 +363,7 @@
     --size-timeline-addon-min: 0px;
     --size-review-card-width: 33rem;
     --size-shoots-review-card-height: 25.1rem;
-    --size-checkbox: 2rem;
+    --size-checkbox: 1.5rem;
     --size-room-info-plate-width: 32.9rem;
     --size-room-info-button-width: 25.7rem;
     --space-plate-border: 1.5rem;
@@ -434,6 +435,7 @@
     --size-rental-row-min: 53.5rem;
     --radius-photo-mid: 1.6rem;
     --radius-photo-far: 1.6rem;
+    --radius-checkbox: 0.3rem;
     --size-timeline-ornament: 1.5rem;
     --size-timeline-star: 1.3rem;
   }
@@ -584,6 +586,19 @@ a {
 ul,
 ol {
   list-style: none;
+}
+
+/* Скрыт с экрана, читается экранным диктором. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  border: 0;
+  white-space: nowrap;
 }
 
 /* ---------- Текстовые стили ----------

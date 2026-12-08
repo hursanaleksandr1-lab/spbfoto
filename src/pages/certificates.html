@@ -6,10 +6,11 @@
   <title>Gift certificates — Light in the Window</title>
   <link rel="preload" href="../fonts/lora-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/source-sans-3-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../styles/global.css?v=2026-12-08v">
-  <link rel="stylesheet" href="../styles/components.css?v=2026-12-08x">
-  <link rel="stylesheet" href="../styles/page-certificates.css?v=2026-12-08e">
+  <link rel="stylesheet" href="../styles/global.css?v=2026-12-08y">
+  <link rel="stylesheet" href="../styles/components.css?v=2026-12-08za">
+  <link rel="stylesheet" href="../styles/page-certificates.css?v=2026-12-08g">
   <script src="../scripts/global.js?v=2026-12-08r" defer></script>
+  <script src="../scripts/page-certificates.js?v=2026-12-08c" defer></script>
 </head>
 <body>
   <header class="header" data-header>
@@ -82,13 +83,13 @@
 
     <!-- Выбор съёмки (Figma: select, CertificateCard). Четыре карточки поровну,
          не уже size/room-card-min; где не помещаются (уже 1145) — лента, как
-         отзывы главной. Карточка ведёт к оплате; подстановка номинала — вместе
-         с блоком checkout (решение 8 декабря 2026). -->
+         отзывы главной. Карточка ведёт к оплате и подставляет свой номинал
+         (data-nominal, scripts/page-certificates.js). -->
     <section class="select" id="select" aria-labelledby="select-title">
       <h2 class="select__title text-h2" id="select-title">Select a shoot</h2>
       <div class="select__viewport" tabindex="0" role="region" aria-label="Certificates" data-drag-scroll>
         <div class="select__cards">
-          <a class="certificate-card" href="#checkout">
+          <a class="certificate-card" href="#checkout" data-nominal="portrait">
             <img class="certificate-card__photo" src="../images/certificates/portrait-440.jpg" srcset="../images/certificates/portrait-440.jpg 440w, ../images/certificates/portrait-880.jpg 880w" sizes="(min-width: 1145px) 23vw, 260px" width="440" height="700" alt="" loading="lazy" decoding="async">
             <span class="certificate-card__border" aria-hidden="true"></span>
             <span class="certificate-card__info">
@@ -101,7 +102,7 @@
               </span>
             </span>
           </a>
-          <a class="certificate-card" href="#checkout">
+          <a class="certificate-card" href="#checkout" data-nominal="kids">
             <img class="certificate-card__photo" src="../images/certificates/kids-440.jpg" srcset="../images/certificates/kids-440.jpg 440w, ../images/certificates/kids-880.jpg 880w" sizes="(min-width: 1145px) 23vw, 260px" width="440" height="700" alt="" loading="lazy" decoding="async">
             <span class="certificate-card__border" aria-hidden="true"></span>
             <span class="certificate-card__info">
@@ -114,7 +115,7 @@
               </span>
             </span>
           </a>
-          <a class="certificate-card" href="#checkout">
+          <a class="certificate-card" href="#checkout" data-nominal="family">
             <img class="certificate-card__photo" src="../images/certificates/family-440.jpg" srcset="../images/certificates/family-440.jpg 440w, ../images/certificates/family-880.jpg 880w" sizes="(min-width: 1145px) 23vw, 260px" width="440" height="700" alt="" loading="lazy" decoding="async">
             <span class="certificate-card__border" aria-hidden="true"></span>
             <span class="certificate-card__info">
@@ -127,7 +128,7 @@
               </span>
             </span>
           </a>
-          <a class="certificate-card" href="#checkout">
+          <a class="certificate-card" href="#checkout" data-nominal="love-story">
             <img class="certificate-card__photo" src="../images/certificates/love-story-440.jpg" srcset="../images/certificates/love-story-440.jpg 440w, ../images/certificates/love-story-880.jpg 880w" sizes="(min-width: 1145px) 23vw, 260px" width="440" height="700" alt="" loading="lazy" decoding="async">
             <span class="certificate-card__border" aria-hidden="true"></span>
             <span class="certificate-card__info">
@@ -241,6 +242,76 @@
             </div>
           </li>
         </ol>
+      </div>
+    </section>
+    <!-- Заказ сертификата (Figma: checkout, certified-1920 / 1440 / 1180 / 768 / 360).
+         Плашка CutPlate, как RoomCta. Пилюли NominalPill — радиокнопки: выбор
+         не снимается. При загрузке ничего не выбрано, строки цены нет, кнопка
+         неактивна, пока не выбран номинал, не заполнены почта, имя и телефон
+         и не стоит галочка (решения 8 сентября и 8 декабря 2026). Нажатие
+         пока ничего не делает. Звезда только с 1204. -->
+    <section class="checkout" id="checkout" aria-labelledby="checkout-title">
+      <div class="checkout__plate cut-plate">
+        <svg class="cut-plate__border" aria-hidden="true" data-cut-border><path /></svg>
+        <div class="checkout__row">
+          <div class="checkout__head">
+            <h2 class="checkout__title text-h2" id="checkout-title">Order a certificate</h2>
+            <p class="checkout__subtitle text-body-l">Valid for three months from the date of&nbsp;purchase</p>
+          </div>
+          <svg class="checkout__star decorative-star decorative-star--light" viewBox="0 0 17 30" aria-hidden="true"><path d="M8.5 0L9.07541 4.96807C9.60647 9.55323 12.6896 13.4453 17 15C12.6896 16.5547 9.60647 20.4468 9.07541 25.0319L8.5 30L7.92459 25.0319C7.39352 20.4468 4.31041 16.5547 0 15C4.31041 13.4453 7.39352 9.55323 7.92459 4.96807L8.5 0Z" /></svg>
+          <form class="checkout__form" novalidate data-checkout>
+            <fieldset class="checkout__nominals">
+              <legend class="visually-hidden">Session</legend>
+            <label class="nominal-pill nominal-pill--light">
+              <input class="nominal-pill__input" type="radio" name="nominal" value="portrait" data-price="€179">
+              <span class="nominal-pill__label text-body-l">Portrait</span>
+            </label>
+            <label class="nominal-pill nominal-pill--light">
+              <input class="nominal-pill__input" type="radio" name="nominal" value="love-story" data-price="€179">
+              <span class="nominal-pill__label text-body-l">Love story</span>
+            </label>
+            <label class="nominal-pill nominal-pill--light">
+              <input class="nominal-pill__input" type="radio" name="nominal" value="kids" data-price="€199">
+              <span class="nominal-pill__label text-body-l">Kids</span>
+            </label>
+            <label class="nominal-pill nominal-pill--light">
+              <input class="nominal-pill__input" type="radio" name="nominal" value="family" data-price="€229">
+              <span class="nominal-pill__label text-body-l">Family</span>
+            </label>
+            </fieldset>
+            <div class="checkout__fields">
+              <div class="input-field input-field--light">
+                <label class="input-field__field">
+                  <input class="input-field__input text-body-s" type="email" name="email" placeholder="Email" autocomplete="email" aria-describedby="checkout-email-error" aria-label="Email">
+                </label>
+                <p class="input-field__error text-body-s" id="checkout-email-error" hidden></p>
+              </div>
+              <div class="input-field input-field--light">
+                <label class="input-field__field">
+                  <input class="input-field__input text-body-s" type="text" name="name" placeholder="Name" autocomplete="name" aria-describedby="checkout-name-error" aria-label="Name">
+                </label>
+                <p class="input-field__error text-body-s" id="checkout-name-error" hidden></p>
+              </div>
+              <div class="input-field input-field--light">
+                <label class="input-field__field">
+                  <input class="input-field__input text-body-s" type="tel" name="phone" placeholder="Phone" autocomplete="tel" aria-describedby="checkout-phone-error" aria-label="Phone">
+                </label>
+                <p class="input-field__error text-body-s" id="checkout-phone-error" hidden></p>
+              </div>
+              <label class="checkout__consent">
+                <input class="checkbox checkbox--light" type="checkbox" name="consent">
+                <span class="checkout__consent-text text-body-s">I agree to the processing of my personal&nbsp;data</span>
+              </label>
+            </div>
+            <div class="checkout__pay">
+              <p class="checkout__price text-body-l" hidden data-checkout-price></p>
+              <button class="checkout__button button button--light text-label-button" type="button" disabled data-checkout-button>
+                Continue to checkout
+                <svg class="button__border" aria-hidden="true"><rect class="button__fill" /><rect class="button__dash" /></svg>
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
     </section>
   </main>
