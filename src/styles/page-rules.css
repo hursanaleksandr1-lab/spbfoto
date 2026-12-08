@@ -8,23 +8,7 @@ body {
   color: var(--color-text-light);
 }
 
-/* ==========================================================================
-   Шапка (Figma: hero). Высота size/hero-height, поле сверху — низ хедера
-   (space/hero-top), текст по центру в оставшемся месте. Орнаменты в нижних
-   углах, в space/page от краёв; низ блока — по низу орнаментов.
-   ========================================================================== */
-
-.hero {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-title-text);
-  height: var(--size-hero-height);
-  padding: var(--space-hero-top) var(--space-page) 0;
-  text-align: center;
-}
+/* Шапка (Figma: hero): раскладка — общая .hero--text в components.css. */
 
 .hero__title {
   color: var(--color-text-light);
@@ -32,19 +16,6 @@ body {
 
 .hero__lead {
   color: var(--color-text-light-60);
-}
-
-.hero__ornament {
-  position: absolute;
-  bottom: 0;
-}
-
-.hero__ornament--left {
-  left: var(--space-page);
-}
-
-.hero__ornament--right {
-  right: var(--space-page);
 }
 
 /* ==========================================================================

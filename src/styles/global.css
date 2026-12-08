@@ -227,7 +227,7 @@
   --space-hour-arrow-gap: round(0.5rem, 1px);
   --size-booking-success-content-width: round(81.2rem, 1px);
   --size-booking-success-button-width: round(42rem, 1px);
-  --space-timeline-gap: var(--space);
+  --space-timeline-gap: var(--space-30); /* Figma: ссылка на space/30 (8 декабря 2026 исправлено вручную: было var(--space)) */
   --space-timeline-text-indent: round(5rem, 1px);
   --size-guest-counter-height: round(3.2rem, 1px);
   --radius-panel: round(3rem, 1px);
@@ -379,7 +379,7 @@
     --space-three-card-row-inset: 0px;
     --size-room-cta-corner-border: 15rem;
     --size-room-cta-border-anchor: 3rem;
-    --size-certificate-hero-button: 40.7rem;
+    --size-certificate-hero-button: 33rem; /* 1180 и 768 — 330 по кадрам; до 743 кнопка по тексту */
     --size-rules-inner-max: 108.1rem;
     --size-rules-column: 75rem;
     --space-toc-indent: 2rem;
@@ -402,7 +402,7 @@
     --space-hour-arrow-gap: 0.4rem;
     --size-booking-success-content-width: 44.8rem;
     --size-booking-success-button-width: 44.8rem;
-    --space-timeline-gap: var(--space);
+    --space-timeline-gap: var(--space-card-gap); /* Figma: ссылка на space/card-gap */
     --space-timeline-text-indent: 3rem;
     --size-guest-counter-height: 2.4rem;
     --radius-panel: 2.3rem;
@@ -474,7 +474,6 @@
     --size-hour-cell-width: 5rem;
     --size-booking-success-content-width: 60.9rem;
     --size-booking-success-button-width: 33rem;
-    --space-timeline-gap: 3rem;
     --space-timeline-text-indent: 2.8rem;
     --size-hero-height: 47.9rem;
     --size-address-card-height: 30.9rem;
@@ -505,6 +504,9 @@
   /* Zoom in фото карточек RoomCard / CertificateCard (утверждено 31 октября). */
   --duration-zoom: 800ms;
   --ease-zoom: cubic-bezier(0.2, 0.7, 0.2, 1);
+  /* Раскрытие строки «для кого» CertificateCard (утверждено 31 октября). */
+  --duration-synopsis: 400ms;
+  --ease-synopsis: ease;
 }
 
 /* ---------- Корень rem ----------

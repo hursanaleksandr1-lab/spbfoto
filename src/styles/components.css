@@ -735,6 +735,44 @@
   stroke-width: calc(250px * tan(atan2(var(--size-ornament-line), var(--size-ornament))));
 }
 
+/* Тёмная линия (Figma: Ornament color=dark) — на светлом фоне. */
+.ornament--dark .ornament__line {
+  stroke: var(--color-line-dark);
+}
+
+/* ==========================================================================
+   Текстовая шапка страницы (Figma: hero на rules, certified, photoshoots;
+   у главной свой hero с фото — page-home.css). Высота size/hero-height,
+   поле сверху — низ хедера (space/hero-top), текст по центру в оставшемся
+   месте. Орнаменты (рисунок 2) в нижних углах, в space/page от краёв;
+   низ блока — по низу орнаментов. Цвета — на странице.
+   ========================================================================== */
+
+.hero--text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-title-text);
+  height: var(--size-hero-height);
+  padding: var(--space-hero-top) var(--space-page) 0;
+  text-align: center;
+}
+
+.hero--text .hero__ornament {
+  position: absolute;
+  bottom: 0;
+}
+
+.hero--text .hero__ornament--left {
+  left: var(--space-page);
+}
+
+.hero--text .hero__ornament--right {
+  right: var(--space-page);
+}
+
 
 .footer__main {
   position: relative;
@@ -969,6 +1007,216 @@
 @media (prefers-reduced-motion: reduce) {
   .room-card__photo {
     transition: none;
+  }
+}
+
+/* ==========================================================================
+   CertificateCard — карточка сертификата (Figma: CertificateCard). Фото во всю
+   карточку 440 : 700, скругление radius/card; снизу градиент высотой
+   size/certificate-card-scrim-height из color/text/dark (0 → 85 %, как
+   в компоненте); рамка color/line/light 1 px внутрь на отступе
+   space/card-border со скруглением radius/card-border. Текст у нижнего края
+   на полях space/card-pad: название (H4) и цена (Body L) по базовой линии,
+   ниже на space/20 строка «для кого» (Body S).
+   Наведение — Zoom in + synopsis (tokens.md, «Движение»): фото растёт,
+   строка «для кого» раскрывается снизу и поднимает название и цену, низ
+   текста стоит. Без курсора строка видна всегда (решение 8 декабря 2026).
+   ========================================================================== */
+
+.certificate-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  aspect-ratio: 440 / 700;
+  /* Ширину задаёт ряд, а не текст: иначе строка «для кого» в одну линию
+     распирает ленту (на 1180 карточки выходили 294 вместо 268). */
+  contain: inline-size;
+  padding: var(--space-card-pad);
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  isolation: isolate;
+  color: var(--color-text-light);
+  -webkit-user-drag: none;
+}
+
+.certificate-card::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: var(--size-certificate-card-scrim-height);
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--color-text-dark) 0%, transparent),
+    color-mix(in srgb, var(--color-text-dark) 85%, transparent)
+  );
+  pointer-events: none;
+}
+
+.certificate-card__photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--duration-zoom) var(--ease-zoom);
+}
+
+.certificate-card__border {
+  position: absolute;
+  inset: var(--space-card-border);
+  border: 1px solid var(--color-line-light);
+  border-radius: var(--radius-card-border);
+  pointer-events: none;
+}
+
+.certificate-card__info {
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.certificate-card__line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-20);
+}
+
+.certificate-card__more {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.certificate-card__for-whom {
+  display: block;
+  padding-top: var(--space-20);
+}
+
+.certificate-card:focus-visible {
+  outline: 1px solid var(--color-line-dark);
+  outline-offset: calc(-1 * var(--space-tight));
+}
+
+/* Строка «для кого» прячется только на десктопной раскладке с курсором —
+   как изнанка RoomTile на главной ((hover: hover) и от 1204). На ленте
+   (планшет, телефон) она видна всегда, чем бы ни листали
+   (решение 8 декабря 2026). */
+@media (hover: hover) and (pointer: fine) and (min-width: 1204px) {
+  .certificate-card__info {
+    grid-template-rows: auto 0fr;
+    transition: grid-template-rows var(--duration-synopsis) var(--ease-synopsis);
+  }
+
+  .certificate-card:hover .certificate-card__info,
+  .certificate-card:focus-visible .certificate-card__info {
+    grid-template-rows: auto 1fr;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .certificate-card:hover .certificate-card__photo {
+    transform: scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .certificate-card__photo,
+  .certificate-card__info {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   TimelineItem — пункт таймлайна (Figma: TimelineItem; сертификаты, съёмки).
+   Слева орнамент шириной size/timeline-ornament: звезда (size/timeline-star),
+   завиток, линия до следующего пункта, завиток над следующей звездой —
+   у последнего пункта только звезда. Справа через space/timeline-gap текст:
+   поле сверху space/timeline-text-top, заголовок H4 → space/20 → описание
+   Body S. Шаг на десктопе не меньше size/timeline-step-min; до 1203 шаг
+   по тексту, под пунктом space/group, заголовок → описание space/text
+   (кадры 1180 / 768 / 360). Цвет: --light на бордовом, --dark на светлом.
+   ========================================================================== */
+
+.timeline-item {
+  display: flex;
+  gap: var(--space-timeline-gap);
+  min-height: var(--size-timeline-step-min);
+}
+
+.timeline-item:last-child {
+  min-height: 0;
+}
+
+.timeline-item--light {
+  --timeline-line: var(--color-line-light);
+  color: var(--color-text-light);
+}
+
+.timeline-item--dark {
+  --timeline-line: var(--color-line-dark);
+  color: var(--color-text-dark);
+}
+
+.timeline-item__ornament {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  width: var(--size-timeline-ornament);
+}
+
+/* Двойной класс: общий .decorative-star ниже в файле задаёт свои размер
+   и цвет. */
+.timeline-item .timeline-item__star {
+  flex: none;
+  width: var(--size-timeline-star);
+  height: auto;
+  aspect-ratio: 17 / 30;
+  fill: var(--timeline-line);
+}
+
+.timeline-item__curl {
+  flex: none;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 20 / 18.5;
+  overflow: visible;
+  fill: none;
+  stroke: var(--timeline-line);
+  stroke-width: 1px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.timeline-item__curl path {
+  vector-effect: non-scaling-stroke;
+}
+
+.timeline-item__line {
+  flex: 1;
+  width: 1px;
+  background-color: var(--timeline-line);
+}
+
+.timeline-item__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-20);
+  min-width: 0;
+  padding-top: var(--space-timeline-text-top);
+}
+
+@media (max-width: 1203px) {
+  .timeline-item__text {
+    gap: var(--space-text);
+  }
+
+  .timeline-item:not(:last-child) .timeline-item__text {
+    padding-bottom: var(--space-group);
   }
 }
 

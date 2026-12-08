@@ -1,0 +1,199 @@
+/* page-certificates.css — подарочные сертификаты (Figma: certified-1920 / 1440 /
+   1180 / 768 / 360). Брейкпоинты проекта: 1203 / 743 (tokens.md).
+   С 1204 — кадры 1920 / 1440, 744–1203 — 1180 / 768, до 743 — 360. */
+
+/* ==========================================================================
+   Шапка (Figma: hero). Раскладка — общая .hero--text в components.css.
+   hero__body — подзаголовок и кнопка, не шире size/text-column, промежуток
+   space/button. Кнопка: size/certificate-hero-button (на 1180 / 768 — 330),
+   до 743 по тексту (решение октября 2026: на всю ширину она ложится
+   на завитки орнаментов).
+   ========================================================================== */
+
+.hero__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-button);
+  width: 100%;
+  max-width: var(--size-text-column);
+}
+
+.hero__button {
+  width: var(--size-certificate-hero-button);
+}
+
+.hero__break--narrow,
+.hero__break--mobile {
+  display: none;
+}
+
+@media (max-width: 1203px) {
+  .hero__break--wide {
+    display: none;
+  }
+
+  .hero__break--narrow {
+    display: inline;
+  }
+}
+
+@media (max-width: 743px) {
+  .hero__break--mobile {
+    display: inline;
+  }
+
+  .hero__button {
+    width: auto;
+  }
+}
+
+/* ==========================================================================
+   Выбор съёмки (Figma: select). Заголовок → лента space/title. Обёртка
+   select__viewport обрезает ленту, лента — поля space/page (на 1440 плюс
+   space/card-row-rounding-*: карточки 329, как в кадре), шаг space/card-gap.
+   Карточки поровну, пропорция 440 : 700, не уже size/room-card-min: пока
+   четыре помещаются (от 1145) — ряд, уже — лента, как отзывы главной
+   (как Other rooms, решение 8 декабря 2026). Сверх 1920 ряд не растёт.
+   ========================================================================== */
+
+.select {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-title);
+}
+
+.select__title {
+  padding-inline: var(--space-page);
+  text-align: center;
+}
+
+.select__viewport {
+  width: min(100%, 192rem);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--space-page);
+  scrollbar-width: none;
+}
+
+.select__viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.select__viewport:focus-visible {
+  outline-offset: -2px;
+}
+
+.select__viewport.is-dragging {
+  scroll-snap-type: none;
+  user-select: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .select__viewport.is-scrollable {
+    cursor: grab;
+  }
+
+  .select__viewport.is-dragging {
+    cursor: grabbing;
+  }
+}
+
+.select__cards {
+  display: flex;
+  gap: var(--space-card-gap);
+  width: max-content;
+  min-width: 100%;
+  padding-inline:
+    calc(var(--space-page) + var(--space-card-row-rounding-start))
+    calc(var(--space-page) + var(--space-card-row-rounding-end));
+}
+
+.select__cards > .certificate-card {
+  flex: 1 0 0;
+  min-width: var(--size-room-card-min);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* ==========================================================================
+   Что внутри и как работает (Figma: sessions). Две плашки через
+   space/plate-gap, не шире size/shoots-session-plate-max, скругление
+   radius/card, поля и промежуток колонок space/subblock: заголовок с подписью
+   (space/title-text) | список TimelineItem, колонки поровну. Пока колонки
+   рядом (от 820), заголовок липкий: space/100 от верха экрана, едет до низа
+   плашки; в одной колонке статичный (аннотации 768 / 360). До 819 — одна
+   колонка не шире size/text-column, промежуток space/group (кадры 768 / 360).
+   ========================================================================== */
+
+.sessions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-plate-gap);
+  padding-inline: var(--space-page);
+}
+
+.sessions__plate {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-subblock);
+  width: 100%;
+  max-width: var(--size-shoots-session-plate-max);
+  padding: var(--space-subblock);
+  border-radius: var(--radius-card);
+}
+
+.sessions__plate--inside {
+  background-color: var(--color-background-dark);
+  color: var(--color-text-light);
+}
+
+.sessions__plate--how {
+  background-color: var(--color-accent-light);
+  color: var(--color-text-dark);
+}
+
+.sessions__heading,
+.sessions__items {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* Перенос как в кадрах («What is inside the / certificate»): выравнивание
+   строк H2 (balance) дало бы «What is inside / the certificate». */
+.sessions__title {
+  text-wrap: wrap;
+}
+
+.sessions__heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-title-text);
+}
+
+/* Липкий, пока заголовок стоит слева от списка (от 820; решение 8 декабря
+   2026, отменяет «статичный на 1180» из аннотации). */
+@media (min-width: 820px) {
+  .sessions__heading {
+    position: sticky;
+    top: var(--space-100);
+  }
+}
+
+@media (max-width: 1203px) {
+  .sessions__break {
+    display: none;
+  }
+}
+
+@media (max-width: 819px) {
+  .sessions__plate {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-group);
+    max-width: var(--size-text-column);
+  }
+}

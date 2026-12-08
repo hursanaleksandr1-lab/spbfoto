@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gift certificates — Light in the Window</title>
+  <link rel="preload" href="../fonts/lora-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/source-sans-3-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles/global.css?v=2026-12-08v">
+  <link rel="stylesheet" href="../styles/components.css?v=2026-12-08x">
+  <link rel="stylesheet" href="../styles/page-certificates.css?v=2026-12-08e">
+  <script src="../scripts/global.js?v=2026-12-08r" defer></script>
+</head>
+<body>
+  <header class="header" data-header>
+    <div class="header__bar" aria-hidden="true">
+      <svg class="header__shape" data-header-shape>
+        <defs>
+          <path data-corner="lt" d="M10.7646 23.8945H0.00683594C0.00400178 23.7351 0 23.5747 0 23.4131C4.70626e-05 14.9891 3.8957 9.48945 5.84375 7.79199V4.39746H6.38184C8.80245 4.39746 10.7646 2.42855 10.7646 0V23.8945Z" />
+          <path data-corner="lb" d="M10.7646 23.8955C10.7646 21.4708 8.80249 19.5049 6.38184 19.5049H5.84375V16.1152C3.89562 14.4203 0 8.92885 0 0.518555C9.72767e-07 0.344433 0.00453444 0.171615 0.0078125 0H10.7646V23.8955Z" />
+          <path data-corner="rt" d="M0 0C6.0363e-05 2.42843 1.96238 4.39725 4.38281 4.39746H4.9209V7.79199C6.86888 9.48922 10.7646 14.9887 10.7646 23.4131C10.7646 23.5747 10.7606 23.7351 10.7578 23.8945H0V0Z" />
+          <path data-corner="rb" d="M10.7646 0.518555C10.7646 8.92923 6.86894 14.4206 4.9209 16.1152V19.5049H4.38281C1.96234 19.5051 0 21.4709 0 23.8955V0H10.7578C10.7611 0.171612 10.7646 0.344436 10.7646 0.518555Z" />
+        </defs>
+        <path class="header__shape-path" />
+      </svg>
+    </div>
+
+    <nav class="header__nav" id="header-menu" aria-label="Main">
+      <a class="header__link menu-item text-label-nav" href="../#rooms">Rooms</a>
+      <a class="header__link menu-item text-label-nav" href="photoshoots.html">Photoshoots</a>
+      <a class="header__link menu-item text-label-nav" href="rules.html">Rules</a>
+      <a class="header__link menu-item text-label-nav" href="../#contacts">Contacts</a>
+    </nav>
+
+    <a class="header__logo logo" href="../" aria-label="Light in the Window, home page">
+      <img class="logo__mark" src="../images/logo-mark.svg" alt="" width="53" height="63">
+      <img class="logo__mark logo__mark--mobile" src="../images/logo-mark-mobile.svg" alt="" width="35" height="42">
+    </a>
+
+    <div class="header__actions">
+      <a class="header__phone menu-item text-label-nav" href="tel:+35315550182">+353 1 555 0182</a>
+      <div class="header__lang" aria-label="Language">
+        <a class="header__lang-en menu-item text-label-nav" href="../" lang="en" aria-current="true">En</a>
+        <span class="header__lang-divider menu-item menu-item--dimmed text-label-nav" aria-hidden="true">·</span>
+        <a class="header__lang-ru menu-item menu-item--dimmed text-label-nav" href="../ru/" lang="ru">Ru</a>
+      </div>
+      <a class="header-button text-label-button" href="#booking">
+        Book
+        <svg class="header-button__border" aria-hidden="true"><rect /></svg>
+      </a>
+    </div>
+
+    <button class="header__toggle menu-toggle" type="button" aria-expanded="false" aria-controls="header-menu" aria-label="Open menu" data-header-toggle>
+      <span class="menu-toggle__line"></span>
+      <span class="menu-toggle__line"></span>
+      <span class="menu-toggle__line"></span>
+    </button>
+  </header>
+
+  <main class="page">
+    <!-- Шапка сертификатов (Figma: hero, certified-1920 / 1440 / 1180 / 768 / 360).
+         Раскладка — общая текстовая шапка .hero--text (components.css), как у правил;
+         под заголовком hero__body: подзаголовок и кнопка к выбору сертификата.
+         Переносы строк — по кадрам: с 1204 заголовок и подзаголовок в две строки,
+         до 1203 заголовок в три, до 743 подзаголовок в три. -->
+    <section class="hero hero--text" id="top" aria-labelledby="hero-title">
+      <h1 class="hero__title text-h1" id="hero-title">A photo session<br class="hero__break hero__break--narrow"> you<br class="hero__break hero__break--wide"> can give<br class="hero__break hero__break--narrow"> as a gift</h1>
+      <div class="hero__body">
+        <p class="hero__lead text-body-l">A certificate for a photo session in<br class="hero__break hero__break--mobile"> any of the four halls,<br class="hero__break hero__break--wide"> for anyone<br class="hero__break hero__break--mobile"> who finds gifts hard to choose</p>
+        <a class="hero__button button button--dark text-label-button" href="#select">
+          Choose a certificate
+          <svg class="button__border" aria-hidden="true"><rect class="button__fill" /><rect class="button__dash" /></svg>
+        </a>
+      </div>
+      <svg class="hero__ornament hero__ornament--left ornament ornament--side ornament--dark" viewBox="0.425 1.15 250 250" fill="none" aria-hidden="true" data-ornament-wave="42.88 208.85">
+        <path class="ornament__line" d="M44.3173 207.41C43.8948 207.832 43.4295 208.324 42.8796 208.848M42.8796 208.848C40.2208 211.382 35.5838 214.683 24.2453 214.683C12.8061 214.683 8.01254 207.708 8.01254 201.605C8.01254 195.502 12.9151 191.469 17.1639 191.469C20.563 191.469 22.2117 194.811 22.6111 196.482M42.8796 208.848C43.4032 208.298 43.8941 207.833 44.3163 207.411M42.8796 208.848C40.346 211.508 37.0456 216.146 37.0456 227.491C37.0456 238.934 44.0181 243.73 50.119 243.73C56.2199 243.73 60.2508 238.825 60.2508 234.575C60.2508 231.174 56.9099 229.525 55.2394 229.125M55.9956 180.104C61.0029 185.113 50.6323 199.199 48.4897 202.977C52.2665 200.834 66.3483 190.459 71.3557 195.468M59.1646 192.559C59.0247 192.705 58.8888 192.841 58.7577 192.966C58.8831 192.835 59.0188 192.699 59.1646 192.559ZM59.1646 192.559C62.1624 189.434 67.0104 181.71 66.1779 173.569C69.7177 173.499 78.0275 171.943 84.1888 167.525C79.7726 173.689 78.2118 181.996 78.1413 185.537C70.0039 184.704 62.288 189.56 59.1646 192.559ZM45.5587 185.218C45.5587 197.424 40.8741 202.111 38.4773 204.835C42.4719 201.747 50.4612 192.04 50.4612 177.916C50.4612 160.26 42.944 150.996 37.061 142.931M45.5587 185.218C45.5587 169.96 36.5163 155.246 22.2445 155.246C15.8168 155.246 8.19063 158.952 8.19063 167.78C8.19063 174.864 12.7663 179.114 17.1241 179.114C21.4819 179.114 26.015 176.31 25.7307 172.248C25.5476 169.631 22.2937 165.698 18.6974 169.296C14.2019 173.793 20.8392 177.142 22.2017 174.035M45.5587 185.218C45.9582 176.317 41.8546 155.722 26.1665 152.086C8.29958 147.944 0.673439 144.021 0.673439 134.866C0.673439 130.724 3.61495 127.673 6.33857 127.673C9.06219 127.673 10.0427 129.525 10.0427 131.269C10.0427 133.013 7.21013 134.539 6.33857 132.032M37.061 142.931C31.178 134.866 2.85234 112.741 2.85234 84.8407C2.85234 75.7228 7.30826 66.6745 11.1825 56.6131M37.061 142.931C33.72 137.954 27.0381 125.994 27.0381 117.973C27.0381 107.946 32.4616 104.022 36.4926 104.022C40.5236 104.022 43.5799 108.8 41.1918 111.189C37.5711 114.811 35.1405 111.231 36.8778 109.493M11.1825 56.6131C14.1619 48.8754 16.7973 40.5386 16.7973 31.1102C16.7973 13.7594 7.06487 3.89976 2.19866 1.13875C2.63444 2.22862 3.46243 5.32385 3.28811 8.98581C2.54285 24.6424 15.9885 39.9036 11.1825 56.6131ZM66.4273 206.094C54.2255 206.094 49.5409 210.781 46.8173 213.179C49.904 209.182 59.6074 201.19 73.7266 201.19C91.3757 201.19 100.636 208.71 108.698 214.595M66.4273 206.094C81.6796 206.094 96.3872 215.14 96.3872 229.418C96.3872 235.848 92.683 243.477 83.8585 243.477C76.7771 243.477 72.5282 238.9 72.5282 234.54C72.5282 230.181 75.3317 225.646 79.3918 225.93C82.0077 226.113 85.9391 229.368 82.3427 232.966C77.8473 237.463 74.5002 230.824 77.6058 229.461M66.4273 206.094C75.3245 205.695 95.9115 209.8 99.5466 225.494C103.686 243.368 107.608 250.997 116.76 250.997C120.9 250.997 123.95 248.054 123.95 245.33C123.95 242.605 122.098 241.624 120.355 241.624C118.612 241.624 117.087 244.458 119.592 245.33M108.698 214.595C116.76 220.481 138.876 248.817 166.766 248.817C175.88 248.817 184.925 244.36 194.982 240.484M108.698 214.595C113.673 217.938 125.628 224.622 133.646 224.622C143.669 224.622 147.592 219.197 147.592 215.164C147.592 211.132 142.816 208.074 140.428 210.463C136.807 214.085 140.385 216.517 142.122 214.779M194.982 240.484C202.717 237.503 211.05 234.867 220.475 234.867C237.819 234.867 247.675 244.603 250.435 249.471C249.346 249.035 246.252 248.207 242.591 248.381C226.941 249.127 211.685 235.676 194.982 240.484ZM35.9469 141.395C19.1532 117.504 9.63205 101.631 9.63205 84.9774C9.63205 64.1609 22.9233 58.1666 33.5999 58.1666C44.2765 58.1666 50.2685 66.0137 50.2685 76.1495C50.2685 86.2853 38.2693 94.989 31.7479 88.465C30.2714 86.9959 27.0872 81.8228 31.0931 77.8154C36.1004 72.8061 39.9282 75.5565 42.2898 77.919C44.6514 80.2815 40.6455 87.3715 36.7432 83.4677M110.068 215.544C133.949 232.344 149.816 241.869 166.463 241.869C187.272 241.869 193.264 228.573 193.264 217.892C193.264 207.211 185.42 201.217 175.288 201.217C165.156 201.217 156.455 213.221 162.977 219.745C164.446 221.222 169.617 224.407 173.623 220.4C178.63 215.391 175.881 211.561 173.519 209.199C171.157 206.836 164.07 210.844 167.972 214.748M27.1299 224.437C23.4258 224.764 14.3398 226.551 8.93616 232.393C2.29053 239.041 4.46942 246.452 0.438464 251.139L27.1299 224.437ZM27.1266 224.434C26.7998 228.139 25.0131 237.229 19.1737 242.635C12.528 249.283 5.11977 247.103 0.435145 251.136L27.1266 224.434ZM34.3086 215.924C29.515 218.358 16.0712 223.531 0.644643 224.752C1.29831 221.991 4.61024 216.469 12.6286 216.469C17.2043 216.469 25.702 219.629 34.3086 215.924ZM35.6754 217.291C33.2423 222.087 28.0711 235.536 26.8509 250.968C29.6108 250.314 35.1307 247.001 35.1307 238.98C35.1307 234.402 31.9713 225.901 35.6754 217.291Z" />
+      </svg>
+      <svg class="hero__ornament hero__ornament--right ornament ornament--side ornament--dark ornament--right" viewBox="0.425 1.15 250 250" fill="none" aria-hidden="true" data-ornament-wave="42.88 208.85">
+        <path class="ornament__line" d="M44.3173 207.41C43.8948 207.832 43.4295 208.324 42.8796 208.848M42.8796 208.848C40.2208 211.382 35.5838 214.683 24.2453 214.683C12.8061 214.683 8.01254 207.708 8.01254 201.605C8.01254 195.502 12.9151 191.469 17.1639 191.469C20.563 191.469 22.2117 194.811 22.6111 196.482M42.8796 208.848C43.4032 208.298 43.8941 207.833 44.3163 207.411M42.8796 208.848C40.346 211.508 37.0456 216.146 37.0456 227.491C37.0456 238.934 44.0181 243.73 50.119 243.73C56.2199 243.73 60.2508 238.825 60.2508 234.575C60.2508 231.174 56.9099 229.525 55.2394 229.125M55.9956 180.104C61.0029 185.113 50.6323 199.199 48.4897 202.977C52.2665 200.834 66.3483 190.459 71.3557 195.468M59.1646 192.559C59.0247 192.705 58.8888 192.841 58.7577 192.966C58.8831 192.835 59.0188 192.699 59.1646 192.559ZM59.1646 192.559C62.1624 189.434 67.0104 181.71 66.1779 173.569C69.7177 173.499 78.0275 171.943 84.1888 167.525C79.7726 173.689 78.2118 181.996 78.1413 185.537C70.0039 184.704 62.288 189.56 59.1646 192.559ZM45.5587 185.218C45.5587 197.424 40.8741 202.111 38.4773 204.835C42.4719 201.747 50.4612 192.04 50.4612 177.916C50.4612 160.26 42.944 150.996 37.061 142.931M45.5587 185.218C45.5587 169.96 36.5163 155.246 22.2445 155.246C15.8168 155.246 8.19063 158.952 8.19063 167.78C8.19063 174.864 12.7663 179.114 17.1241 179.114C21.4819 179.114 26.015 176.31 25.7307 172.248C25.5476 169.631 22.2937 165.698 18.6974 169.296C14.2019 173.793 20.8392 177.142 22.2017 174.035M45.5587 185.218C45.9582 176.317 41.8546 155.722 26.1665 152.086C8.29958 147.944 0.673439 144.021 0.673439 134.866C0.673439 130.724 3.61495 127.673 6.33857 127.673C9.06219 127.673 10.0427 129.525 10.0427 131.269C10.0427 133.013 7.21013 134.539 6.33857 132.032M37.061 142.931C31.178 134.866 2.85234 112.741 2.85234 84.8407C2.85234 75.7228 7.30826 66.6745 11.1825 56.6131M37.061 142.931C33.72 137.954 27.0381 125.994 27.0381 117.973C27.0381 107.946 32.4616 104.022 36.4926 104.022C40.5236 104.022 43.5799 108.8 41.1918 111.189C37.5711 114.811 35.1405 111.231 36.8778 109.493M11.1825 56.6131C14.1619 48.8754 16.7973 40.5386 16.7973 31.1102C16.7973 13.7594 7.06487 3.89976 2.19866 1.13875C2.63444 2.22862 3.46243 5.32385 3.28811 8.98581C2.54285 24.6424 15.9885 39.9036 11.1825 56.6131ZM66.4273 206.094C54.2255 206.094 49.5409 210.781 46.8173 213.179C49.904 209.182 59.6074 201.19 73.7266 201.19C91.3757 201.19 100.636 208.71 108.698 214.595M66.4273 206.094C81.6796 206.094 96.3872 215.14 96.3872 229.418C96.3872 235.848 92.683 243.477 83.8585 243.477C76.7771 243.477 72.5282 238.9 72.5282 234.54C72.5282 230.181 75.3317 225.646 79.3918 225.93C82.0077 226.113 85.9391 229.368 82.3427 232.966C77.8473 237.463 74.5002 230.824 77.6058 229.461M66.4273 206.094C75.3245 205.695 95.9115 209.8 99.5466 225.494C103.686 243.368 107.608 250.997 116.76 250.997C120.9 250.997 123.95 248.054 123.95 245.33C123.95 242.605 122.098 241.624 120.355 241.624C118.612 241.624 117.087 244.458 119.592 245.33M108.698 214.595C116.76 220.481 138.876 248.817 166.766 248.817C175.88 248.817 184.925 244.36 194.982 240.484M108.698 214.595C113.673 217.938 125.628 224.622 133.646 224.622C143.669 224.622 147.592 219.197 147.592 215.164C147.592 211.132 142.816 208.074 140.428 210.463C136.807 214.085 140.385 216.517 142.122 214.779M194.982 240.484C202.717 237.503 211.05 234.867 220.475 234.867C237.819 234.867 247.675 244.603 250.435 249.471C249.346 249.035 246.252 248.207 242.591 248.381C226.941 249.127 211.685 235.676 194.982 240.484ZM35.9469 141.395C19.1532 117.504 9.63205 101.631 9.63205 84.9774C9.63205 64.1609 22.9233 58.1666 33.5999 58.1666C44.2765 58.1666 50.2685 66.0137 50.2685 76.1495C50.2685 86.2853 38.2693 94.989 31.7479 88.465C30.2714 86.9959 27.0872 81.8228 31.0931 77.8154C36.1004 72.8061 39.9282 75.5565 42.2898 77.919C44.6514 80.2815 40.6455 87.3715 36.7432 83.4677M110.068 215.544C133.949 232.344 149.816 241.869 166.463 241.869C187.272 241.869 193.264 228.573 193.264 217.892C193.264 207.211 185.42 201.217 175.288 201.217C165.156 201.217 156.455 213.221 162.977 219.745C164.446 221.222 169.617 224.407 173.623 220.4C178.63 215.391 175.881 211.561 173.519 209.199C171.157 206.836 164.07 210.844 167.972 214.748M27.1299 224.437C23.4258 224.764 14.3398 226.551 8.93616 232.393C2.29053 239.041 4.46942 246.452 0.438464 251.139L27.1299 224.437ZM27.1266 224.434C26.7998 228.139 25.0131 237.229 19.1737 242.635C12.528 249.283 5.11977 247.103 0.435145 251.136L27.1266 224.434ZM34.3086 215.924C29.515 218.358 16.0712 223.531 0.644643 224.752C1.29831 221.991 4.61024 216.469 12.6286 216.469C17.2043 216.469 25.702 219.629 34.3086 215.924ZM35.6754 217.291C33.2423 222.087 28.0711 235.536 26.8509 250.968C29.6108 250.314 35.1307 247.001 35.1307 238.98C35.1307 234.402 31.9713 225.901 35.6754 217.291Z" />
+      </svg>
+    </section>
+
+    <!-- Выбор съёмки (Figma: select, CertificateCard). Четыре карточки поровну,
+         не уже size/room-card-min; где не помещаются (уже 1145) — лента, как
+         отзывы главной. Карточка ведёт к оплате; подстановка номинала — вместе
+         с блоком checkout (решение 8 декабря 2026). -->
+    <section class="select" id="select" aria-labelledby="select-title">
+      <h2 class="select__title text-h2" id="select-title">Select a shoot</h2>
+      <div class="select__viewport" tabindex="0" role="region" aria-label="Certificates" data-drag-scroll>
+        <div class="select__cards">
+          <a class="certificate-card" href="#checkout">
+            <img class="certificate-card__photo" src="../images/certificates/portrait-440.jpg" srcset="../images/certificates/portrait-440.jpg 440w, ../images/certificates/portrait-880.jpg 880w" sizes="(min-width: 1145px) 23vw, 260px" width="440" height="700" alt="" loading="lazy" decoding="async">
+            <span class="certificate-card__border" aria-hidden="true"></span>
+            <span class="certificate-card__info">
+              <span class="certificate-card__line">
+                <span class="certificate-card__title text-h4">Portrait</span>
+                <span class="certificate-card__price text-body-l">€179</span>
+              </span>
+              <span class="certificate-card__more">
+                <span class="certificate-card__for-whom text-body-s">For yourself, for social media or a&nbsp;CV</span>
+              </span>
+            </span>
+          </a>
+          <a class="certificate-card" href="#checkout">
+            <img class="certificate-card__photo" src="../images/certificates/kids-440.jpg" srcset="../images/certificates/kids-440.jpg 440w, ../images/certificates/kids-880.jpg 880w" sizes="(min-width: 1145px) 23vw, 260px" width="440" height="700" alt="" loading="lazy" decoding="async">
+            <span class="certificate-card__border" aria-hidden="true"></span>
+            <span class="certificate-card__info">
+              <span class="certificate-card__line">
+                <span class="certificate-card__title text-h4">Kids</span>
+                <span class="certificate-card__price text-body-l">€199</span>
+              </span>
+              <span class="certificate-card__more">
+                <span class="certificate-card__for-whom text-body-s">Children and teenagers, without rushing them</span>
+              </span>
+            </span>
+          </a>
+          <a class="certificate-card" href="#checkout">
+            <img class="certificate-card__photo" src="../images/certificates/family-440.jpg" srcset="../images/certificates/family-440.jpg 440w, ../images/certificates/family-880.jpg 880w" sizes="(min-width: 1145px) 23vw, 260px" width="440" height="700" alt="" loading="lazy" decoding="async">
+            <span class="certificate-card__border" aria-hidden="true"></span>
+            <span class="certificate-card__info">
+              <span class="certificate-card__line">
+                <span class="certificate-card__title text-h4">Family</span>
+                <span class="certificate-card__price text-body-l">€229</span>
+              </span>
+              <span class="certificate-card__more">
+                <span class="certificate-card__for-whom text-body-s">The whole family, pets too</span>
+              </span>
+            </span>
+          </a>
+          <a class="certificate-card" href="#checkout">
+            <img class="certificate-card__photo" src="../images/certificates/love-story-440.jpg" srcset="../images/certificates/love-story-440.jpg 440w, ../images/certificates/love-story-880.jpg 880w" sizes="(min-width: 1145px) 23vw, 260px" width="440" height="700" alt="" loading="lazy" decoding="async">
+            <span class="certificate-card__border" aria-hidden="true"></span>
+            <span class="certificate-card__info">
+              <span class="certificate-card__line">
+                <span class="certificate-card__title text-h4">Love story</span>
+                <span class="certificate-card__price text-body-l">€179</span>
+              </span>
+              <span class="certificate-card__more">
+                <span class="certificate-card__for-whom text-body-s">For two, before the wedding or for no&nbsp;reason</span>
+              </span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Что внутри и как работает (Figma: sessions, TimelineItem). Две плашки:
+         бордовая — пункты сертификата, светлая — шаги. С 1204 заголовок с подписью
+         липкий (space/100) до низа плашки, до 1203 статичный (аннотации кадров). -->
+    <section class="sessions" aria-label="About the certificate">
+      <div class="sessions__plate sessions__plate--inside">
+        <div class="sessions__heading">
+          <h2 class="sessions__title text-h2">What is inside the certificate</h2>
+          <p class="sessions__lead text-body-s">Every certificate holds the same session, only the genre is different</p>
+        </div>
+        <ol class="sessions__items">
+          <li class="timeline-item timeline-item--light">
+            <span class="timeline-item__ornament" aria-hidden="true">
+              <svg class="timeline-item__star decorative-star" viewBox="0 0 17 30"><path d="M8.5 0L9.07541 4.96807C9.60647 9.55323 12.6896 13.4453 17 15C12.6896 16.5547 9.60647 20.4468 9.07541 25.0319L8.5 30L7.92459 25.0319C7.39352 20.4468 4.31041 16.5547 0 15C4.31041 13.4453 7.39352 9.55323 7.92459 4.96807L8.5 0Z" /></svg>
+              <svg class="timeline-item__curl" viewBox="0.5 0.5 20 18.5"><path d="M10.5001 19V12.5M10.5001 12.5C10.5001 5 8.50007 0.5 4.50007 0.5C1.58007 0.5 0.511074 2.358 0.500074 3.999C0.490074 5.46 1.49607 6.999 3.49607 6.999C5.49607 6.999 5.99607 3.999 4.49607 3.999M10.5001 12.5C10.5001 5 12.5001 0.5 16.5001 0.5C19.4201 0.5 20.4891 2.358 20.5001 3.999C20.5101 5.46 19.5041 6.999 17.5041 6.999C15.5041 6.999 15.0041 3.999 16.5041 3.999" /></svg>
+              <span class="timeline-item__line"></span>
+              <svg class="timeline-item__curl" viewBox="0.5 0.5 20 18.5"><path d="M10.5001 0.5V7M10.5001 7C10.5001 14.5 8.50007 19 4.50007 19C1.58007 19 0.511074 17.142 0.500074 15.501C0.490074 14.04 1.49607 12.501 3.49607 12.501C5.49607 12.501 5.99607 15.501 4.49607 15.501M10.5001 7C10.5001 14.5 12.5001 19 16.5001 19C19.4201 19 20.4891 17.142 20.5001 15.501C20.5101 14.04 19.5041 12.501 17.5041 12.501C15.5041 12.501 15.0041 15.501 16.5041 15.501" /></svg>
+            </span>
+            <div class="timeline-item__text">
+              <h3 class="timeline-item__title text-h4">An hour with a studio photographer</h3>
+              <p class="timeline-item__description text-body-s">The photographer knows the light in every hall and suggests how to stand and where to look. Nothing to prepare in advance.</p>
+            </div>
+          </li>
+          <li class="timeline-item timeline-item--light">
+            <span class="timeline-item__ornament" aria-hidden="true">
+              <svg class="timeline-item__star decorative-star" viewBox="0 0 17 30"><path d="M8.5 0L9.07541 4.96807C9.60647 9.55323 12.6896 13.4453 17 15C12.6896 16.5547 9.60647 20.4468 9.07541 25.0319L8.5 30L7.92459 25.0319C7.39352 20.4468 4.31041 16.5547 0 15C4.31041 13.4453 7.39352 9.55323 7.92459 4.96807L8.5 0Z" /></svg>
+              <svg class="timeline-item__curl" viewBox="0.5 0.5 20 18.5"><path d="M10.5001 19V12.5M10.5001 12.5C10.5001 5 8.50007 0.5 4.50007 0.5C1.58007 0.5 0.511074 2.358 0.500074 3.999C0.490074 5.46 1.49607 6.999 3.49607 6.999C5.49607 6.999 5.99607 3.999 4.49607 3.999M10.5001 12.5C10.5001 5 12.5001 0.5 16.5001 0.5C19.4201 0.5 20.4891 2.358 20.5001 3.999C20.5101 5.46 19.5041 6.999 17.5041 6.999C15.5041 6.999 15.0041 3.999 16.5041 3.999" /></svg>
+              <span class="timeline-item__line"></span>
+              <svg class="timeline-item__curl" viewBox="0.5 0.5 20 18.5"><path d="M10.5001 0.5V7M10.5001 7C10.5001 14.5 8.50007 19 4.50007 19C1.58007 19 0.511074 17.142 0.500074 15.501C0.490074 14.04 1.49607 12.501 3.49607 12.501C5.49607 12.501 5.99607 15.501 4.49607 15.501M10.5001 7C10.5001 14.5 12.5001 19 16.5001 19C19.4201 19 20.4891 17.142 20.5001 15.501C20.5101 14.04 19.5041 12.501 17.5041 12.501C15.5041 12.501 15.0041 15.501 16.5041 15.501" /></svg>
+            </span>
+            <div class="timeline-item__text">
+              <h3 class="timeline-item__title text-h4">Any of the four halls</h3>
+              <p class="timeline-item__description text-body-s">The hall is chosen by whoever comes to the session, at the moment of booking.</p>
+            </div>
+          </li>
+          <li class="timeline-item timeline-item--light">
+            <span class="timeline-item__ornament" aria-hidden="true">
+              <svg class="timeline-item__star decorative-star" viewBox="0 0 17 30"><path d="M8.5 0L9.07541 4.96807C9.60647 9.55323 12.6896 13.4453 17 15C12.6896 16.5547 9.60647 20.4468 9.07541 25.0319L8.5 30L7.92459 25.0319C7.39352 20.4468 4.31041 16.5547 0 15C4.31041 13.4453 7.39352 9.55323 7.92459 4.96807L8.5 0Z" /></svg>
+              <svg class="timeline-item__curl" viewBox="0.5 0.5 20 18.5"><path d="M10.5001 19V12.5M10.5001 12.5C10.5001 5 8.50007 0.5 4.50007 0.5C1.58007 0.5 0.511074 2.358 0.500074 3.999C0.490074 5.46 1.49607 6.999 3.49607 6.999C5.49607 6.999 5.99607 3.999 4.49607 3.999M10.5001 12.5C10.5001 5 12.5001 0.5 16.5001 0.5C19.4201 0.5 20.4891 2.358 20.5001 3.999C20.5101 5.46 19.5041 6.999 17.5041 6.999C15.5041 6.999 15.0041 3.999 16.5041 3.999" /></svg>
+              <span class="timeline-item__line"></span>
+              <svg class="timeline-item__curl" viewBox="0.5 0.5 20 18.5"><path d="M10.5001 0.5V7M10.5001 7C10.5001 14.5 8.50007 19 4.50007 19C1.58007 19 0.511074 17.142 0.500074 15.501C0.490074 14.04 1.49607 12.501 3.49607 12.501C5.49607 12.501 5.99607 15.501 4.49607 15.501M10.5001 7C10.5001 14.5 12.5001 19 16.5001 19C19.4201 19 20.4891 17.142 20.5001 15.501C20.5101 14.04 19.5041 12.501 17.5041 12.501C15.5041 12.501 15.0041 15.501 16.5041 15.501" /></svg>
+            </span>
+            <div class="timeline-item__text">
+              <h3 class="timeline-item__title text-h4">The dressing room an hour before</h3>
+              <p class="timeline-item__description text-body-s">Time to get ready and settle in front of the camera, without rushing.</p>
+            </div>
+          </li>
+          <li class="timeline-item timeline-item--light">
+            <span class="timeline-item__ornament" aria-hidden="true">
+              <svg class="timeline-item__star decorative-star" viewBox="0 0 17 30"><path d="M8.5 0L9.07541 4.96807C9.60647 9.55323 12.6896 13.4453 17 15C12.6896 16.5547 9.60647 20.4468 9.07541 25.0319L8.5 30L7.92459 25.0319C7.39352 20.4468 4.31041 16.5547 0 15C4.31041 13.4453 7.39352 9.55323 7.92459 4.96807L8.5 0Z" /></svg>
+            </span>
+            <div class="timeline-item__text">
+              <h3 class="timeline-item__title text-h4">30 finished photographs</h3>
+              <p class="timeline-item__description text-body-s">All of them colour corrected and delivered to an online gallery, ten of them retouched by choice. Ready in seven days.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="sessions__plate sessions__plate--how">
+        <div class="sessions__heading">
+          <h2 class="sessions__title text-h2">How it works</h2>
+          <p class="sessions__lead text-body-s">Valid for three months from the date of purchase. No name on the certificate,<br class="sessions__break"> so it can be given to anyone.</p>
+        </div>
+        <ol class="sessions__items">
+          <li class="timeline-item timeline-item--dark">
+            <span class="timeline-item__ornament" aria-hidden="true">
+              <svg class="timeline-item__star decorative-star" viewBox="0 0 17 30"><path d="M8.5 0L9.07541 4.96807C9.60647 9.55323 12.6896 13.4453 17 15C12.6896 16.5547 9.60647 20.4468 9.07541 25.0319L8.5 30L7.92459 25.0319C7.39352 20.4468 4.31041 16.5547 0 15C4.31041 13.4453 7.39352 9.55323 7.92459 4.96807L8.5 0Z" /></svg>
+              <svg class="timeline-item__curl" viewBox="0.5 0.5 20 18.5"><path d="M10.5001 19V12.5M10.5001 12.5C10.5001 5 8.50007 0.5 4.50007 0.5C1.58007 0.5 0.511074 2.358 0.500074 3.999C0.490074 5.46 1.49607 6.999 3.49607 6.999C5.49607 6.999 5.99607 3.999 4.49607 3.999M10.5001 12.5C10.5001 5 12.5001 0.5 16.5001 0.5C19.4201 0.5 20.4891 2.358 20.5001 3.999C20.5101 5.46 19.5041 6.999 17.5041 6.999C15.5041 6.999 15.0041 3.999 16.5041 3.999" /></svg>
+              <span class="timeline-item__line"></span>
+              <svg class="timeline-item__curl" viewBox="0.5 0.5 20 18.5"><path d="M10.5001 0.5V7M10.5001 7C10.5001 14.5 8.50007 19 4.50007 19C1.58007 19 0.511074 17.142 0.500074 15.501C0.490074 14.04 1.49607 12.501 3.49607 12.501C5.49607 12.501 5.99607 15.501 4.49607 15.501M10.5001 7C10.5001 14.5 12.5001 19 16.5001 19C19.4201 19 20.4891 17.142 20.5001 15.501C20.5101 14.04 19.5041 12.501 17.5041 12.501C15.5041 12.501 15.0041 15.501 16.5041 15.501" /></svg>
+            </span>
+            <div class="timeline-item__text">
+              <h3 class="timeline-item__title text-h4">You choose a session</h3>
+              <p class="timeline-item__description text-body-s">Four genres, all of them with a photographer. No date to pick: that is up to the person you are giving it to.</p>
+            </div>
+          </li>
+          <li class="timeline-item timeline-item--dark">
+            <span class="timeline-item__ornament" aria-hidden="true">
+              <svg class="timeline-item__star decorative-star" viewBox="0 0 17 30"><path d="M8.5 0L9.07541 4.96807C9.60647 9.55323 12.6896 13.4453 17 15C12.6896 16.5547 9.60647 20.4468 9.07541 25.0319L8.5 30L7.92459 25.0319C7.39352 20.4468 4.31041 16.5547 0 15C4.31041 13.4453 7.39352 9.55323 7.92459 4.96807L8.5 0Z" /></svg>
+              <svg class="timeline-item__curl" viewBox="0.5 0.5 20 18.5"><path d="M10.5001 19V12.5M10.5001 12.5C10.5001 5 8.50007 0.5 4.50007 0.5C1.58007 0.5 0.511074 2.358 0.500074 3.999C0.490074 5.46 1.49607 6.999 3.49607 6.999C5.49607 6.999 5.99607 3.999 4.49607 3.999M10.5001 12.5C10.5001 5 12.5001 0.5 16.5001 0.5C19.4201 0.5 20.4891 2.358 20.5001 3.999C20.5101 5.46 19.5041 6.999 17.5041 6.999C15.5041 6.999 15.0041 3.999 16.5041 3.999" /></svg>
+              <span class="timeline-item__line"></span>
+              <svg class="timeline-item__curl" viewBox="0.5 0.5 20 18.5"><path d="M10.5001 0.5V7M10.5001 7C10.5001 14.5 8.50007 19 4.50007 19C1.58007 19 0.511074 17.142 0.500074 15.501C0.490074 14.04 1.49607 12.501 3.49607 12.501C5.49607 12.501 5.99607 15.501 4.49607 15.501M10.5001 7C10.5001 14.5 12.5001 19 16.5001 19C19.4201 19 20.4891 17.142 20.5001 15.501C20.5101 14.04 19.5041 12.501 17.5041 12.501C15.5041 12.501 15.0041 15.501 16.5041 15.501" /></svg>
+            </span>
+            <div class="timeline-item__text">
+              <h3 class="timeline-item__title text-h4">You pay by card on the site</h3>
+              <p class="timeline-item__description text-body-s">No phone call and no waiting for a working day.</p>
+            </div>
+          </li>
+          <li class="timeline-item timeline-item--dark">
+            <span class="timeline-item__ornament" aria-hidden="true">
+              <svg class="timeline-item__star decorative-star" viewBox="0 0 17 30"><path d="M8.5 0L9.07541 4.96807C9.60647 9.55323 12.6896 13.4453 17 15C12.6896 16.5547 9.60647 20.4468 9.07541 25.0319L8.5 30L7.92459 25.0319C7.39352 20.4468 4.31041 16.5547 0 15C4.31041 13.4453 7.39352 9.55323 7.92459 4.96807L8.5 0Z" /></svg>
+            </span>
+            <div class="timeline-item__text">
+              <h3 class="timeline-item__title text-h4">You get the certificate by email</h3>
+              <p class="timeline-item__description text-body-s">The letter arrives a minute after payment. Forward it or print it out.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__ornaments" aria-hidden="true">
+      <svg class="ornament" viewBox="0 0 252 252" fill="none" data-ornament-draw>
+        <path class="ornament__line ornament__line--reverse" style="--len:160.3;--dur:0.844s;--delay:0.0s" d="M175.218 10.4956C161.582 6.0511 149.633 0.9353 133.483 0.9353C113.495 0.9353 87.7968 15.213 87.797 58.0462C87.7971 71.5778 87.5292 81.1511 92.5547 92.5732"/>
+        <path class="ornament__line" style="--len:117.2;--dur:0.617s;--delay:0.0s" d="M92.5547 92.5732C81.1325 87.5478 71.5797 87.7935 58.0481 87.7934C15.215 87.7932 0.9372 113.492 0.9372 133.479"/>
+        <path class="ornament__line" style="--len:146.6;--dur:0.771s;--delay:0.0s" d="M92.5547 92.5732C85.5103 83.503 73.4029 59.6414 79.8003 37.7988C71.5162 39.1415 44.1444 33.6486 0.9372 0.9353"/>
+        <path class="ornament__line" style="--len:146.5;--dur:0.771s;--delay:0.0s" d="M92.5547 92.5732C83.4845 85.5289 59.6434 73.3993 37.8008 79.7967C39.1435 71.5125 33.6506 44.1425 0.9372 0.9353"/>
+        <path class="ornament__line" style="--len:117.6;--dur:0.619s;--delay:0.268s" d="M65.5804 49.411C52.2356 48.3644 39.0836 38.8213 34.1758 34.1807C38.8162 39.0888 48.3587 52.2492 49.4052 65.5948C53.3663 65.0135 63.3543 65.51 71.204 71.6156C65.0987 63.7656 64.9992 53.3723 65.5804 49.411"/>
+        <path class="ornament__line" style="--len:31.2;--dur:0.164s;--delay:0.307s" d="M36.8281 110.058C36.8068 112.809 39.0194 115.056 41.7703 115.078C44.5211 115.099 46.7689 112.887 46.7907 110.137C46.8122 107.386 44.5994 105.138 41.8484 105.116C39.0974 105.095 36.8497 107.308 36.8281 110.058"/>
+        <path class="ornament__line" style="--len:31.2;--dur:0.164s;--delay:0.31s" d="M108.278 35.7129C111.029 35.7131 113.259 37.9434 113.259 40.6943C113.259 43.4452 111.029 45.6755 108.278 45.6758C105.527 45.6758 103.297 43.4454 103.297 40.6943C103.297 37.9432 105.527 35.7129 108.278 35.7129"/>
+        <path class="ornament__line" style="--len:31.2;--dur:0.164s;--delay:0.578s" d="M175.489 20.5059C178.24 20.5061 180.47 22.7363 180.47 25.4873C180.47 28.2382 178.24 30.4685 175.489 30.4688C172.738 30.4688 170.508 28.2384 170.508 25.4873C170.508 22.7362 172.738 20.5059 175.489 20.5059"/>
+        <path class="ornament__line" style="--len:31.2;--dur:0.164s;--delay:0.583s" d="M21.0976 177.147C21.0763 179.898 23.289 182.145 26.0399 182.167C28.7907 182.188 31.0384 179.976 31.0602 177.225C31.0818 174.475 28.869 172.227 26.118 172.205C23.3669 172.184 21.1192 174.396 21.0976 177.147"/>
+        <path class="ornament__line" style="--len:74.6;--dur:0.392s;--delay:0.604s" d="M133.483 0.9353C142.43 1.316 160.324 6.7606 160.324 25.493C160.324 43.1973 144.905 47.7662 139.194 47.7662"/>
+        <path class="ornament__line" style="--len:74.6;--dur:0.392s;--delay:0.604s" d="M0.9372 133.479C1.318 142.426 6.7626 160.32 25.4949 160.32C43.1993 160.32 47.7682 144.901 47.7682 139.19"/>
+        <path class="ornament__line" style="--len:43.0;--dur:0.227s;--delay:0.604s" d="M0.9372 133.479C0.9372 149.63 6.053 161.578 10.4975 175.214"/>
+        <path class="ornament__line ornament__line--reverse" style="--len:139.2;--dur:0.733s;--delay:0.771s" d="M6.7426 69.0027C8.9472 69.0027 8.8638 64.9255 6.7426 64.9255C4.6787 64.9255 3.5739 65.5881 3.5739 68.7309C3.5739 71.8737 6.3901 72.3168 9.2936 70.8711C11.3749 69.8348 11.6427 66.9792 11.3254 65.3199C11.0082 63.6606 9.6602 62.1896 7.0817 62.1896C2.1138 62.1896 0.5664 65.0457 0.5664 68.2427C0.5664 71.4397 2.3864 75.7195 8.4132 75.7195C17.1991 75.7195 21.059 67.9285 21.059 58.7656C21.059 37.3424 7.6445 11.2857 0.9372 0.9353"/>
+        <path class="ornament__line" style="--len:139.2;--dur:0.733s;--delay:0.771s" d="M0.9372 0.9353C11.2877 7.6425 37.346 21.057 58.7692 21.057C67.9322 21.057 75.7231 17.1972 75.7231 8.4112C75.7231 2.3844 71.4433 0.5645 68.2463 0.5645C65.0493 0.5645 62.1933 2.1119 62.1933 7.0798C62.1933 9.6583 63.6642 11.0062 65.3235 11.3235C66.9828 11.6407 69.8384 11.373 70.8747 9.2917C72.3204 6.3881 71.8774 3.5719 68.7345 3.5719C65.5917 3.5719 64.9291 4.6767 64.9291 6.7407C64.9291 8.8618 69.0063 8.9452 69.0063 6.7407"/>
+        <path class="ornament__line" style="--len:165.6;--dur:0.871s;--delay:0.823s" d="M10.4975 175.214C13.9109 185.687 16.9283 197.156 16.9283 212.288C16.9283 232.39 6.2676 246.172 0.9372 250.55C1.3597 249.107 2.2047 244.819 2.2047 239.211C2.2047 232.201 -3.6374 213.295 8.1529 210.215C7.6739 208.953 6.6985 207.542 4.5813 206.343C1.8785 204.814 0.6502 203.386 0.6501 201.091C0.6499 197.062 14.065 191.323 10.4975 175.214"/>
+        <path class="ornament__line" style="--len:165.6;--dur:0.871s;--delay:0.836s" d="M175.218 10.4956C185.691 13.9089 197.159 16.9263 212.291 16.9263C232.393 16.9263 246.175 6.2656 250.553 0.9353C249.11 1.3578 244.823 2.2027 239.215 2.2027C232.205 2.2027 213.299 -3.6393 210.218 8.151C208.957 7.672 207.545 6.6965 206.347 4.5794C204.817 1.8765 203.389 0.6483 201.095 0.6482C197.066 0.648 191.327 14.0631 175.218 10.4956"/>
+        <path class="ornament__line" style="--len:27.7;--dur:0.146s;--delay:0.987s" d="M139.194 47.7662C131.77 47.7662 120.348 45.4818 120.348 32.3463"/>
+        <path class="ornament__line" style="--len:48.0;--dur:0.252s;--delay:0.987s" d="M139.194 47.7662C125.869 47.5758 99.2185 50.9644 99.2185 66.0417"/>
+        <path class="ornament__line ornament__line--reverse" style="--len:27.0;--dur:0.142s;--delay:0.987s" d="M120.348 32.3463C120.348 45.0834 131.087 47.6176 138.508 47.7597"/>
+        <path class="ornament__line ornament__line--reverse" style="--len:47.3;--dur:0.249s;--delay:0.987s" d="M99.2185 66.0417C99.2185 51.2189 124.976 47.6936 138.508 47.7597"/>
+        <path class="ornament__line" style="--len:27.7;--dur:0.146s;--delay:0.987s" d="M47.7682 139.19C47.7682 131.766 45.4837 120.345 32.3482 120.345"/>
+        <path class="ornament__line" style="--len:48.0;--dur:0.252s;--delay:0.987s" d="M47.7682 139.19C47.5778 125.865 50.9664 99.2149 66.0436 99.2149"/>
+        <path class="ornament__line ornament__line--reverse" style="--len:27.0;--dur:0.142s;--delay:0.987s" d="M32.3482 120.345C45.0853 120.345 47.6196 131.084 47.7616 138.504"/>
+        <path class="ornament__line ornament__line--reverse" style="--len:47.3;--dur:0.249s;--delay:0.987s" d="M66.0436 99.2149C51.2209 99.2149 47.6955 124.973 47.7616 138.504"/>
+        <path class="ornament__line" style="--len:47.6;--dur:0.25s;--delay:1.118s" d="M120.348 32.3463C120.348 19.2108 138.508 18.0645 140.907 24.3507C142.324 28.0645 137.493 30.6139 135.053 27.5645C133.717 25.8936 135.137 24.3616 136.552 24.3507C139.194 24.3507 138.834 28.3429 136.552 26.5645"/>
+        <path class="ornament__line" style="--len:47.6;--dur:0.25s;--delay:1.118s" d="M32.3482 120.345C19.2127 120.345 18.0664 138.504 24.3527 140.903C28.0664 142.321 30.6158 137.489 27.5664 135.05C25.8955 133.713 24.3635 135.134 24.3527 136.549C24.3527 139.19 28.3449 138.831 26.5664 136.549"/>
+        <path class="ornament__line" style="--len:38.8;--dur:0.204s;--delay:1.228s" d="M66.0436 99.2149C71.1836 99.2149 73.468 102.641 73.468 106.068C73.468 109.494 71.5664 111.549 68.5664 111.049C66.8525 110.763 65.7786 109.794 66.0664 107.549C66.3542 105.303 68.2635 104.114 69.5664 104.549C70.7014 104.927 71.4333 106.067 70.9852 107.739C70.6208 109.099 69.2923 109.009 68.7069 108.371C68.178 107.794 68.2955 106.734 69.5664 106.549"/>
+        <path class="ornament__line" style="--len:38.8;--dur:0.204s;--delay:1.229s" d="M99.2185 66.0417C99.2185 71.1817 102.645 73.4661 106.071 73.4661C109.498 73.4661 111.552 71.5645 111.052 68.5645C110.767 66.8506 109.798 65.7766 107.552 66.0645C105.307 66.3523 104.118 68.2615 104.552 69.5645C104.93 70.6994 106.07 71.4314 107.743 70.9832C109.102 70.6189 109.012 69.2903 108.374 68.7049C107.798 68.1761 106.738 68.2935 106.552 69.5645"/>
+      </svg>
+      <svg class="ornament ornament--right" viewBox="0 0 252 252" fill="none" data-ornament-draw>
+        <path class="ornament__line ornament__line--reverse" style="--len:160.3;--dur:0.844s;--delay:0.0s" d="M175.218 10.4956C161.582 6.0511 149.633 0.9353 133.483 0.9353C113.495 0.9353 87.7968 15.213 87.797 58.0462C87.7971 71.5778 87.5292 81.1511 92.5547 92.5732"/>
+        <path class="ornament__line" style="--len:117.2;--dur:0.617s;--delay:0.0s" d="M92.5547 92.5732C81.1325 87.5478 71.5797 87.7935 58.0481 87.7934C15.215 87.7932 0.9372 113.492 0.9372 133.479"/>
+        <path class="ornament__line" style="--len:146.6;--dur:0.771s;--delay:0.0s" d="M92.5547 92.5732C85.5103 83.503 73.4029 59.6414 79.8003 37.7988C71.5162 39.1415 44.1444 33.6486 0.9372 0.9353"/>
+        <path class="ornament__line" style="--len:146.5;--dur:0.771s;--delay:0.0s" d="M92.5547 92.5732C83.4845 85.5289 59.6434 73.3993 37.8008 79.7967C39.1435 71.5125 33.6506 44.1425 0.9372 0.9353"/>
+        <path class="ornament__line" style="--len:117.6;--dur:0.619s;--delay:0.268s" d="M65.5804 49.411C52.2356 48.3644 39.0836 38.8213 34.1758 34.1807C38.8162 39.0888 48.3587 52.2492 49.4052 65.5948C53.3663 65.0135 63.3543 65.51 71.204 71.6156C65.0987 63.7656 64.9992 53.3723 65.5804 49.411"/>
+        <path class="ornament__line" style="--len:31.2;--dur:0.164s;--delay:0.307s" d="M36.8281 110.058C36.8068 112.809 39.0194 115.056 41.7703 115.078C44.5211 115.099 46.7689 112.887 46.7907 110.137C46.8122 107.386 44.5994 105.138 41.8484 105.116C39.0974 105.095 36.8497 107.308 36.8281 110.058"/>
+        <path class="ornament__line" style="--len:31.2;--dur:0.164s;--delay:0.31s" d="M108.278 35.7129C111.029 35.7131 113.259 37.9434 113.259 40.6943C113.259 43.4452 111.029 45.6755 108.278 45.6758C105.527 45.6758 103.297 43.4454 103.297 40.6943C103.297 37.9432 105.527 35.7129 108.278 35.7129"/>
+        <path class="ornament__line" style="--len:31.2;--dur:0.164s;--delay:0.578s" d="M175.489 20.5059C178.24 20.5061 180.47 22.7363 180.47 25.4873C180.47 28.2382 178.24 30.4685 175.489 30.4688C172.738 30.4688 170.508 28.2384 170.508 25.4873C170.508 22.7362 172.738 20.5059 175.489 20.5059"/>
+        <path class="ornament__line" style="--len:31.2;--dur:0.164s;--delay:0.583s" d="M21.0976 177.147C21.0763 179.898 23.289 182.145 26.0399 182.167C28.7907 182.188 31.0384 179.976 31.0602 177.225C31.0818 174.475 28.869 172.227 26.118 172.205C23.3669 172.184 21.1192 174.396 21.0976 177.147"/>
+        <path class="ornament__line" style="--len:74.6;--dur:0.392s;--delay:0.604s" d="M133.483 0.9353C142.43 1.316 160.324 6.7606 160.324 25.493C160.324 43.1973 144.905 47.7662 139.194 47.7662"/>
+        <path class="ornament__line" style="--len:74.6;--dur:0.392s;--delay:0.604s" d="M0.9372 133.479C1.318 142.426 6.7626 160.32 25.4949 160.32C43.1993 160.32 47.7682 144.901 47.7682 139.19"/>
+        <path class="ornament__line" style="--len:43.0;--dur:0.227s;--delay:0.604s" d="M0.9372 133.479C0.9372 149.63 6.053 161.578 10.4975 175.214"/>
+        <path class="ornament__line ornament__line--reverse" style="--len:139.2;--dur:0.733s;--delay:0.771s" d="M6.7426 69.0027C8.9472 69.0027 8.8638 64.9255 6.7426 64.9255C4.6787 64.9255 3.5739 65.5881 3.5739 68.7309C3.5739 71.8737 6.3901 72.3168 9.2936 70.8711C11.3749 69.8348 11.6427 66.9792 11.3254 65.3199C11.0082 63.6606 9.6602 62.1896 7.0817 62.1896C2.1138 62.1896 0.5664 65.0457 0.5664 68.2427C0.5664 71.4397 2.3864 75.7195 8.4132 75.7195C17.1991 75.7195 21.059 67.9285 21.059 58.7656C21.059 37.3424 7.6445 11.2857 0.9372 0.9353"/>
+        <path class="ornament__line" style="--len:139.2;--dur:0.733s;--delay:0.771s" d="M0.9372 0.9353C11.2877 7.6425 37.346 21.057 58.7692 21.057C67.9322 21.057 75.7231 17.1972 75.7231 8.4112C75.7231 2.3844 71.4433 0.5645 68.2463 0.5645C65.0493 0.5645 62.1933 2.1119 62.1933 7.0798C62.1933 9.6583 63.6642 11.0062 65.3235 11.3235C66.9828 11.6407 69.8384 11.373 70.8747 9.2917C72.3204 6.3881 71.8774 3.5719 68.7345 3.5719C65.5917 3.5719 64.9291 4.6767 64.9291 6.7407C64.9291 8.8618 69.0063 8.9452 69.0063 6.7407"/>
+        <path class="ornament__line" style="--len:165.6;--dur:0.871s;--delay:0.823s" d="M10.4975 175.214C13.9109 185.687 16.9283 197.156 16.9283 212.288C16.9283 232.39 6.2676 246.172 0.9372 250.55C1.3597 249.107 2.2047 244.819 2.2047 239.211C2.2047 232.201 -3.6374 213.295 8.1529 210.215C7.6739 208.953 6.6985 207.542 4.5813 206.343C1.8785 204.814 0.6502 203.386 0.6501 201.091C0.6499 197.062 14.065 191.323 10.4975 175.214"/>
+        <path class="ornament__line" style="--len:165.6;--dur:0.871s;--delay:0.836s" d="M175.218 10.4956C185.691 13.9089 197.159 16.9263 212.291 16.9263C232.393 16.9263 246.175 6.2656 250.553 0.9353C249.11 1.3578 244.823 2.2027 239.215 2.2027C232.205 2.2027 213.299 -3.6393 210.218 8.151C208.957 7.672 207.545 6.6965 206.347 4.5794C204.817 1.8765 203.389 0.6483 201.095 0.6482C197.066 0.648 191.327 14.0631 175.218 10.4956"/>
+        <path class="ornament__line" style="--len:27.7;--dur:0.146s;--delay:0.987s" d="M139.194 47.7662C131.77 47.7662 120.348 45.4818 120.348 32.3463"/>
+        <path class="ornament__line" style="--len:48.0;--dur:0.252s;--delay:0.987s" d="M139.194 47.7662C125.869 47.5758 99.2185 50.9644 99.2185 66.0417"/>
+        <path class="ornament__line ornament__line--reverse" style="--len:27.0;--dur:0.142s;--delay:0.987s" d="M120.348 32.3463C120.348 45.0834 131.087 47.6176 138.508 47.7597"/>
+        <path class="ornament__line ornament__line--reverse" style="--len:47.3;--dur:0.249s;--delay:0.987s" d="M99.2185 66.0417C99.2185 51.2189 124.976 47.6936 138.508 47.7597"/>
+        <path class="ornament__line" style="--len:27.7;--dur:0.146s;--delay:0.987s" d="M47.7682 139.19C47.7682 131.766 45.4837 120.345 32.3482 120.345"/>
+        <path class="ornament__line" style="--len:48.0;--dur:0.252s;--delay:0.987s" d="M47.7682 139.19C47.5778 125.865 50.9664 99.2149 66.0436 99.2149"/>
+        <path class="ornament__line ornament__line--reverse" style="--len:27.0;--dur:0.142s;--delay:0.987s" d="M32.3482 120.345C45.0853 120.345 47.6196 131.084 47.7616 138.504"/>
+        <path class="ornament__line ornament__line--reverse" style="--len:47.3;--dur:0.249s;--delay:0.987s" d="M66.0436 99.2149C51.2209 99.2149 47.6955 124.973 47.7616 138.504"/>
+        <path class="ornament__line" style="--len:47.6;--dur:0.25s;--delay:1.118s" d="M120.348 32.3463C120.348 19.2108 138.508 18.0645 140.907 24.3507C142.324 28.0645 137.493 30.6139 135.053 27.5645C133.717 25.8936 135.137 24.3616 136.552 24.3507C139.194 24.3507 138.834 28.3429 136.552 26.5645"/>
+        <path class="ornament__line" style="--len:47.6;--dur:0.25s;--delay:1.118s" d="M32.3482 120.345C19.2127 120.345 18.0664 138.504 24.3527 140.903C28.0664 142.321 30.6158 137.489 27.5664 135.05C25.8955 133.713 24.3635 135.134 24.3527 136.549C24.3527 139.19 28.3449 138.831 26.5664 136.549"/>
+        <path class="ornament__line" style="--len:38.8;--dur:0.204s;--delay:1.228s" d="M66.0436 99.2149C71.1836 99.2149 73.468 102.641 73.468 106.068C73.468 109.494 71.5664 111.549 68.5664 111.049C66.8525 110.763 65.7786 109.794 66.0664 107.549C66.3542 105.303 68.2635 104.114 69.5664 104.549C70.7014 104.927 71.4333 106.067 70.9852 107.739C70.6208 109.099 69.2923 109.009 68.7069 108.371C68.178 107.794 68.2955 106.734 69.5664 106.549"/>
+        <path class="ornament__line" style="--len:38.8;--dur:0.204s;--delay:1.229s" d="M99.2185 66.0417C99.2185 71.1817 102.645 73.4661 106.071 73.4661C109.498 73.4661 111.552 71.5645 111.052 68.5645C110.767 66.8506 109.798 65.7766 107.552 66.0645C105.307 66.3523 104.118 68.2615 104.552 69.5645C104.93 70.6994 106.07 71.4314 107.743 70.9832C109.102 70.6189 109.012 69.2903 108.374 68.7049C107.798 68.1761 106.738 68.2935 106.552 69.5645"/>
+      </svg>
+    </div>
+
+    <div class="footer__main">
+      <div class="footer__top">
+        <nav class="footer__nav footer__nav-rooms" aria-label="Rooms">
+          <a class="footer__link menu-item menu-item--light text-label-nav" href="provence.html">Provence</a>
+          <a class="footer__link menu-item menu-item--light text-label-nav" href="library.html">Library</a>
+          <a class="footer__link menu-item menu-item--light text-label-nav" href="victorian.html">Victorian</a>
+          <a class="footer__link menu-item menu-item--light text-label-nav" href="cyclorama.html">Cyclorama</a>
+        </nav>
+
+        <a class="footer__logo logo-wordmark" href="../" aria-label="Light in the Window, home page">
+          <span class="logo-wordmark__top">
+            <span class="logo-wordmark__light text-h2">Light</span>
+            <span class="logo-wordmark__in text-h3">in the</span>
+          </span>
+          <span class="logo-wordmark__window text-h2">Window</span>
+        </a>
+
+        <nav class="footer__nav footer__nav-pages" aria-label="Pages">
+          <a class="footer__link menu-item menu-item--light text-label-nav" href="photoshoots.html">Photoshoots</a>
+          <a class="footer__link menu-item menu-item--light text-label-nav" href="certificates.html" aria-current="page">Gift certificates</a>
+          <a class="footer__link menu-item menu-item--light text-label-nav" href="rules.html">Rules</a>
+          <a class="footer__link menu-item menu-item--light text-label-nav" href="../#contacts">Contacts</a>
+        </nav>
+      </div>
+
+      <a class="footer__button button button--light text-label-button" href="#booking">
+        Book
+        <svg class="button__border" aria-hidden="true"><rect class="button__fill" /><rect class="button__dash" /></svg>
+      </a>
+
+      <div class="footer__reach">
+        <address class="footer__contacts">
+          <a class="footer__contact menu-item menu-item--light text-label-nav" href="tel:+35315550182">+353 1 555 0182</a>
+          <span class="footer__contact menu-item menu-item--light text-label-nav">18 Alderwick Mews, Dublin 8</span>
+        </address>
+        <ul class="footer__social">
+          <li><a class="social-icon social-icon--light social-icon--telegram" href="#" aria-label="Telegram"></a></li>
+          <li><a class="social-icon social-icon--light social-icon--whatsapp" href="#" aria-label="WhatsApp"></a></li>
+          <li><a class="social-icon social-icon--light social-icon--vk" href="#" aria-label="VK"></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom text-body-s">
+      <a class="footer__bottom-left" href="privacy.html">Privacy Policy</a>
+      <p class="footer__bottom-center">© 2026 Light in the Window</p>
+      <a class="footer__bottom-right" href="terms.html">Terms of Use</a>
+    </div>
+  </footer>
+
+  <!-- Кнопка «наверх» (Figma: BackToTop). Только с 1204, как в макете; в правом
+       нижнем углу экрана, появляется после прокрутки на высоту окна. -->
+  <a class="back-to-top" href="#top" aria-label="Back to top" data-back-to-top>
+    <svg class="back-to-top__icon" viewBox="0 0 14 7" aria-hidden="true"><path d="M0 7L7 0L14 7" /></svg>
+  </a>
+</body>
+</html>
