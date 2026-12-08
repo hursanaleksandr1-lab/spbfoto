@@ -6,11 +6,11 @@
   <title>Provence — Light in the Window</title>
   <link rel="preload" href="../fonts/lora-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/source-sans-3-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../styles/global.css?v=2026-12-08j">
-  <link rel="stylesheet" href="../styles/components.css?v=2026-12-08j">
-  <link rel="stylesheet" href="../styles/page-room.css?v=2026-12-08j">
-  <script src="../scripts/global.js?v=2026-12-08j" defer></script>
-  <script src="../scripts/page-room.js?v=2026-12-08j" defer></script>
+  <link rel="stylesheet" href="../styles/global.css?v=2026-12-08k">
+  <link rel="stylesheet" href="../styles/components.css?v=2026-12-08k">
+  <link rel="stylesheet" href="../styles/page-room.css?v=2026-12-08k">
+  <script src="../scripts/global.js?v=2026-12-08k" defer></script>
+  <script src="../scripts/page-room.js?v=2026-12-08k" defer></script>
 </head>
 <body>
   <header class="header" data-header>
@@ -249,6 +249,35 @@
             </ul>
           </div>
           <p class="room-prices__prepayment text-body-l">A booking is confirmed by a 50% prepayment</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Призыв (Figma: RoomCta, provence-1920 / 1440 / 1180 / 768 / 360).
+         Плашка CutPlate, как сертификат на главной. Надзаголовок и звезда
+         только с 1204 (hasOverline / hasStar выключены на 1180 / 768 / 360). -->
+    <section class="room-cta" aria-labelledby="room-cta-title">
+      <div class="room-cta__plate cut-plate">
+        <svg class="cut-plate__border" aria-hidden="true" data-cut-border><path /></svg>
+        <div class="room-cta__row">
+          <div class="room-cta__text">
+            <div class="room-cta__head">
+              <p class="room-cta__overline text-h3">A soft sunlit room in cream and rose</p>
+              <h2 class="room-cta__heading text-h2" id="room-cta-title">All that’s left is to choose your time</h2>
+            </div>
+            <p class="room-cta__paragraph text-body-l">Choose a day that works for you. We'll confirm by phone and hold the room with half the sum</p>
+          </div>
+          <svg class="room-cta__star decorative-star decorative-star--light" viewBox="0 0 17 30" aria-hidden="true"><path d="M8.5 0L9.07541 4.96807C9.60647 9.55323 12.6896 13.4453 17 15C12.6896 16.5547 9.60647 20.4468 9.07541 25.0319L8.5 30L7.92459 25.0319C7.39352 20.4468 4.31041 16.5547 0 15C4.31041 13.4453 7.39352 9.55323 7.92459 4.96807L8.5 0Z" /></svg>
+          <div class="room-cta__buttons">
+            <a class="room-cta__button button button--light text-label-button" href="#booking">
+              Book Provence
+              <svg class="button__border" aria-hidden="true"><rect class="button__fill" /><rect class="button__dash" /></svg>
+            </a>
+            <a class="room-cta__button button button--dark text-label-button" href="tel:+35315550182">
+              Call us
+              <svg class="button__border" aria-hidden="true"><rect class="button__fill" /><rect class="button__dash" /></svg>
+            </a>
+          </div>
         </div>
       </div>
     </section>

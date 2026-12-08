@@ -399,3 +399,81 @@
   height: 1px;
   background: var(--color-line-dark-30);
 }
+
+/* ==========================================================================
+   Призыв (Figma: RoomCta). Плашка CutPlate в полях страницы, как сертификат
+   на главной: заливка color/accent/dark, вырезы size/cert-corner, пунктир
+   size/room-cta-corner-border с отступом space/plate-border (центр дуги
+   пунктира в углу плашки). Колонка по центру: текст (максимум
+   size/cta-text-max), звезда, кнопки (максимум size/room-cta-button-width,
+   на 360 по ширине колонки). Надзаголовок и звезда — только с 1204.
+   ========================================================================== */
+
+.room-cta {
+  padding-inline: var(--space-page);
+}
+
+.room-cta__plate {
+  --cut-plate-fill: var(--color-accent-dark);
+  --cut-plate-line: var(--color-line-light);
+  --cut-corner-radius: calc(var(--size-cert-corner) / 2);
+  --cut-border-radius: calc(var(--size-room-cta-corner-border) / 2);
+  --cut-border-inset: var(--space-plate-border);
+
+  /* Сверх 1920 плашка не растёт (tokens.md, «Резиновая вёрстка»). */
+  max-width: calc(192rem - 2 * var(--space-page));
+  margin-inline: auto;
+  padding: var(--space-cta-plate-y) var(--space-cta-plate-x);
+  color: var(--color-text-light);
+  text-align: center;
+}
+
+.room-cta__row,
+.room-cta__text,
+.room-cta__head,
+.room-cta__buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.room-cta__row {
+  gap: var(--space-group);
+}
+
+.room-cta__text {
+  width: 100%;
+  max-width: var(--size-cta-text-max);
+  gap: var(--space-title-compact);
+}
+
+.room-cta__head {
+  width: 100%;
+  gap: var(--space-30);
+}
+
+.room-cta__heading {
+  width: 100%;
+}
+
+.room-cta__paragraph {
+  width: 100%;
+  max-width: var(--size-room-cta-paragraph-width);
+}
+
+.room-cta__buttons {
+  width: 100%;
+  max-width: var(--size-room-cta-button-width);
+  gap: var(--space-10);
+}
+
+.room-cta__button {
+  width: 100%;
+}
+
+@media (max-width: 1203px) {
+  .room-cta__overline,
+  .room-cta__star {
+    display: none;
+  }
+}
