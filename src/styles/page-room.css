@@ -1,0 +1,206 @@
+/* page-room.css — страница зала (Provence; позже Library, Victorian, Cyclorama).
+   Брейкпоинты проекта: 1203 / 1147 / 743 (tokens.md). */
+
+/* ==========================================================================
+   Галерея зала (Figma: gallery). Аннотация 1920 / 1440: коллаж — единая
+   композиция с заблокированной пропорцией, фото масштабируются вместе
+   с шириной, раскладка не перестраивается. Поэтому с 744 фото стоят
+   в долях коллажа (координаты кадра Figma ÷ размер коллажа): с 1204 —
+   раскладка 1920, на 1148–1203 — 1180, на 744–1147 — 768 (у планшетов
+   свой зазор 8, это не уменьшенный десктоп). Решения 22 октября и 30 ноября
+   2026: до 1147 без плашки, с мобильными накладками; с 1148 — плашка.
+   ========================================================================== */
+
+.gallery {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Поле сверху = шапка и зазор под ней (space/room-gallery-top). */
+  padding: var(--space-room-gallery-top) var(--space-page) 0;
+}
+
+.gallery__title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.gallery__collage {
+  position: relative;
+  width: 100%;
+  /* Сверх 1920 коллаж не растёт (tokens.md, «Резиновая вёрстка»). */
+  max-width: calc(192rem - 2 * var(--space-page));
+  aspect-ratio: var(--collage-w) / var(--collage-h);
+}
+
+.gallery__masonry,
+.gallery__column {
+  display: contents;
+}
+
+.gallery__photo {
+  position: absolute;
+  left: calc(var(--x) / var(--collage-w) * 100%);
+  top: calc(var(--y) / var(--collage-h) * 100%);
+  width: calc(var(--w) / var(--collage-w) * 100%);
+  height: calc(var(--h) / var(--collage-h) * 100%);
+  object-fit: cover;
+  border-radius: var(--radius-photo);
+}
+
+.gallery__collage {
+  --collage-w: 1820;
+  --collage-h: 2238;
+  --collage-seam: 686;
+}
+
+.gallery__photo--hall { --x: 0; --y: 0; --w: 1820; --h: 676; }
+.gallery__photo--screen { --x: 0; --y: 696; --w: 900; --h: 683; }
+.gallery__photo--chaise { --x: 920; --y: 696; --w: 900; --h: 447; }
+.gallery__photo--window { --x: 0; --y: 1399; --w: 336; --h: 338; }
+.gallery__photo--tea-table { --x: 356; --y: 1399; --w: 544; --h: 478; }
+.gallery__photo--cabinet { --x: 570; --y: 1897; --w: 330; --h: 222; }
+.gallery__photo--dressing-table { --x: 920; --y: 1163; --w: 603; --h: 394; }
+.gallery__photo--shelf { --x: 1543; --y: 1163; --w: 277; --h: 285; }
+.gallery__photo--mirror { --x: 920; --y: 1577; --w: 406; --h: 661; }
+
+/* Плашка: по центру по горизонтали, центр — на стыке первого и второго ряда.
+   Ширина своя (size/room-info-plate-width), с коллажем не масштабируется. */
+.gallery__plate-anchor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--collage-seam) / var(--collage-h) * 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 0;
+}
+
+/* Кнопка брони под коллажем — только до 1147. */
+.gallery__book {
+  display: none;
+}
+
+/* ---------- 1148–1203: раскладка кадра provence-1180 ---------- */
+@media (max-width: 1203px) {
+  .gallery {
+    /* Шапка 1180 выше мобильной: зазор под ней тот же, 15 (решение
+       пользователя: «Да, 15 как на 768»). */
+    padding-top: calc(2 * var(--space-screen-edge) + var(--size-header-height));
+  }
+
+  .gallery__collage {
+    --collage-w: 1120;
+    --collage-h: 1377;
+    --collage-seam: 422;
+  }
+
+  .gallery__photo--hall { --x: 0; --y: 0; --w: 1120; --h: 418; }
+  .gallery__photo--screen { --x: 0; --y: 426; --w: 556; --h: 425; }
+  .gallery__photo--chaise { --x: 564; --y: 426; --w: 556; --h: 280; }
+  .gallery__photo--window { --x: 0; --y: 859; --w: 209; --h: 210; }
+  .gallery__photo--tea-table { --x: 217; --y: 859; --w: 339; --h: 298; }
+  .gallery__photo--cabinet { --x: 351; --y: 1165; --w: 205; --h: 139; }
+  .gallery__photo--dressing-table { --x: 564; --y: 714; --w: 376; --h: 246; }
+  .gallery__photo--shelf { --x: 948; --y: 714; --w: 172; --h: 177; }
+  .gallery__photo--mirror { --x: 564; --y: 968; --w: 252; --h: 409; }
+}
+
+/* ---------- 744–1147: раскладка provence-768, без плашки, с накладками ---------- */
+@media (max-width: 1147px) {
+  .gallery {
+    padding-top: var(--space-room-gallery-top);
+  }
+
+  .gallery__collage {
+    --collage-w: 708;
+    --collage-h: 873;
+  }
+
+  .gallery__photo--hall { --x: 0; --y: 0; --w: 708; --h: 263; }
+  .gallery__photo--screen { --x: 0; --y: 271; --w: 350; --h: 265; }
+  .gallery__photo--chaise { --x: 358; --y: 271; --w: 350; --h: 174; }
+  .gallery__photo--window { --x: 0; --y: 544; --w: 130; --h: 132; }
+  .gallery__photo--tea-table { --x: 138; --y: 544; --w: 212; --h: 186; }
+  .gallery__photo--cabinet { --x: 222; --y: 738; --w: 128; --h: 86; }
+  .gallery__photo--dressing-table { --x: 358; --y: 453; --w: 234; --h: 154; }
+  .gallery__photo--shelf { --x: 600; --y: 453; --w: 108; --h: 111; }
+  .gallery__photo--mirror { --x: 358; --y: 615; --w: 158; --h: 258; }
+
+  .gallery__plate-anchor {
+    display: none;
+  }
+
+  /* Вместо капсулы — заголовок секции над коллажем (решение 8 декабря 2026,
+     кадр provence-360--gallery-title; на планшете так же). Стиль и отступ
+     как у заголовков других секций. Закреплена только кнопка брони. */
+  .gallery__title {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    margin-bottom: var(--space-title);
+    text-align: center;
+  }
+
+  /* Кнопка брони: у низа экрана (15 от видимого края, с учётом панели
+     браузера и выреза), в конце галереи встаёт под фото на space/button
+     (решения 22 октября). Ширина 330 — мобильная кнопка, на планшете не
+     тянется (tokens.md, «Кнопки на 768»). */
+  .gallery__book {
+    position: sticky;
+    z-index: 2;
+    bottom: calc(var(--space-screen-edge) + env(safe-area-inset-bottom));
+    display: flex;
+    width: 33rem;
+    max-width: 100%;
+    margin-top: var(--space-button);
+  }
+}
+
+/* ---------- 743 и уже: три крупных фото, ниже две колонки ---------- */
+@media (max-width: 743px) {
+  .gallery__collage {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-tight);
+    aspect-ratio: auto;
+  }
+
+  .gallery__masonry {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-tight);
+  }
+
+  .gallery__column {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: var(--space-tight);
+    min-width: 0;
+  }
+
+  .gallery__photo {
+    position: static;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--w) / var(--h);
+  }
+
+  .gallery__photo--hall { --w: 330; --h: 123; }
+  .gallery__photo--screen { --w: 330; --h: 250; }
+  .gallery__photo--chaise { --w: 330; --h: 164; }
+  .gallery__photo--dressing-table { --w: 161; --h: 105; }
+  .gallery__photo--window { --w: 161; --h: 162; }
+  .gallery__photo--mirror { --w: 161; --h: 262; }
+  .gallery__photo--shelf { --w: 161; --h: 166; }
+  .gallery__photo--tea-table { --w: 161; --h: 142; }
+  .gallery__photo--cabinet { --w: 161; --h: 108; }
+}
