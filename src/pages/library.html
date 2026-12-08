@@ -107,6 +107,46 @@
         <svg class="button__border" aria-hidden="true"><rect class="button__fill" /><rect class="button__dash" /></svg>
       </a>
     </section>
+
+    <!-- О зале (Figma: RoomAbout, library-1920 — wide, library-360 — stacked; 1440 / 1180 / 768
+         по образцу Provence). Схема зала и пять карточек RoomSpecCard. С 1204 —
+         схема | карточки 3 + 2; 820–1203 — схема | карточки 2 + 2 + 1; до 819 —
+         столбиком в колонке size/room-column (tokens.md, «About на странице зала»). -->
+    <section class="room-about" aria-labelledby="room-about-title">
+      <h2 class="room-about__title text-h2" id="room-about-title">About the room</h2>
+      <div class="room-about__content">
+        <div class="room-about__scheme room-scheme">
+          <img class="room-scheme__photo" src="../images/library/scheme-900.jpg" srcset="../images/library/scheme-450.jpg 450w, ../images/library/scheme-900.jpg 900w, ../images/library/scheme-1800.jpg 1800w" sizes="(max-width: 743px) calc(100vw - 30px), (max-width: 819px) 510px, (max-width: 1203px) calc(50vw - 34px), calc((min(100vw, 1920px) - 120px) / 2)" alt="Floor plan of the Library room seen from above: bookshelves floor to ceiling along the walls, a writing desk under the two windows, a chess table on the rug, a deep armchair, a globe and a chest of drawers" width="1800" height="1200" loading="lazy" decoding="async">
+        </div>
+        <dl class="room-about__specs">
+          <div class="room-about__spec room-about__spec--area room-spec-card">
+            <svg class="room-spec-card__shape" aria-hidden="true"><rect class="room-spec-card__plate" /><rect class="room-spec-card__border" /></svg>
+            <dt class="room-spec-card__eyebrow text-body-s">Area</dt>
+            <dd class="room-spec-card__value text-body-l">60 m²</dd>
+          </div>
+          <div class="room-about__spec room-about__spec--climate room-spec-card">
+            <svg class="room-spec-card__shape" aria-hidden="true"><rect class="room-spec-card__plate" /><rect class="room-spec-card__border" /></svg>
+            <dt class="room-spec-card__eyebrow text-body-s">Climate</dt>
+            <dd class="room-spec-card__value text-body-l">Cool air whenever<br> you need it</dd>
+          </div>
+          <div class="room-about__spec room-about__spec--ceiling room-spec-card">
+            <svg class="room-spec-card__shape" aria-hidden="true"><rect class="room-spec-card__plate" /><rect class="room-spec-card__border" /></svg>
+            <dt class="room-spec-card__eyebrow text-body-s">Ceiling</dt>
+            <dd class="room-spec-card__value text-body-l">2.5 m</dd>
+          </div>
+          <div class="room-about__spec room-about__spec--window room-spec-card">
+            <svg class="room-spec-card__shape" aria-hidden="true"><rect class="room-spec-card__plate" /><rect class="room-spec-card__border" /></svg>
+            <dt class="room-spec-card__eyebrow text-body-s">Windows</dt>
+            <dd class="room-spec-card__value text-body-l">Two east windows,<br> blackout curtains</dd>
+          </div>
+          <div class="room-about__spec room-about__spec--furnishings room-spec-card">
+            <svg class="room-spec-card__shape" aria-hidden="true"><rect class="room-spec-card__plate" /><rect class="room-spec-card__border" /></svg>
+            <dt class="room-spec-card__eyebrow text-body-s">Furnishings</dt>
+            <dd class="room-spec-card__value text-body-l">Shelves floor to ceiling · Chess table<br> Writing desk · Deep armchair<br> Chest of drawers · Globe<br> Lots of books and greenery</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
