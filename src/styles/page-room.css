@@ -1,4 +1,4 @@
-/* page-room.css — страница зала (Provence; позже Library, Victorian, Cyclorama).
+/* page-room.css — страница зала (Provence, Library, Victorian; позже Cyclorama).
    Брейкпоинты проекта: 1203 / 1147 / 743 (tokens.md). */
 
 /* ==========================================================================
@@ -209,6 +209,116 @@
   .gallery__photo--shelf { --w: 161; --h: 166; }
   .gallery__photo--tea-table { --w: 161; --h: 142; }
   .gallery__photo--cabinet { --w: 161; --h: 108; }
+}
+
+/* ---------- Галерея Library (Figma: gallery, library-1920 1232:4775, library-360) ----------
+   С 1204 — раскладка кадра library-1920. Кадров 1180 и 768 у зала нет: раскладки
+   выведены из 1920 тем же правилом, что даёт кадры Provence (половины поровну,
+   внутри ряда ширины в пропорции 1920, высоты по пропорции фото, зазор 8;
+   на Provence 768 правило сходится с кадром в пределах 1–2 px). До 743 —
+   кадр library-360. Поведение заголовка, плашки и кнопки — общее, выше. */
+.gallery--library .gallery__collage { --collage-w: 1820; --collage-h: 2238; --collage-seam: 683; }
+.gallery--library .gallery__photo--room { --x: 0; --y: 0; --w: 1820; --h: 673; }
+.gallery--library .gallery__photo--desk { --x: 0; --y: 693; --w: 900; --h: 686; }
+.gallery--library .gallery__photo--bookcases { --x: 920; --y: 693; --w: 900; --h: 447; }
+.gallery--library .gallery__photo--chess { --x: 0; --y: 1399; --w: 336; --h: 338; }
+.gallery--library .gallery__photo--armchair { --x: 356; --y: 1399; --w: 544; --h: 478; }
+.gallery--library .gallery__photo--bookshelf { --x: 623; --y: 1897; --w: 277; --h: 269; }
+.gallery--library .gallery__photo--lamp { --x: 920; --y: 1160; --w: 603; --h: 394; }
+.gallery--library .gallery__photo--globe { --x: 1543; --y: 1160; --w: 277; --h: 285; }
+.gallery--library .gallery__photo--window { --x: 920; --y: 1574; --w: 406; --h: 664; }
+
+@media (max-width: 1203px) {
+  .gallery--library .gallery__collage { --collage-w: 1120; --collage-h: 1373.1; --collage-seam: 418.2; }
+  .gallery--library .gallery__photo--room { --x: 0; --y: 0; --w: 1120; --h: 414.2; }
+  .gallery--library .gallery__photo--desk { --x: 0; --y: 422.2; --w: 556; --h: 423.8; }
+  .gallery--library .gallery__photo--bookcases { --x: 564; --y: 422.2; --w: 556; --h: 276.1; }
+  .gallery--library .gallery__photo--chess { --x: 0; --y: 853.9; --w: 209.2; --h: 210.5; }
+  .gallery--library .gallery__photo--armchair { --x: 217.2; --y: 853.9; --w: 338.8; --h: 297.7; }
+  .gallery--library .gallery__photo--bookshelf { --x: 383.5; --y: 1159.6; --w: 172.5; --h: 167.5; }
+  .gallery--library .gallery__photo--lamp { --x: 564; --y: 706.3; --w: 375.5; --h: 245.4; }
+  .gallery--library .gallery__photo--globe { --x: 947.5; --y: 706.3; --w: 172.5; --h: 177.5; }
+  .gallery--library .gallery__photo--window { --x: 564; --y: 959.7; --w: 252.8; --h: 413.5; }
+}
+
+@media (max-width: 1147px) {
+  .gallery--library .gallery__collage { --collage-w: 708; --collage-h: 870.8; --collage-seam: 265.8; }
+  .gallery--library .gallery__photo--room { --x: 0; --y: 0; --w: 708; --h: 261.8; }
+  .gallery--library .gallery__photo--desk { --x: 0; --y: 269.8; --w: 350; --h: 266.8; }
+  .gallery--library .gallery__photo--bookcases { --x: 358; --y: 269.8; --w: 350; --h: 173.8; }
+  .gallery--library .gallery__photo--chess { --x: 0; --y: 544.6; --w: 130.6; --h: 131.4; }
+  .gallery--library .gallery__photo--armchair { --x: 138.6; --y: 544.6; --w: 211.4; --h: 185.8; }
+  .gallery--library .gallery__photo--bookshelf { --x: 242.3; --y: 738.4; --w: 107.7; --h: 104.5; }
+  .gallery--library .gallery__photo--lamp { --x: 358; --y: 451.6; --w: 234.3; --h: 153.1; }
+  .gallery--library .gallery__photo--globe { --x: 600.3; --y: 451.6; --w: 107.7; --h: 110.8; }
+  .gallery--library .gallery__photo--window { --x: 358; --y: 612.8; --w: 157.8; --h: 258.1; }
+}
+
+@media (max-width: 743px) {
+  .gallery--library .gallery__photo--room { --w: 330; --h: 122; }
+  .gallery--library .gallery__photo--desk { --w: 330; --h: 252; }
+  .gallery--library .gallery__photo--bookcases { --w: 330; --h: 164; }
+  .gallery--library .gallery__photo--lamp { --w: 161; --h: 105; }
+  .gallery--library .gallery__photo--chess { --w: 161; --h: 162; }
+  .gallery--library .gallery__photo--window { --w: 161; --h: 262; }
+  .gallery--library .gallery__photo--globe { --w: 161; --h: 166; }
+  .gallery--library .gallery__photo--armchair { --w: 161; --h: 141; }
+  .gallery--library .gallery__photo--bookshelf { --w: 161; --h: 156; }
+}
+
+/* ---------- Галерея Victorian (Figma: gallery, victorian-1920 1233:4895, victorian-360) ----------
+   С 1204 — раскладка кадра victorian-1920. Кадров 1180 и 768 у зала нет: раскладки
+   выведены из 1920 тем же правилом, что даёт кадры Provence (половины поровну,
+   внутри ряда ширины в пропорции 1920, высоты по пропорции фото, зазор 8;
+   на Provence 768 правило сходится с кадром в пределах 1–2 px). До 743 —
+   кадр victorian-360. Поведение заголовка, плашки и кнопки — общее, выше. */
+.gallery--victorian .gallery__collage { --collage-w: 1820; --collage-h: 2335; --collage-seam: 683; }
+.gallery--victorian .gallery__photo--room { --x: 0; --y: 0; --w: 1820; --h: 673; }
+.gallery--victorian .gallery__photo--bureau { --x: 0; --y: 693; --w: 900; --h: 686; }
+.gallery--victorian .gallery__photo--piano-keys { --x: 920; --y: 693; --w: 900; --h: 447; }
+.gallery--victorian .gallery__photo--piano { --x: 0; --y: 1399; --w: 336; --h: 256; }
+.gallery--victorian .gallery__photo--gramophone { --x: 356; --y: 1399; --w: 544; --h: 478; }
+.gallery--victorian .gallery__photo--china-cabinet { --x: 564; --y: 1897; --w: 336; --h: 336; }
+.gallery--victorian .gallery__photo--sofa { --x: 920; --y: 1160; --w: 603; --h: 494; }
+.gallery--victorian .gallery__photo--armchair { --x: 1543; --y: 1160; --w: 277; --h: 285; }
+.gallery--victorian .gallery__photo--mirror { --x: 920; --y: 1674; --w: 406; --h: 661; }
+
+@media (max-width: 1203px) {
+  .gallery--victorian .gallery__collage { --collage-w: 1120; --collage-h: 1433.6; --collage-seam: 418.2; }
+  .gallery--victorian .gallery__photo--room { --x: 0; --y: 0; --w: 1120; --h: 414.2; }
+  .gallery--victorian .gallery__photo--bureau { --x: 0; --y: 422.2; --w: 556; --h: 423.8; }
+  .gallery--victorian .gallery__photo--piano-keys { --x: 564; --y: 422.2; --w: 556; --h: 276.1; }
+  .gallery--victorian .gallery__photo--piano { --x: 0; --y: 853.9; --w: 209.2; --h: 159.4; }
+  .gallery--victorian .gallery__photo--gramophone { --x: 217.2; --y: 853.9; --w: 338.8; --h: 297.7; }
+  .gallery--victorian .gallery__photo--china-cabinet { --x: 346.8; --y: 1159.6; --w: 209.2; --h: 209.2; }
+  .gallery--victorian .gallery__photo--sofa { --x: 564; --y: 706.3; --w: 375.5; --h: 307.6; }
+  .gallery--victorian .gallery__photo--armchair { --x: 947.5; --y: 706.3; --w: 172.5; --h: 177.5; }
+  .gallery--victorian .gallery__photo--mirror { --x: 564; --y: 1021.9; --w: 252.8; --h: 411.6; }
+}
+
+@media (max-width: 1147px) {
+  .gallery--victorian .gallery__collage { --collage-w: 708; --collage-h: 908.5; --collage-seam: 265.8; }
+  .gallery--victorian .gallery__photo--room { --x: 0; --y: 0; --w: 708; --h: 261.8; }
+  .gallery--victorian .gallery__photo--bureau { --x: 0; --y: 269.8; --w: 350; --h: 266.8; }
+  .gallery--victorian .gallery__photo--piano-keys { --x: 358; --y: 269.8; --w: 350; --h: 173.8; }
+  .gallery--victorian .gallery__photo--piano { --x: 0; --y: 544.6; --w: 130.6; --h: 99.5; }
+  .gallery--victorian .gallery__photo--gramophone { --x: 138.6; --y: 544.6; --w: 211.4; --h: 185.8; }
+  .gallery--victorian .gallery__photo--china-cabinet { --x: 219.4; --y: 738.4; --w: 130.6; --h: 130.6; }
+  .gallery--victorian .gallery__photo--sofa { --x: 358; --y: 451.6; --w: 234.3; --h: 192; }
+  .gallery--victorian .gallery__photo--armchair { --x: 600.3; --y: 451.6; --w: 107.7; --h: 110.8; }
+  .gallery--victorian .gallery__photo--mirror { --x: 358; --y: 651.6; --w: 157.8; --h: 256.9; }
+}
+
+@media (max-width: 743px) {
+  .gallery--victorian .gallery__photo--room { --w: 330; --h: 122; }
+  .gallery--victorian .gallery__photo--bureau { --w: 330; --h: 252; }
+  .gallery--victorian .gallery__photo--piano-keys { --w: 330; --h: 164; }
+  .gallery--victorian .gallery__photo--sofa { --w: 161; --h: 132; }
+  .gallery--victorian .gallery__photo--piano { --w: 161; --h: 123; }
+  .gallery--victorian .gallery__photo--mirror { --w: 161; --h: 262; }
+  .gallery--victorian .gallery__photo--armchair { --w: 161; --h: 166; }
+  .gallery--victorian .gallery__photo--gramophone { --w: 161; --h: 141; }
+  .gallery--victorian .gallery__photo--china-cabinet { --w: 161; --h: 161; }
 }
 
 /* ==========================================================================
