@@ -88,7 +88,10 @@
   const PEEK = [0, 0.05, 0.088, 0.117];
 
   // Пример: шаг стопки back.inOut(3), улёт power4.in, догон прокрутки scrub 0.5 с.
-  const OVERSHOOT = 3;
+  // Решение 8 декабря 2026: старт был слишком медленным, на телефоне после
+  // свайпа казалось, что страница кончилась. Пружина 3 → 1,2, улёт power4 →
+  // power2: движение видно с начала шага.
+  const OVERSHOOT = 1.2;
   const SCRUB_TAU = 0.125; // экспонента, за 0,5 с догоняет ~98 %
   const FLY_UP = 0.8; // своей высоты
   const FLY_VH = 0.5; // и ещё полэкрана
@@ -97,7 +100,7 @@
 
   const backIn = (p) => p * p * ((OVERSHOOT + 1) * p - OVERSHOOT);
   const backInOut = (p) => (p < 0.5 ? backIn(p * 2) / 2 : 1 - backIn((1 - p) * 2) / 2);
-  const power4In = (p) => p ** 4;
+  const power2In = (p) => p ** 2;
   const clamp01 = (v) => Math.min(Math.max(v, 0), 1);
 
   // Табличная глубина с продолжением наружу — пружина шага выходит за край.
@@ -135,7 +138,7 @@
     const u = Math.min(Math.max(raw, 0), n - 1);
     const reduced = motion.matches;
     const step = reduced ? (p) => (p < 0.5 ? 0 : 1) : backInOut;
-    const fly = reduced ? (p) => (p < 0.5 ? 0 : 1) : power4In;
+    const fly = reduced ? (p) => (p < 0.5 ? 0 : 1) : power2In;
     const viewport = window.innerHeight;
 
     cards.forEach((card, i) => {

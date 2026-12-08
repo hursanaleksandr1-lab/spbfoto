@@ -145,6 +145,7 @@
    Без скрипта — обычный пунктир, на наведении сплошной целиком. */
 .header-button {
   position: relative;
+  -webkit-tap-highlight-color: transparent;
   display: flex;
   flex-shrink: 0;
   align-items: center;
@@ -201,6 +202,21 @@
   }
 
   .header-button:not(.dash-follow):hover .header-button__border rect {
+    stroke-dasharray: none;
+  }
+}
+
+.header-button:not(.dash-follow):focus-visible .header-button__border rect {
+  stroke-dasharray: none;
+}
+
+/* Нажатие на сенсорном экране — как ховер (решение 8 декабря 2026). */
+@media (hover: none) {
+  .header-button:active {
+    background-color: var(--color-button-dark-hover);
+  }
+
+  .header-button:not(.dash-follow):active .header-button__border rect {
     stroke-dasharray: none;
   }
 }
@@ -445,11 +461,13 @@
 /* ==========================================================================
    Button — кнопка (Figma: Button): светлая (подвал) и тёмная (первый экран).
    Пунктир 5/3 внутри, отбит на 1 от края; на наведении заливка светлеет,
-   пунктир сливается у курсора (data-dash-follow, как у Book в шапке).
+   пунктир становится сплошным на наведении и фокусе — весь сразу (решение
+   8 декабря 2026; пунктир за курсором, data-dash-follow, снят с кнопок).
    ========================================================================== */
 
 .button {
   position: relative;
+  -webkit-tap-highlight-color: transparent;
   isolation: isolate;
   display: flex;
   align-items: center;
@@ -482,6 +500,25 @@
   }
 
   .button:not(.dash-follow):hover .button__dash {
+    stroke-dasharray: none;
+  }
+}
+
+.button:not(.dash-follow):focus-visible .button__dash {
+  stroke-dasharray: none;
+}
+
+/* Нажатие на сенсорном экране — как ховер (решение 8 декабря 2026). */
+@media (hover: none) {
+  .button--light:active {
+    --button-fill: var(--color-button-light-hover);
+  }
+
+  .button--dark:active {
+    --button-fill: var(--color-button-dark-hover);
+  }
+
+  .button:not(.dash-follow):active .button__dash {
     stroke-dasharray: none;
   }
 }
@@ -549,6 +586,7 @@
 
 .social-icon {
   display: block;
+  -webkit-tap-highlight-color: transparent;
   width: var(--size-social-icon);
   height: var(--size-social-icon);
   mask: var(--social-icon) center / 100% 100% no-repeat;
@@ -567,6 +605,17 @@
   }
 
   .social-icon--dark:hover {
+    background-color: var(--color-button-dark-hover);
+  }
+}
+
+/* Нажатие на сенсорном экране — как ховер (решение 8 декабря 2026). */
+@media (hover: none) {
+  .social-icon--light:active {
+    background-color: var(--color-accent-light-60);
+  }
+
+  .social-icon--dark:active {
     background-color: var(--color-button-dark-hover);
   }
 }
