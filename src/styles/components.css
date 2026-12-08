@@ -727,6 +727,14 @@
   transform: scaleX(-1);
 }
 
+/* Рисунок 2 (боковой, Figma: Ornament variant=2) — шапки hero. viewBox
+   в 250 единиц: поле экземпляра, линия выходит за него, как в макете.
+   Толщина линии на экране та же, что у орнаментов подвала на этой ширине
+   (--size-ornament-line; решение 8 декабря 2026). */
+.ornament--side .ornament__line {
+  stroke-width: calc(250px * tan(atan2(var(--size-ornament-line), var(--size-ornament))));
+}
+
 
 .footer__main {
   position: relative;
@@ -1555,6 +1563,50 @@
 @media (prefers-reduced-motion: reduce) {
   .accordion-marker,
   .accordion-row__panel {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   TocItem — пункт оглавления на странице правил (Figma: TocItem). Поле
+   слева под звезду есть в обоих состояниях — строки не сдвигаются.
+   Активный: яркий текст и звезда по центру строки; неактивный — приглушён.
+   ========================================================================== */
+
+.toc-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-left: var(--space-toc-indent);
+  color: var(--color-text-light-60);
+  white-space: nowrap;
+  transition: color var(--duration-hover) var(--ease-hover);
+}
+
+.toc-item--active {
+  color: var(--color-text-light);
+}
+
+.toc-item__star {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  translate: 0 -50%;
+  visibility: hidden;
+}
+
+.toc-item--active .toc-item__star {
+  visibility: visible;
+}
+
+@media (hover: hover) {
+  .toc-item:hover {
+    color: var(--color-text-light);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toc-item {
     transition: none;
   }
 }

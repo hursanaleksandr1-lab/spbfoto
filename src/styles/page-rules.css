@@ -1,0 +1,121 @@
+/* page-rules.css — страница правил аренды (Figma: rules-1920 / 1440 / 1180 /
+   768 / 360). Брейкпоинты проекта: 1203 / 1147 / 743 (tokens.md).
+   С 1204 — кадры 1920 / 1440, 1148–1203 — 1180 (значения планшета),
+   744–1147 — 768, до 743 — 360. */
+
+body {
+  background-color: var(--color-background-dark);
+  color: var(--color-text-light);
+}
+
+/* ==========================================================================
+   Шапка (Figma: hero). Высота size/hero-height, поле сверху — низ хедера
+   (space/hero-top), текст по центру в оставшемся месте. Орнаменты в нижних
+   углах, в space/page от краёв; низ блока — по низу орнаментов.
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-title-text);
+  height: var(--size-hero-height);
+  padding: var(--space-hero-top) var(--space-page) 0;
+  text-align: center;
+}
+
+.hero__title {
+  color: var(--color-text-light);
+}
+
+.hero__lead {
+  color: var(--color-text-light-60);
+}
+
+.hero__ornament {
+  position: absolute;
+  bottom: 0;
+}
+
+.hero__ornament--left {
+  left: var(--space-page);
+}
+
+.hero__ornament--right {
+  right: var(--space-page);
+}
+
+/* ==========================================================================
+   Правила (Figma: rules). С 1148: оглавление | главы, пара не шире
+   size/rules-inner-max, по центру; главы растут до size/rules-column,
+   остаток уходит в промежуток. Поле справа у оглавления (space/subblock) —
+   наименьший зазор колонок при сжатии (решение 30 ноября 2026).
+   Оглавление липкое в space/100 от верха (100 при 1920, 75 при 1440);
+   по клику заголовок главы встаёт на тот же уровень (решение 8 декабря 2026).
+   ========================================================================== */
+
+.rules {
+  display: flex;
+  justify-content: center;
+  padding: 0 var(--space-page);
+}
+
+.rules__content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+  max-width: var(--size-rules-inner-max);
+}
+
+.toc {
+  position: sticky;
+  top: var(--space-100);
+  flex: none;
+  padding-right: var(--space-subblock);
+}
+
+.toc__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-text);
+}
+
+.rules__chapters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-subblock);
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: var(--size-rules-column);
+}
+
+.chapter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-title);
+  scroll-margin-top: var(--space-100);
+}
+
+.chapter__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-text);
+}
+
+.chapter__number {
+  color: var(--color-text-light-60);
+}
+
+/* 744–1147 и мобильный: оглавления нет, главы одной колонкой по центру. */
+@media (max-width: 1147px) {
+  .toc {
+    display: none;
+  }
+
+  .rules__content {
+    justify-content: center;
+  }
+}

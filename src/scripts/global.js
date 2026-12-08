@@ -91,6 +91,12 @@ document.addEventListener('touchstart', () => {}, { passive: true });
     if (isOpen() && event.target.closest('a')) animateTo(false);
   });
 
+  // Тап по любому месту вне шапки сворачивает раскрытое меню
+  // (решение 8 декабря 2026).
+  document.addEventListener('click', (event) => {
+    if (isOpen() && !header.contains(event.target)) animateTo(false);
+  });
+
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && isOpen()) {
       animateTo(false);
@@ -294,6 +300,192 @@ document.addEventListener('touchstart', () => {}, { passive: true });
   }, { threshold: Array.from({ length: 21 }, (_, i) => i / 20).concat(ratio()) });
 
   observer.observe(footer);
+})();
+
+// ---------- Рост бокового орнамента (рисунок 2) ----------
+// Перенос демо html/ornament-corner-demo.html (Ornament · left, 1109:8227):
+// вектор режется на линии (по команде M), из точки-развилки (data-ornament-wave,
+// координаты рисунка) идёт «волна» со скоростью 190 единиц рисунка в секунду;
+// на другую линию она перескакивает только там, где конец одной касается
+// другой. Видна та часть каждой линии, до которой волна дошла
+// (stroke-dasharray). Ветка, не касающаяся развилки, растёт из своей ближайшей
+// к ней точки. Один раз за загрузку, когда на экране 80 % орнамента.
+// При уменьшенном движении и без скрипта орнамент просто нарисован.
+(() => {
+  const svgs = document.querySelectorAll('[data-ornament-wave]');
+  if (!svgs.length || reducedMotion.matches || !('IntersectionObserver' in window)) return;
+
+  const NS = 'http://www.w3.org/2000/svg';
+  const SPEED = 190;
+  const STEP = 0.5;
+  const TOUCH = 2;
+
+  const prepare = (svg) => {
+    const src = svg.querySelector('.ornament__line');
+    if (!src) return null;
+    const origin = svg.dataset.ornamentWave.trim().split(/[\s,]+/).map(Number);
+    const parts = src.getAttribute('d').trim().split(/(?=M)/).filter(Boolean);
+
+    // 1. Линии и точки на них.
+    const lines = [];
+    const pts = [];
+    parts.forEach((d) => {
+      const path = document.createElementNS(NS, 'path');
+      path.setAttribute('d', d);
+      path.setAttribute('class', 'ornament__line');
+      path.style.strokeDasharray = '0 9999';
+      src.before(path);
+      const len = path.getTotalLength();
+      const n = Math.max(1, Math.ceil(len / STEP));
+      const first = pts.length;
+      for (let i = 0; i <= n; i += 1) {
+        const s = (len * i) / n;
+        const q = path.getPointAtLength(s);
+        pts.push({ x: q.x, y: q.y, line: lines.length, s });
+      }
+      lines.push({ el: path, len, first, last: pts.length - 1 });
+    });
+    src.remove();
+
+    // 2. Граф: соседние точки линии и стыки «конец линии ↔ любая точка».
+    const adj = pts.map(() => []);
+    const link = (a, b, w) => { adj[a].push([b, w]); adj[b].push([a, w]); };
+    lines.forEach((L) => {
+      for (let i = L.first; i < L.last; i += 1) link(i, i + 1, L.len / (L.last - L.first));
+    });
+    const grid = new Map();
+    const key = (x, y) => `${Math.floor(x / TOUCH)},${Math.floor(y / TOUCH)}`;
+    pts.forEach((p, i) => {
+      const k = key(p.x, p.y);
+      if (!grid.has(k)) grid.set(k, []);
+      grid.get(k).push(i);
+    });
+    const near = (i) => {
+      const p = pts[i];
+      const gx = Math.floor(p.x / TOUCH);
+      const gy = Math.floor(p.y / TOUCH);
+      const out = [];
+      for (let dx = -1; dx <= 1; dx += 1) {
+        for (let dy = -1; dy <= 1; dy += 1) {
+          (grid.get(`${gx + dx},${gy + dy}`) || []).forEach((j) => {
+            if (Math.hypot(pts[j].x - p.x, pts[j].y - p.y) <= TOUCH) out.push(j);
+          });
+        }
+      }
+      return out;
+    };
+    lines.forEach((L) => [L.first, L.last].forEach((e) => near(e).forEach((j) => {
+      if (pts[j].line !== pts[e].line || Math.abs(pts[j].s - pts[e].s) > 3 * TOUCH) link(e, j, 0);
+    })));
+
+    // 3. Время прихода волны (Дейкстра); оторванные куски цепляются к ближайшему.
+    const dist = new Float64Array(pts.length).fill(Infinity);
+    const wave = (seeds) => {
+      const heap = [];
+      const push = (d, i) => {
+        heap.push([d, i]);
+        let c = heap.length - 1;
+        while (c) {
+          const p = (c - 1) >> 1;
+          if (heap[p][0] <= heap[c][0]) break;
+          [heap[p], heap[c]] = [heap[c], heap[p]];
+          c = p;
+        }
+      };
+      const pop = () => {
+        const top = heap[0];
+        const end = heap.pop();
+        if (heap.length) {
+          heap[0] = end;
+          let c = 0;
+          for (;;) {
+            const l = 2 * c + 1;
+            const r = l + 1;
+            let m = c;
+            if (l < heap.length && heap[l][0] < heap[m][0]) m = l;
+            if (r < heap.length && heap[r][0] < heap[m][0]) m = r;
+            if (m === c) break;
+            [heap[m], heap[c]] = [heap[c], heap[m]];
+            c = m;
+          }
+        }
+        return top;
+      };
+      seeds.forEach(([i, d]) => { if (d < dist[i]) { dist[i] = d; push(d, i); } });
+      while (heap.length) {
+        const [d, i] = pop();
+        if (d > dist[i]) continue;
+        adj[i].forEach(([j, w]) => { if (d + w < dist[j]) { dist[j] = d + w; push(d + w, j); } });
+      }
+    };
+    const fromOrigin = (p) => Math.hypot(p.x - origin[0], p.y - origin[1]);
+    let o = 0;
+    pts.forEach((p, i) => { if (fromOrigin(p) < fromOrigin(pts[o])) o = i; });
+    wave(pts.map((p, i) => [i, Math.hypot(p.x - pts[o].x, p.y - pts[o].y) <= TOUCH ? 0 : Infinity])
+      .filter((seed) => seed[1] === 0));
+    for (;;) {
+      let u = -1;
+      let g = Infinity;
+      pts.forEach((p, i) => {
+        if (dist[i] < Infinity) return;
+        const h = fromOrigin(p);
+        if (h < g) { g = h; u = i; }
+      });
+      if (u < 0) break;
+      wave([[u, g]]);
+    }
+
+    // 4. Кадр: на каждой линии видны точки, до которых дошла волна.
+    const frame = (reach) => lines.forEach((L) => {
+      const segs = [];
+      let a = null;
+      for (let i = L.first; i <= L.last; i += 1) {
+        const on = dist[i] <= reach;
+        if (on && a === null) a = pts[i].s;
+        if (!on && a !== null) { segs.push([a, pts[i - 1].s]); a = null; }
+      }
+      if (a !== null) segs.push([a, L.len]);
+      if (!segs.length) { L.el.style.strokeDasharray = '0 9999'; return; }
+      if (segs.length === 1 && segs[0][0] === 0 && segs[0][1] >= L.len) {
+        L.el.style.strokeDasharray = '';
+        return;
+      }
+      const arr = [0, segs[0][0]];
+      segs.forEach(([s, e], k) => {
+        arr.push(e - s);
+        if (k < segs.length - 1) arr.push(segs[k + 1][0] - e);
+      });
+      arr.push(9999);
+      L.el.style.strokeDasharray = arr.map((v) => v.toFixed(2)).join(' ');
+    });
+
+    return { frame, total: Math.max(...dist) / SPEED };
+  };
+
+  const play = ({ frame, total }) => {
+    const t0 = performance.now();
+    const tick = (now) => {
+      const t = (now - t0) / 1000;
+      frame(t * SPEED);
+      if (t < total) requestAnimationFrame(tick);
+      else frame(Infinity);
+    };
+    requestAnimationFrame(tick);
+  };
+
+  svgs.forEach((svg) => {
+    const ornament = prepare(svg);
+    if (!ornament) return;
+    // 80 % орнамента на экране; если орнамент выше окна — та доля, что влезает.
+    const ratio = () => Math.min(0.8, window.innerHeight / svg.getBoundingClientRect().height);
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.intersectionRatio >= ratio())) {
+        observer.disconnect();
+        play(ornament);
+      }
+    }, { threshold: Array.from({ length: 21 }, (_, i) => i / 20) });
+    observer.observe(svg);
+  });
 })();
 
 // ---------- Пунктир плашек с вырезанными уголками ----------
