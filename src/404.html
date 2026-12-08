@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found — Light in the Window</title>
+  <!-- GitHub Pages отдаёт эту страницу на любой несуществующий адрес любой
+       глубины, поэтому все пути — от корня сайта на Pages (/spbfoto/).
+       Base статичный: подставленный скриптом опаздывает — браузер успевает
+       запросить стили и картинки по путям от текущего адреса. Локально
+       страницу смотреть по тому же пути: /spbfoto/404.html. -->
+  <base href="/spbfoto/">
+  <link rel="preload" href="fonts/lora-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/source-sans-3-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles/global.css?v=2026-12-08m">
+  <link rel="stylesheet" href="styles/components.css?v=2026-12-08s">
+  <link rel="stylesheet" href="styles/page-404.css?v=2026-12-08a">
+  <script src="scripts/global.js?v=2026-12-08r" defer></script>
+</head>
+<body>
+  <header class="header" data-header>
+    <div class="header__bar" aria-hidden="true">
+      <svg class="header__shape" data-header-shape>
+        <defs>
+          <path data-corner="lt" d="M10.7646 23.8945H0.00683594C0.00400178 23.7351 0 23.5747 0 23.4131C4.70626e-05 14.9891 3.8957 9.48945 5.84375 7.79199V4.39746H6.38184C8.80245 4.39746 10.7646 2.42855 10.7646 0V23.8945Z" />
+          <path data-corner="lb" d="M10.7646 23.8955C10.7646 21.4708 8.80249 19.5049 6.38184 19.5049H5.84375V16.1152C3.89562 14.4203 0 8.92885 0 0.518555C9.72767e-07 0.344433 0.00453444 0.171615 0.0078125 0H10.7646V23.8955Z" />
+          <path data-corner="rt" d="M0 0C6.0363e-05 2.42843 1.96238 4.39725 4.38281 4.39746H4.9209V7.79199C6.86888 9.48922 10.7646 14.9887 10.7646 23.4131C10.7646 23.5747 10.7606 23.7351 10.7578 23.8945H0V0Z" />
+          <path data-corner="rb" d="M10.7646 0.518555C10.7646 8.92923 6.86894 14.4206 4.9209 16.1152V19.5049H4.38281C1.96234 19.5051 0 21.4709 0 23.8955V0H10.7578C10.7611 0.171612 10.7646 0.344436 10.7646 0.518555Z" />
+        </defs>
+        <path class="header__shape-path" />
+      </svg>
+    </div>
+
+    <nav class="header__nav" id="header-menu" aria-label="Main">
+      <a class="header__link menu-item text-label-nav" href="./#rooms">Rooms</a>
+      <a class="header__link menu-item text-label-nav" href="pages/photoshoots.html">Photoshoots</a>
+      <a class="header__link menu-item text-label-nav" href="pages/rules.html">Rules</a>
+      <a class="header__link menu-item text-label-nav" href="./#contacts">Contacts</a>
+    </nav>
+
+    <a class="header__logo logo" href="./" aria-label="Light in the Window, home page">
+      <img class="logo__mark" src="images/logo-mark.svg" alt="" width="53" height="63">
+      <img class="logo__mark logo__mark--mobile" src="images/logo-mark-mobile.svg" alt="" width="35" height="42">
+    </a>
+
+    <div class="header__actions">
+      <a class="header__phone menu-item text-label-nav" href="tel:+35315550182">+353 1 555 0182</a>
+      <div class="header__lang" aria-label="Language">
+        <a class="header__lang-en menu-item text-label-nav" href="./" lang="en" aria-current="true">En</a>
+        <span class="header__lang-divider menu-item menu-item--dimmed text-label-nav" aria-hidden="true">·</span>
+        <a class="header__lang-ru menu-item menu-item--dimmed text-label-nav" href="ru/" lang="ru">Ru</a>
+      </div>
+      <a class="header-button text-label-button" href="./#booking">
+        Book
+        <svg class="header-button__border" aria-hidden="true"><rect /></svg>
+      </a>
+    </div>
+
+    <button class="header__toggle menu-toggle" type="button" aria-expanded="false" aria-controls="header-menu" aria-label="Open menu" data-header-toggle>
+      <span class="menu-toggle__line"></span>
+      <span class="menu-toggle__line"></span>
+      <span class="menu-toggle__line"></span>
+    </button>
+  </header>
+
+  <!-- Страница 404 (Figma: 404-1920 / 1440 / 1180 / 768 / 360). Картинка
+       с фоторамкой по центру и у верха экрана; «404» и подпись — часть
+       картинки, внутри рамки (решения 25 октября и 8 декабря 2026). Ширина
+       меняет кадрирование, рамка держит размер и центр. -->
+  <main class="error">
+    <div class="error__scene">
+      <img class="error__image" src="images/error/error-2000.jpg"
+           srcset="images/error/error-1400.jpg 1400w, images/error/error-2000.jpg 2000w, images/error/error-2752.jpg 2752w"
+           sizes="(max-width: 743px) 1351px, (max-width: 1203px) 1998px, calc(2252 / 1920 * max(1440px, min(100vw, 1920px)))"
+           width="2752" height="1536" alt="">
+      <p class="error__code text-404-code" aria-hidden="true">404</p>
+      <h1 class="error__message text-404-caption">Page not found</h1>
+    </div>
+
+    <a class="error__action button button--dark text-label-button" href="./">
+      return to the main page
+      <svg class="button__border" aria-hidden="true"><rect class="button__fill" /><rect class="button__dash" /></svg>
+    </a>
+  </main>
+</body>
+</html>
