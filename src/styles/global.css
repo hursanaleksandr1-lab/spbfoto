@@ -502,6 +502,9 @@
   /* Раскрытие мобильного меню (утверждено 4 декабря 2026). */
   --duration-menu: 400ms;
   --ease-menu: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Zoom in фото карточек RoomCard / CertificateCard (утверждено 31 октября). */
+  --duration-zoom: 800ms;
+  --ease-zoom: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 /* ---------- Корень rem ----------

@@ -384,8 +384,18 @@ document.addEventListener('touchstart', () => {}, { passive: true });
       el.classList.remove('is-dragging');
     };
 
+    // Тянется, только когда есть куда: в Other rooms на десктопе все три
+    // карточки помещаются, и лента стоит (решение 8 декабря 2026).
+    const scrollable = () => el.scrollWidth - el.clientWidth > 1;
+    const markScrollable = () => el.classList.toggle('is-scrollable', scrollable());
+    const watch = new ResizeObserver(markScrollable);
+    watch.observe(el);
+    watch.observe(el.firstElementChild);
+    window.addEventListener('resize', markScrollable, { passive: true });
+    markScrollable();
+
     el.addEventListener('pointerdown', (event) => {
-      if (event.pointerType !== 'mouse' || event.button !== 0) return;
+      if (event.pointerType !== 'mouse' || event.button !== 0 || !scrollable()) return;
       stopSettle();
       dragging = true;
       moved = false;

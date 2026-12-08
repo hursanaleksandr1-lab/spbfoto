@@ -907,6 +907,64 @@
 }
 
 /* ==========================================================================
+   RoomCard — карточка зала в «Other rooms» (Figma: RoomCard). Фото во всю
+   карточку, пропорция 593 : 700, скругление radius/card; рамка color/line/light
+   1 px внутрь на отступе space/card-border со скруглением radius/card-border,
+   в ней по центру RoomPlate. Наведение — Zoom in (tokens.md, «Движение»):
+   растёт только фото, рамка и плашка стоят.
+   ========================================================================== */
+
+.room-card {
+  position: relative;
+  display: flex;
+  aspect-ratio: 593.33 / 700.39;
+  padding: var(--space-card-border);
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  /* Без своего слоя Safari при transform фото теряет обрезку по скруглению. */
+  isolation: isolate;
+  color: var(--color-text-dark);
+  -webkit-user-drag: none;
+}
+
+.room-card__photo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--duration-zoom) var(--ease-zoom);
+}
+
+.room-card__border {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-line-light);
+  border-radius: var(--radius-card-border);
+}
+
+.room-card:focus-visible {
+  /* Как у RoomTile на главной. */
+  outline: 1px solid var(--color-line-dark);
+  outline-offset: calc(-1 * var(--space-tight));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .room-card:hover .room-card__photo {
+    transform: scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .room-card__photo {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
    InlineLink — подчёркнутая ссылка со стрелкой-завитком (Figma: InlineLink,
    CurlArrow 36,5 × 12,6, линия 1). Состояний в макете нет.
    ========================================================================== */

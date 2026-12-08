@@ -494,3 +494,73 @@
     display: none;
   }
 }
+
+/* ==========================================================================
+   Другие залы (Figma: OtherRooms). Заголовок → лента space/title. Обёртка
+   other-rooms__viewport с полями space/three-card-row-inset обрезает ленту,
+   лента — поля space/page, шаг space/card-gap. Карточки поровну, не уже
+   size/room-card-min: пока три помещаются (1920 / 1440 / 1180) — ряд,
+   иначе (768 / 360) лента прокручивается, как отзывы на главной: доводка
+   к краю, полосы нет, мышью тянется (решение 8 декабря 2026). Сверх 1920
+   ряд не растёт.
+   ========================================================================== */
+
+.other-rooms {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-title);
+}
+
+.other-rooms__title {
+  padding-inline: var(--space-page);
+  text-align: center;
+}
+
+.other-rooms__viewport {
+  /* Сверх 1920 ряд не растёт; на 1440 поля обёртки по 1 px. */
+  width: min(100% - 2 * var(--space-three-card-row-inset), 192rem);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--space-page);
+  scrollbar-width: none;
+}
+
+.other-rooms__viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.other-rooms__viewport:focus-visible {
+  outline-offset: -2px;
+}
+
+.other-rooms__viewport.is-dragging {
+  scroll-snap-type: none;
+  user-select: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .other-rooms__viewport.is-scrollable {
+    cursor: grab;
+  }
+
+  .other-rooms__viewport.is-dragging {
+    cursor: grabbing;
+  }
+}
+
+.other-rooms__track {
+  display: flex;
+  gap: var(--space-card-gap);
+  width: max-content;
+  min-width: 100%;
+  padding-inline: var(--space-page);
+}
+
+.other-rooms__track > .room-card {
+  flex: 1 0 0;
+  min-width: var(--size-room-card-min);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
