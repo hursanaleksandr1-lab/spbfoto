@@ -1307,3 +1307,82 @@
 .room-info-plate__button {
   width: var(--size-room-info-button-width);
 }
+
+/* ==========================================================================
+   RoomSpecCard — карточка параметра зала (Figma: RoomSpecCard 421:685).
+   Название (text/body-s) и значение (text/body-l) по центру, промежуток и
+   поля space/20. Плашка и пунктирная рамка на отступе space/room-spec-border
+   нарисованы в одном SVG: в Safari на iPhone CSS-фон и SVG-рамка расходятся
+   (решение 7 декабря 2026 по кнопкам). Размеры карточки задаёт раскладка.
+   ========================================================================== */
+
+.room-spec-card {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-20);
+  min-width: 0;
+  padding: var(--space-20);
+  color: var(--color-text-dark);
+  text-align: center;
+}
+
+.room-spec-card__shape {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.room-spec-card__plate {
+  width: 100%;
+  height: 100%;
+  rx: var(--radius-card);
+  ry: var(--radius-card);
+  fill: var(--color-accent-light);
+}
+
+.room-spec-card__border {
+  x: calc(var(--space-room-spec-border) + 0.5px);
+  y: calc(var(--space-room-spec-border) + 0.5px);
+  width: calc(100% - 2 * var(--space-room-spec-border) - 1px);
+  height: calc(100% - 2 * var(--space-room-spec-border) - 1px);
+  rx: calc(var(--radius-card-border) - 0.5px);
+  ry: calc(var(--radius-card-border) - 0.5px);
+  fill: none;
+  stroke: var(--color-line-dark);
+  stroke-width: 1px;
+  stroke-dasharray: 5 3;
+}
+
+/* ==========================================================================
+   RoomScheme — схема зала сверху (Figma: RoomScheme). Схема не обрезается:
+   рамка берёт пропорцию картинки. Внутри сплошная светлая рамка на отступе
+   space/room-spec-border.
+   ========================================================================== */
+
+.room-scheme {
+  position: relative;
+  min-width: 0;
+}
+
+.room-scheme__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-card);
+}
+
+.room-scheme::after {
+  content: "";
+  position: absolute;
+  inset: var(--space-room-spec-border);
+  border: 1px solid var(--color-line-light);
+  border-radius: var(--radius-card-border);
+  pointer-events: none;
+}

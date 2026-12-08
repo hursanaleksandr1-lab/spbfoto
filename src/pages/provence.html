@@ -6,10 +6,10 @@
   <title>Provence — Light in the Window</title>
   <link rel="preload" href="../fonts/lora-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/source-sans-3-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../styles/global.css?v=2026-12-08g">
-  <link rel="stylesheet" href="../styles/components.css?v=2026-12-08g">
-  <link rel="stylesheet" href="../styles/page-room.css?v=2026-12-08g">
-  <script src="../scripts/global.js?v=2026-12-08g" defer></script>
+  <link rel="stylesheet" href="../styles/global.css?v=2026-12-08h">
+  <link rel="stylesheet" href="../styles/components.css?v=2026-12-08h">
+  <link rel="stylesheet" href="../styles/page-room.css?v=2026-12-08h">
+  <script src="../scripts/global.js?v=2026-12-08h" defer></script>
 </head>
 <body>
   <header class="header" data-header>
@@ -107,6 +107,46 @@
         Book Provence
         <svg class="button__border" aria-hidden="true"><rect class="button__fill" /><rect class="button__dash" /></svg>
       </a>
+    </section>
+
+    <!-- О зале (Figma: RoomAbout, provence-1920 / 1440 — wide, 1180 — compact,
+         768 / 360 — stacked). Схема зала и пять карточек RoomSpecCard. С 1204 —
+         схема | карточки 3 + 2; 820–1203 — схема | карточки 2 + 2 + 1; до 819 —
+         столбиком в колонке size/room-column (tokens.md, «About на странице зала»). -->
+    <section class="room-about" aria-labelledby="room-about-title">
+      <h2 class="room-about__title text-h2" id="room-about-title">About the room</h2>
+      <div class="room-about__content">
+        <div class="room-about__scheme room-scheme">
+          <img class="room-scheme__photo" src="../images/provence/scheme-900.jpg" srcset="../images/provence/scheme-450.jpg 450w, ../images/provence/scheme-900.jpg 900w, ../images/provence/scheme-1800.jpg 1800w" sizes="(max-width: 743px) calc(100vw - 30px), (max-width: 819px) 510px, (max-width: 1203px) calc(50vw - 34px), calc((min(100vw, 1920px) - 120px) / 2)" alt="Floor plan of the Provence room seen from above: the folding screen and dress rail, a sofa, a tea table by the window, a dressing table, a glass-front cabinet and a chest of drawers along the walls" width="1800" height="1344" loading="lazy" decoding="async">
+        </div>
+        <dl class="room-about__specs">
+          <div class="room-about__spec room-about__spec--area room-spec-card">
+            <svg class="room-spec-card__shape" aria-hidden="true"><rect class="room-spec-card__plate" /><rect class="room-spec-card__border" /></svg>
+            <dt class="room-spec-card__eyebrow text-body-s">Area</dt>
+            <dd class="room-spec-card__value text-body-l">42 m²</dd>
+          </div>
+          <div class="room-about__spec room-about__spec--climate room-spec-card">
+            <svg class="room-spec-card__shape" aria-hidden="true"><rect class="room-spec-card__plate" /><rect class="room-spec-card__border" /></svg>
+            <dt class="room-spec-card__eyebrow text-body-s">Climate</dt>
+            <dd class="room-spec-card__value text-body-l">Cool air whenever<br> you need it</dd>
+          </div>
+          <div class="room-about__spec room-about__spec--ceiling room-spec-card">
+            <svg class="room-spec-card__shape" aria-hidden="true"><rect class="room-spec-card__plate" /><rect class="room-spec-card__border" /></svg>
+            <dt class="room-spec-card__eyebrow text-body-s">Ceiling</dt>
+            <dd class="room-spec-card__value text-body-l">3.5 m</dd>
+          </div>
+          <div class="room-about__spec room-about__spec--window room-spec-card">
+            <svg class="room-spec-card__shape" aria-hidden="true"><rect class="room-spec-card__plate" /><rect class="room-spec-card__border" /></svg>
+            <dt class="room-spec-card__eyebrow text-body-s">Window</dt>
+            <dd class="room-spec-card__value text-body-l">East, sun till noon,<br> sheer curtains only</dd>
+          </div>
+          <div class="room-about__spec room-about__spec--furnishings room-spec-card">
+            <svg class="room-spec-card__shape" aria-hidden="true"><rect class="room-spec-card__plate" /><rect class="room-spec-card__border" /></svg>
+            <dt class="room-spec-card__eyebrow text-body-s">Furnishings</dt>
+            <dd class="room-spec-card__value text-body-l">Folding screen · Glass-front cabinet<br> Chest of drawers · Dressing table<br> Full-length mirror · Chaise longue<br> Tea table · Garment rail with dresses</dd>
+          </div>
+        </dl>
+      </div>
     </section>
   </main>
 

@@ -204,3 +204,113 @@
   .gallery__photo--tea-table { --w: 161; --h: 142; }
   .gallery__photo--cabinet { --w: 161; --h: 108; }
 }
+
+/* ==========================================================================
+   About — «About the room» (Figma: RoomAbout). Заголовок по центру, под ним
+   схема зала и пять карточек RoomSpecCard.
+   С 1204 (wide, кадры 1920 / 1440): схема | карточки, ряды 3 + 2 высотой
+   size/room-spec-first-row-height / -second-row-height. Area и Ceiling —
+   size/room-spec-side-width, Climate — остаток. Во втором ряду сначала
+   сжимается Furnishings до size/room-spec-wide-min, потом Window, её
+   максимум — size/room-spec-narrow-max (tokens.md, «Поведение блоков»).
+   Сетка из четырёх дорожек даёт это сама: средняя левая растёт до предела
+   раньше, чем гибкая правая.
+   820–1203 (compact, кадр 1180): схема | карточки 2 + 2 + 1.
+   До 819 (stacked, кадры 768 / 360): столбиком в колонке size/room-column.
+   ========================================================================== */
+
+.room-about {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-title);
+  padding-inline: var(--space-page);
+}
+
+.room-about__title {
+  color: var(--color-text-dark);
+  text-align: center;
+}
+
+.room-about__content {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-spec-gap);
+  width: 100%;
+  max-width: calc(192rem - 2 * var(--space-page));
+  /* На 1440 ряд отбит справа на 1 px — обе колонки целые, 674 (components.md). */
+  padding-inline-end: var(--space-card-row-rounding-end);
+}
+
+/* Колонки рядом: та, что короче, прилипает под шапкой и едет до низа
+   соседней (решение 8 декабря 2026). Короче бывает и схема, и карточки —
+   липкие обе; высокая занимает весь ряд и стоит на месте. */
+.room-about__scheme,
+.room-about__specs {
+  position: sticky;
+  top: calc(2 * var(--space-screen-edge) + var(--size-header-height));
+  flex: 1 1 0;
+}
+
+.room-about__specs {
+  display: grid;
+  grid-template-columns:
+    var(--size-room-spec-side-width)
+    minmax(0, calc(var(--size-room-spec-narrow-max) - var(--size-room-spec-side-width) - var(--space-spec-gap)))
+    minmax(calc(var(--size-room-spec-wide-min) - var(--size-room-spec-side-width) - var(--space-spec-gap)), 1fr)
+    var(--size-room-spec-side-width);
+  grid-template-rows:
+    minmax(var(--size-room-spec-first-row-height), auto)
+    minmax(var(--size-room-spec-second-row-height), auto);
+  grid-template-areas:
+    "area climate climate ceiling"
+    "window window furnishings furnishings";
+  gap: var(--space-spec-gap);
+  min-width: 0;
+}
+
+.room-about__spec--area { grid-area: area; }
+.room-about__spec--climate { grid-area: climate; }
+.room-about__spec--ceiling { grid-area: ceiling; }
+.room-about__spec--window { grid-area: window; }
+.room-about__spec--furnishings { grid-area: furnishings; }
+
+/* ---------- 820–1203: compact, карточки 2 + 2 + 1 ---------- */
+@media (max-width: 1203px) {
+  .room-about__content {
+    padding-inline-end: 0;
+  }
+
+  .room-about__scheme,
+  .room-about__specs {
+    min-width: var(--size-room-about-column-min);
+  }
+
+  .room-about__specs {
+    grid-template-columns: var(--size-room-spec-side-width) minmax(0, 1fr) var(--size-room-spec-side-width);
+    grid-template-rows:
+      minmax(var(--size-room-spec-first-row-height), auto)
+      minmax(var(--size-room-spec-first-row-height), auto)
+      minmax(var(--size-room-spec-second-row-height), auto);
+    grid-template-areas:
+      "area climate climate"
+      "window window ceiling"
+      "furnishings furnishings furnishings";
+  }
+}
+
+/* ---------- 819 и уже: stacked, схема над карточками ---------- */
+@media (max-width: 819px) {
+  .room-about__content {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: var(--size-room-column);
+  }
+
+  .room-about__scheme,
+  .room-about__specs {
+    position: static;
+    flex: none;
+    min-width: 0;
+  }
+}
