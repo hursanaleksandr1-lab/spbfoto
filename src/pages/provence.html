@@ -6,10 +6,11 @@
   <title>Provence — Light in the Window</title>
   <link rel="preload" href="../fonts/lora-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/source-sans-3-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../styles/global.css?v=2026-12-08h">
-  <link rel="stylesheet" href="../styles/components.css?v=2026-12-08h">
-  <link rel="stylesheet" href="../styles/page-room.css?v=2026-12-08h">
-  <script src="../scripts/global.js?v=2026-12-08h" defer></script>
+  <link rel="stylesheet" href="../styles/global.css?v=2026-12-08j">
+  <link rel="stylesheet" href="../styles/components.css?v=2026-12-08j">
+  <link rel="stylesheet" href="../styles/page-room.css?v=2026-12-08j">
+  <script src="../scripts/global.js?v=2026-12-08j" defer></script>
+  <script src="../scripts/page-room.js?v=2026-12-08j" defer></script>
 </head>
 <body>
   <header class="header" data-header>
@@ -146,6 +147,109 @@
             <dd class="room-spec-card__value text-body-l">Folding screen · Glass-front cabinet<br> Chest of drawers · Dressing table<br> Full-length mirror · Chaise longue<br> Tea table · Garment rail with dresses</dd>
           </div>
         </dl>
+      </div>
+    </section>
+
+    <!-- Цены (Figma: RoomPrices, provence-1920 / 1440 / 1180 / 768 / 360).
+         Колонка size/room-column по центру: что входит в аренду (список
+         и аккордеон оборудования AccordionRow: при загрузке все строки свёрнуты, раскрыта не больше одной) и что
+         можно добавить. Скрытые в компоненте строки — только для Cyclorama. -->
+    <section class="room-prices" aria-labelledby="room-prices-title">
+      <h2 class="room-prices__title text-h2" id="room-prices-title">Prices</h2>
+      <div class="room-prices__body">
+        <div class="room-prices__included">
+          <p class="room-prices__lead text-h4">What is included in the rental for €50 per hour:</p>
+          <div class="room-prices__plate">
+            <ul class="room-prices__list">
+              <li class="room-prices__item"><svg class="room-prices__marker list-marker" viewBox="0 0 9 16" aria-hidden="true"><path d="M4.5 0L4.80463 2.64964C5.08578 5.09505 6.71802 7.17081 9 8C6.71802 8.82919 5.08578 10.9049 4.80463 13.3504L4.5 16L4.19537 13.3504C3.91422 10.9049 2.28198 8.82919 0 8C2.28198 7.17081 3.91422 5.09505 4.19537 2.64964L4.5 0Z" /></svg><span class="room-prices__item-label text-body-l">Up to 5 people</span></li>
+              <li class="room-prices__item"><svg class="room-prices__marker list-marker" viewBox="0 0 9 16" aria-hidden="true"><path d="M4.5 0L4.80463 2.64964C5.08578 5.09505 6.71802 7.17081 9 8C6.71802 8.82919 5.08578 10.9049 4.80463 13.3504L4.5 16L4.19537 13.3504C3.91422 10.9049 2.28198 8.82919 0 8C2.28198 7.17081 3.91422 5.09505 4.19537 2.64964L4.5 0Z" /></svg><span class="room-prices__item-label text-body-l">Dressing room, an hour before the shoot</span></li>
+              <li class="room-prices__item"><svg class="room-prices__marker list-marker" viewBox="0 0 9 16" aria-hidden="true"><path d="M4.5 0L4.80463 2.64964C5.08578 5.09505 6.71802 7.17081 9 8C6.71802 8.82919 5.08578 10.9049 4.80463 13.3504L4.5 16L4.19537 13.3504C3.91422 10.9049 2.28198 8.82919 0 8C2.28198 7.17081 3.91422 5.09505 4.19537 2.64964L4.5 0Z" /></svg><span class="room-prices__item-label text-body-l">Props, everything that stands in the room</span></li>
+            </ul>
+            <div class="room-prices__accordion" data-accordion>
+                <div class="accordion-row">
+                  <h3 class="accordion-row__heading">
+                    <button class="accordion-row__head" type="button" aria-expanded="false" aria-controls="room-prices-equipment-1" id="room-prices-equipment-1-head">
+                      <span class="accordion-row__title text-body-l">Lighting</span>
+                      <svg class="accordion-row__marker accordion-marker" viewBox="0 0 16 16" aria-hidden="true"><rect x="0" y="7.5" width="16" height="1" /><rect x="7.5" y="0" width="1" height="16" /></svg>
+                    </button>
+                  </h3>
+                  <div class="accordion-row__panel" id="room-prices-equipment-1" role="region" aria-labelledby="room-prices-equipment-1-head" inert>
+                    <div class="accordion-row__clip">
+                      <div class="accordion-row__content">
+                        <ul class="accordion-row__column">
+                          <li class="accordion-row__item text-body-s">Godox QS400II strobes</li>
+                          <li class="accordion-row__item text-body-s">Aputure Amaran T2C</li>
+                        </ul>
+                        <ul class="accordion-row__column">
+                          <li class="accordion-row__item text-body-s">Godox SL II 200W</li>
+                          <li class="accordion-row__item text-body-s">GreenBean 200 bw</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="accordion-row">
+                  <h3 class="accordion-row__heading">
+                    <button class="accordion-row__head" type="button" aria-expanded="false" aria-controls="room-prices-equipment-2" id="room-prices-equipment-2-head">
+                      <span class="accordion-row__title text-body-l">Modifiers</span>
+                      <svg class="accordion-row__marker accordion-marker" viewBox="0 0 16 16" aria-hidden="true"><rect x="0" y="7.5" width="16" height="1" /><rect x="7.5" y="0" width="1" height="16" /></svg>
+                    </button>
+                  </h3>
+                  <div class="accordion-row__panel" id="room-prices-equipment-2" role="region" aria-labelledby="room-prices-equipment-2-head" inert>
+                    <div class="accordion-row__clip">
+                      <div class="accordion-row__content">
+                        <ul class="accordion-row__column">
+                          <li class="accordion-row__item text-body-s">Godox octabox 120 cm with grid</li>
+                          <li class="accordion-row__item text-body-s">Godox strip box 35 × 160 cm with grid</li>
+                          <li class="accordion-row__item text-body-s">Godox softbox 60 × 90 cm with grid</li>
+                        </ul>
+                        <ul class="accordion-row__column">
+                          <li class="accordion-row__item text-body-s">Godox beauty dish with grid</li>
+                          <li class="accordion-row__item text-body-s">Godox CS85D spherical softbox</li>
+                          <li class="accordion-row__item text-body-s">Godox UB-165W umbrella</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="accordion-row">
+                  <h3 class="accordion-row__heading">
+                    <button class="accordion-row__head" type="button" aria-expanded="false" aria-controls="room-prices-equipment-3" id="room-prices-equipment-3-head">
+                      <span class="accordion-row__title text-body-l">Colour and shape of light</span>
+                      <svg class="accordion-row__marker accordion-marker" viewBox="0 0 16 16" aria-hidden="true"><rect x="0" y="7.5" width="16" height="1" /><rect x="7.5" y="0" width="1" height="16" /></svg>
+                    </button>
+                  </h3>
+                  <div class="accordion-row__panel" id="room-prices-equipment-3" role="region" aria-labelledby="room-prices-equipment-3-head" inert>
+                    <div class="accordion-row__clip">
+                      <div class="accordion-row__content">
+                        <ul class="accordion-row__column">
+                          <li class="accordion-row__item text-body-s">Aputure Amaran 300C RGB</li>
+                          <li class="accordion-row__item text-body-s">amaran Spotlight SE 36° with gobos</li>
+                          <li class="accordion-row__item text-body-s">Falcon Eyes FEA-OST2 BW with gobos</li>
+                        </ul>
+                        <ul class="accordion-row__column">
+                          <li class="accordion-row__item text-body-s">Colour gels in seven colours</li>
+                          <li class="accordion-row__item text-body-s">Black and white flags</li>
+                          <li class="accordion-row__item text-body-s">Gold and silver reflectors</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+            </div>
+          </div>
+        </div>
+        <div class="room-prices__extras">
+          <p class="room-prices__lead text-h4">What can be added:</p>
+          <div class="room-prices__plate">
+            <ul class="room-prices__list">
+              <li class="room-prices__item"><svg class="room-prices__marker list-marker" viewBox="0 0 9 16" aria-hidden="true"><path d="M4.5 0L4.80463 2.64964C5.08578 5.09505 6.71802 7.17081 9 8C6.71802 8.82919 5.08578 10.9049 4.80463 13.3504L4.5 16L4.19537 13.3504C3.91422 10.9049 2.28198 8.82919 0 8C2.28198 7.17081 3.91422 5.09505 4.19537 2.64964L4.5 0Z" /></svg><span class="room-prices__item-label text-body-l">Each person over five: +&#8288;€5/hour</span></li>
+              <li class="room-prices__item"><svg class="room-prices__marker list-marker" viewBox="0 0 9 16" aria-hidden="true"><path d="M4.5 0L4.80463 2.64964C5.08578 5.09505 6.71802 7.17081 9 8C6.71802 8.82919 5.08578 10.9049 4.80463 13.3504L4.5 16L4.19537 13.3504C3.91422 10.9049 2.28198 8.82919 0 8C2.28198 7.17081 3.91422 5.09505 4.19537 2.64964L4.5 0Z" /></svg><span class="room-prices__item-label text-body-l">Extra hour in the dressing room: +&#8288;€10</span></li>
+              <li class="room-prices__item"><svg class="room-prices__marker list-marker" viewBox="0 0 9 16" aria-hidden="true"><path d="M4.5 0L4.80463 2.64964C5.08578 5.09505 6.71802 7.17081 9 8C6.71802 8.82919 5.08578 10.9049 4.80463 13.3504L4.5 16L4.19537 13.3504C3.91422 10.9049 2.28198 8.82919 0 8C2.28198 7.17081 3.91422 5.09505 4.19537 2.64964L4.5 0Z" /></svg><span class="room-prices__item-label text-body-l">Party, hen night, gender reveal: +&#8288;€25/hour, three hours minimum, €150 security deposit</span></li>
+            </ul>
+          </div>
+          <p class="room-prices__prepayment text-body-l">A booking is confirmed by a 50% prepayment</p>
+        </div>
       </div>
     </section>
   </main>

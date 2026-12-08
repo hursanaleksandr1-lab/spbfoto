@@ -314,3 +314,88 @@
     min-width: 0;
   }
 }
+
+/* ==========================================================================
+   Prices — цены зала (Figma: RoomPrices). Заголовок по центру, под ним
+   колонка size/room-column: «что входит» (подводка, плашка со списком
+   и аккордеоном оборудования) и «что добавить» (подводка, плашка со
+   списком, строка о предоплате). Плашки — color/accent/light, скругление
+   radius/card, поля space/plate-pad. На мобильном колонка вписывается
+   в поля страницы. Значения следуют режиму Breakpoint.
+   ========================================================================== */
+
+.room-prices {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-title-compact);
+  padding-inline: var(--space-page);
+  color: var(--color-text-dark);
+}
+
+.room-prices__title {
+  text-align: center;
+}
+
+.room-prices__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-plate-gap);
+  width: 100%;
+  max-width: var(--size-room-column);
+}
+
+.room-prices__included,
+.room-prices__extras {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-text);
+}
+
+.room-prices__lead,
+.room-prices__prepayment {
+  text-align: center;
+}
+
+.room-prices__plate {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-text);
+  padding: var(--space-plate-pad);
+  border-radius: var(--radius-card);
+  background: var(--color-accent-light);
+}
+
+.room-prices__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-text);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.room-prices__item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-inline-gap);
+}
+
+.room-prices__item-label {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* Список строк замыкается отдельной линией после последней (room-prices__line--end). */
+.room-prices__accordion {
+  position: relative;
+}
+
+.room-prices__accordion::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -0.5px;
+  height: 1px;
+  background: var(--color-line-dark-30);
+}

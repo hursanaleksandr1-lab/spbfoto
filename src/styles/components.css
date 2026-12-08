@@ -1386,3 +1386,117 @@
   border-radius: var(--radius-card-border);
   pointer-events: none;
 }
+
+/* ==========================================================================
+   ListMarker — маркер пункта списка, уменьшенная DecorativeStar
+   (Figma: ListMarker). Высота по строчным Body/L при обрезке строки:
+   выровнен по верху — встаёт по первой строке.
+   ========================================================================== */
+
+.list-marker {
+  display: block;
+  flex: none;
+  width: var(--size-list-marker-width);
+  height: var(--size-list-marker-height);
+  fill: var(--color-line-dark);
+}
+
+/* AccordionMarker — знак раскрытия: плюс свёрнуто, крест раскрыто.
+   Крест — те же полоски, повёрнутые на 45°, поворот анимируется. */
+
+.accordion-marker {
+  display: block;
+  flex: none;
+  width: var(--size-accordion-marker);
+  height: var(--size-accordion-marker);
+  fill: var(--color-line-dark);
+  transition: transform 0.3s ease;
+}
+
+/* ==========================================================================
+   AccordionRow — строка аккордеона оборудования (Figma: AccordionRow).
+   Сверху линия, через space/text название и знак; в раскрытой через
+   space/text сетка приборов: две колонки поровну без зазора, переносятся
+   уже size/accordion-column-min, шаг строк space/15, Body/S; снизу поле
+   space/text. Линия в Figma нулевой высоты с обводкой по центру — здесь
+   полоска 1 px на верхней кромке, раскладку не сдвигает.
+   ========================================================================== */
+
+.accordion-row {
+  position: relative;
+  padding-block: var(--space-text);
+}
+
+.accordion-row::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: -0.5px;
+  height: 1px;
+  background: var(--color-line-dark-30);
+}
+
+.accordion-row__heading {
+  margin: 0;
+  font: inherit;
+}
+
+.accordion-row__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-inline-gap);
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-dark);
+  text-align: start;
+  cursor: pointer;
+}
+
+.accordion-row--expanded .accordion-marker {
+  transform: rotate(45deg);
+}
+
+.accordion-row__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease;
+}
+
+.accordion-row--expanded .accordion-row__panel {
+  grid-template-rows: 1fr;
+}
+
+.accordion-row__clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.accordion-row__content {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: var(--space-15);
+  /* Промежуток «название → приборы» внутри обрезки: свёрнутая схлопывается в 0. */
+  padding-top: var(--space-text);
+  color: var(--color-text-dark);
+}
+
+.accordion-row__column {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  gap: var(--space-15);
+  min-width: var(--size-accordion-column-min);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accordion-marker,
+  .accordion-row__panel {
+    transition: none;
+  }
+}
