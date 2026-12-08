@@ -1,4 +1,4 @@
-/* page-room.css — страница зала (Provence, Library, Victorian; позже Cyclorama).
+/* page-room.css — страница зала (Provence, Library, Victorian, Cyclorama).
    Брейкпоинты проекта: 1203 / 1147 / 743 (tokens.md). */
 
 /* ==========================================================================
@@ -321,6 +321,44 @@
   .gallery--victorian .gallery__photo--china-cabinet { --w: 161; --h: 161; }
 }
 
+/* ---------- Галерея Cyclorama (Figma: gallery, cyclorama-1920 1234:5017, -1180, -768, -360) ----------
+   Одно широкое фото и два под ним. Раскладки — по кадрам 1920 / 1180 / 768,
+   стык рядов — середина зазора. До 743 — кадр cyclorama-360: три фото
+   столбиком, у верхнего своя обрезка 330 : 180 (отдельный файл в picture). */
+.gallery__picture {
+  display: contents;
+}
+
+/* Иначе <source> встаёт в колонку коллажа пустым пунктом и даёт лишний зазор. */
+.gallery__picture > source {
+  display: none;
+}
+
+.gallery--cyclorama .gallery__collage { --collage-w: 1820; --collage-h: 1293; --collage-seam: 683; }
+.gallery--cyclorama .gallery__photo--hall { --x: 0; --y: 0; --w: 1820; --h: 673; }
+.gallery--cyclorama .gallery__photo--props { --x: 0; --y: 693; --w: 900; --h: 600; }
+.gallery--cyclorama .gallery__photo--sofa { --x: 920; --y: 693; --w: 900; --h: 600; }
+
+@media (max-width: 1203px) {
+  .gallery--cyclorama .gallery__collage { --collage-w: 1120; --collage-h: 796; --collage-seam: 420; }
+  .gallery--cyclorama .gallery__photo--hall { --x: 0; --y: 0; --w: 1120; --h: 416; }
+  .gallery--cyclorama .gallery__photo--props { --x: 0; --y: 424; --w: 556; --h: 372; }
+  .gallery--cyclorama .gallery__photo--sofa { --x: 564; --y: 424; --w: 556; --h: 372; }
+}
+
+@media (max-width: 1147px) {
+  .gallery--cyclorama .gallery__collage { --collage-w: 708; --collage-h: 503; --collage-seam: 266; }
+  .gallery--cyclorama .gallery__photo--hall { --x: 0; --y: 0; --w: 708; --h: 262; }
+  .gallery--cyclorama .gallery__photo--props { --x: 0; --y: 270; --w: 350; --h: 233; }
+  .gallery--cyclorama .gallery__photo--sofa { --x: 358; --y: 270; --w: 350; --h: 233; }
+}
+
+@media (max-width: 743px) {
+  .gallery--cyclorama .gallery__photo--hall { --w: 330; --h: 180; }
+  .gallery--cyclorama .gallery__photo--props { --w: 330; --h: 220; }
+  .gallery--cyclorama .gallery__photo--sofa { --w: 330; --h: 220; }
+}
+
 /* ==========================================================================
    About — «About the room» (Figma: RoomAbout). Заголовок по центру, под ним
    схема зала и пять карточек RoomSpecCard.
@@ -390,6 +428,30 @@
 .room-about__spec--ceiling { grid-area: ceiling; }
 .room-about__spec--window { grid-area: window; }
 .room-about__spec--furnishings { grid-area: furnishings; }
+
+/* Без схемы (Figma: RoomAbout hasScheme=false, Cyclorama): карточки — одна
+   колонка size/room-column по центру, без прилипания; сетка рядов та же.
+   Пятая карточка — Backdrop, на месте Furnishings. */
+.room-about--no-scheme .room-about__content {
+  justify-content: center;
+}
+
+.room-about--no-scheme .room-about__specs {
+  position: static;
+  flex: none;
+  width: 100%;
+  max-width: var(--size-room-column);
+}
+
+.room-about__spec--backdrop { grid-area: furnishings; }
+
+/* До 1203 у пятой карточки без схемы минимум — высота первого ряда
+   (в кадрах cyclorama-1180 / 768 / 360 minHeight = size/room-spec-first-row-height). */
+@media (max-width: 1203px) {
+  .room-about--no-scheme .room-about__specs {
+    grid-template-rows: repeat(3, minmax(var(--size-room-spec-first-row-height), auto));
+  }
+}
 
 /* ---------- 820–1203: compact, карточки 2 + 2 + 1 ---------- */
 @media (max-width: 1203px) {
