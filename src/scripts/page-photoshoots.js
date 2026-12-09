@@ -30,6 +30,15 @@
   let overflow = 0;
   let firstLeft = {};
 
+  // Полотно плавно догоняет прокрутку, а не прыгает за ней: пропущенные
+  // телефоном кадры не видны рывками (решение 9 декабря 2026). За FOLLOW мс
+  // проходит около двух третей остатка. При уменьшенном движении — сразу.
+  const FOLLOW = 70;
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let current = null;
+  let drawn = null;
+  let lastTime = 0;
+
   // Места фото на полотне: offset* не учитывает его сдвиг.
   const measure = () => {
     firstLeft = {};
@@ -59,12 +68,22 @@
     active = next;
   };
 
-  const render = () => {
+  const render = (time) => {
     frame = 0;
 
     if (ribbon.matches) {
       const progress = travel > 0 ? Math.min(Math.max((window.scrollY - start) / travel, 0), 1) : 0;
-      const shift = progress * overflow;
+      const target = progress * overflow;
+      const dt = lastTime ? Math.min(time - lastTime, 50) : 16;
+      if (current === null || motion.matches) current = target;
+      else current += (target - current) * (1 - Math.exp(-dt / FOLLOW));
+      if (Math.abs(target - current) < 0.3) current = target;
+      const moving = current !== target;
+      lastTime = moving ? time : 0;
+      const shift = current;
+      if (moving) queue();
+      if (shift === drawn) return;
+      drawn = shift;
       canvas.style.transform = `translate3d(${-shift}px, 0, 0)`;
       // Пока полотно не тронулось, подпись — первого жанра.
       activate(shift > 0 ? firstLeft : {}, width / 2 + shift);
@@ -87,6 +106,9 @@
   const reset = () => {
     if (!ribbon.matches) canvas.style.transform = '';
     measure();
+    // После перестройки раскладки — сразу на место.
+    current = null;
+    drawn = null;
     queue();
   };
 
@@ -114,7 +136,7 @@
   }
 
   measure();
-  render();
+  render(0);
   window.addEventListener('scroll', queue, { passive: true });
   window.addEventListener('resize', onResize);
   // Сдвиг блока по странице: шрифты, содержимое выше.
