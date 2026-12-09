@@ -2035,6 +2035,35 @@
   cursor: default;
 }
 
+/* Тёмный тип — на светлой подложке (выбор зала в попапе брони): покой —
+   обводка color/line/dark; наведение и нажатие — заливка
+   color/button/light-hover, обводка остаётся; выбрано — color/button/dark. */
+.nominal-pill--dark {
+  color: var(--color-text-dark);
+  box-shadow: inset 0 0 0 1px var(--color-line-dark);
+}
+
+.nominal-pill--dark:has(.nominal-pill__input:focus-visible) {
+  background-color: var(--color-button-light-hover);
+}
+
+@media (hover: hover) {
+  .nominal-pill--dark:hover {
+    background-color: var(--color-button-light-hover);
+  }
+}
+
+.nominal-pill--dark:active {
+  background-color: var(--color-button-light-hover);
+}
+
+.nominal-pill--dark:has(.nominal-pill__input:checked) {
+  background-color: var(--color-button-dark);
+  color: var(--color-text-light);
+  box-shadow: inset 0 0 0 1px transparent;
+  cursor: default;
+}
+
 /* ==========================================================================
    InputField — поле ввода (Figma: Input Field). Обёртка: строка с линией
    (input-field__field) и под ней через space/tight сообщение об ошибке.
@@ -2489,5 +2518,719 @@
 @media (max-width: 743px) {
   .certificate__button {
     width: 100%;
+  }
+}
+
+/* ==========================================================================
+   Попап брони (Figma: booking-popup, все ширины). Карточка по центру поверх
+   затемнения; до 743 — на весь экран. Заголовок с крестиком и кнопка
+   закреплены, прокручивается середина. По высоте окна: поля space/60 и шаги
+   space/30 плавно ужимаются до space/30 и space/20, дальше прокрутка
+   (tokens.md, «Высота окна попапов»). До 1203 — сразу ужатые, как в кадрах.
+   Линии среза видны, только пока под ними есть содержимое.
+   ========================================================================== */
+
+html.popup-open {
+  overflow: hidden;
+}
+
+.booking-popup {
+  --popup-margin: var(--space-40);
+  /* Высота с ужатыми полями и остаток места сверх неё. При обычных полях
+     выше на 90 (две по 30 поля и три по 10 шаги): треть остатка — полю,
+     девятая часть — шагу. */
+  --popup-room: calc(100dvh - 2 * var(--popup-margin) - 91.4rem);
+  --popup-pad: clamp(var(--space-30), var(--space-30) + var(--popup-room) / 3, var(--space-60));
+  --popup-gap: clamp(var(--space-20), var(--space-20) + var(--popup-room) / 9, var(--space-30));
+
+  position: fixed;
+  inset: 0;
+  width: min(100% - 2 * var(--popup-margin), var(--size-booking-popup-width));
+  max-width: none;
+  height: fit-content;
+  max-height: calc(100dvh - 2 * var(--popup-margin));
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-card);
+  background-color: var(--color-background-page);
+  color: var(--color-text-dark);
+}
+
+.booking-popup[open] {
+  display: flex;
+}
+
+.booking-popup::backdrop {
+  /* Запасное значение: у старых Safari ::backdrop не видит переменных :root. */
+  background-color: var(--color-overlay-dark-70, rgb(0 0 0 / 0.7));
+  -webkit-backdrop-filter: blur(0.54rem);
+  backdrop-filter: blur(0.54rem);
+}
+
+.booking-popup__form {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--popup-gap);
+  min-width: 0;
+  min-height: 0;
+  padding-block: var(--popup-pad);
+}
+
+.booking-popup__header {
+  flex: none;
+  padding-inline: var(--popup-pad);
+}
+
+.booking-popup__title {
+  text-align: center;
+  /* Получает фокус при открытии, чтобы он не вставал на крестик. */
+  outline: none;
+}
+
+.popup-close {
+  position: absolute;
+  top: var(--space-40);
+  right: var(--space-40);
+  width: var(--size-booking-close);
+  height: var(--size-booking-close);
+}
+
+/* Зона нажатия шире значка. */
+.popup-close::after {
+  content: "";
+  position: absolute;
+  inset: -12px;
+}
+
+.popup-close__icon {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--color-line-dark);
+  stroke-width: 1px;
+  transition: stroke var(--duration-hover) var(--ease-hover);
+}
+
+/* Наведение и фокус — как у крестика меню (решение 10 декабря 2026). */
+.popup-close:focus-visible .popup-close__icon {
+  stroke: var(--color-button-dark-hover);
+}
+
+@media (hover: hover) {
+  .popup-close:hover .popup-close__icon {
+    stroke: var(--color-button-dark-hover);
+  }
+}
+
+.popup-close__icon path {
+  vector-effect: non-scaling-stroke;
+}
+
+.booking-popup__body {
+  position: relative;
+  display: flex;
+  flex: 0 1 auto;
+  min-height: 0;
+  /* Запас сверху: верхушки букв подсказки не срезаются краем прокрутки. */
+  margin-top: -4px;
+}
+
+.booking-popup__viewport {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--popup-gap);
+  min-width: 0;
+  padding: 4px var(--popup-pad) 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.booking-popup__viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.booking-popup__viewport > * {
+  flex: none;
+}
+
+/* Линии среза. */
+.booking-popup__body::before,
+.booking-popup__body::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background-color: var(--color-line-dark);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.booking-popup__body::before {
+  top: 0;
+}
+
+.booking-popup__body::after {
+  bottom: 0;
+}
+
+.booking-popup__body--cut-top::before,
+.booking-popup__body--cut-bottom::after {
+  opacity: 1;
+}
+
+.booking-popup__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-text);
+}
+
+/* Гаснет после выбора зала, место остаётся: раскладка не прыгает. */
+.booking-popup__hint {
+  text-align: center;
+  transition: opacity 400ms ease-out;
+}
+
+.booking-popup__form:not(.booking-popup__form--inactive) .booking-popup__hint {
+  opacity: 0;
+}
+
+.booking-popup__rooms {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-inline-gap);
+}
+
+.booking-popup__room {
+  flex: 0 1 var(--size-room-pill-max);
+  padding-inline: 0;
+}
+
+.booking-popup__columns {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-popup-columns);
+}
+
+.booking-popup__column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-card-gap);
+  min-width: 0;
+}
+
+.booking-popup__column--schedule {
+  flex: none;
+  width: var(--size-booking-column-schedule);
+}
+
+.booking-popup__column--details {
+  flex: 1;
+}
+
+/* Плашка. Пока зал не выбран, фон под 40 % (кадр no-room). */
+.booking-popup__panel {
+  border-radius: var(--radius-panel);
+  background-color: var(--color-background-dark);
+  color: var(--color-text-light);
+  transition: background-color 400ms ease-out;
+}
+
+.booking-popup__form--inactive .booking-popup__panel {
+  background-color: color-mix(in srgb, var(--color-background-dark) 40%, transparent);
+}
+
+/* Стрелка месяца и часов: на наведении сдвигается наружу на 3. */
+.calendar-arrow {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-calendar-arrow-width);
+  height: var(--size-calendar-control-height);
+  -webkit-tap-highlight-color: transparent;
+  color: var(--color-line-light);
+}
+
+.calendar-arrow__chevron {
+  flex: none;
+  width: calc(var(--size-calendar-arrow-width) * 8 / 22);
+  max-width: none;
+  aspect-ratio: 1 / 2;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--duration-hover) var(--ease-hover);
+}
+
+.calendar-arrow:disabled {
+  color: var(--color-text-light-60);
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .calendar-arrow--prev:enabled:hover .calendar-arrow__chevron {
+    transform: translateX(-3px);
+  }
+
+  .calendar-arrow--next:enabled:hover .calendar-arrow__chevron {
+    transform: translateX(3px);
+  }
+}
+
+.calendar-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-card-gap);
+  padding: var(--space-30) var(--space-20) var(--space-20);
+}
+
+.calendar-panel__month-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--size-calendar-month-height);
+  padding-inline: 5px;
+}
+
+.calendar-panel__grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-calendar-grid-gap);
+}
+
+.calendar-panel__week,
+.calendar-panel__days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--space-calendar-grid-gap);
+}
+
+.calendar-panel__weekday {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--size-calendar-weekday-height);
+  color: var(--color-text-light-60);
+  text-box: none;
+}
+
+.calendar-day,
+.hour-cell {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+  color: var(--color-text-light);
+  text-box: none;
+}
+
+.calendar-day {
+  height: var(--size-calendar-day);
+}
+
+.calendar-day:empty {
+  visibility: hidden;
+}
+
+.calendar-day::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  width: var(--size-calendar-day-circle);
+  height: var(--size-calendar-day-circle);
+  border-radius: 50%;
+  translate: -50% -50%;
+}
+
+.hour-cell {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: var(--size-hour-cell-width);
+  height: 100%;
+}
+
+/* Плашка часа: у краёв выделения выступает на 6, внутри соседние смыкаются. */
+.hour-cell::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 -6px;
+  border-radius: 100px;
+}
+
+.hour-cell--joined-left::before {
+  left: -3px;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.hour-cell--joined-right::before {
+  right: -3px;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+/* Час рядом с выделением: контур наведения выходит из-под светлой плашки,
+   его ближний край спрятан под её скруглением (решение 10 декабря 2026). */
+.hour-cell[aria-pressed="true"] {
+  z-index: 1;
+}
+
+.hour-cell--after::before {
+  left: calc(6px - var(--space-hour-cell-gap) - var(--size-calendar-control-height) / 2);
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.hour-cell--before::before {
+  right: calc(6px - var(--space-hour-cell-gap) - var(--size-calendar-control-height) / 2);
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.calendar-day:disabled,
+.hour-cell:disabled {
+  color: var(--color-text-light-60);
+  cursor: default;
+}
+
+.calendar-day[aria-pressed="true"],
+.hour-cell[aria-pressed="true"] {
+  color: var(--color-text-dark);
+}
+
+.calendar-day[aria-pressed="true"]::before,
+.hour-cell[aria-pressed="true"]::before {
+  background-color: var(--color-accent-light);
+}
+
+@media (hover: hover) {
+  .calendar-day:enabled:hover::before,
+  .hour-cell:enabled:hover::before {
+    box-shadow: inset 0 0 0 1px var(--color-line-light);
+  }
+}
+
+.hours-panel {
+  padding: var(--space-20);
+}
+
+.hours-panel__strip {
+  display: flex;
+  gap: var(--space-hour-arrow-gap);
+}
+
+.hours-panel__cells {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  gap: var(--space-hour-cell-gap);
+  min-width: 0;
+  height: var(--size-calendar-control-height);
+}
+
+.guests-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+  padding: var(--space-20) var(--space-15) var(--space-20) var(--space-30);
+}
+
+.guests-panel__row {
+  position: relative;
+}
+
+.guests-panel__note {
+  color: var(--color-text-light-60);
+}
+
+/* Счётчик: знаки по центрам 23 и 105 из 128, кружок 32 вокруг знака под
+   курсором; между знаками он вытягивается и переезжает. */
+.counter {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: var(--size-guest-counter-width);
+  height: var(--size-guest-counter-height);
+  translate: 0 -50%;
+}
+
+.counter__button {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  width: 50%;
+  height: var(--size-calendar-control-height);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.counter__button--minus {
+  padding-left: calc(var(--size-guest-counter-width) * 15 / 128);
+}
+
+.counter__button--plus {
+  justify-content: flex-end;
+  padding-right: calc(var(--size-guest-counter-width) * 15 / 128);
+}
+
+.counter__icon {
+  width: calc(var(--size-guest-counter-width) / 8);
+  aspect-ratio: 1;
+  fill: none;
+  stroke: var(--color-line-light);
+  stroke-width: 2px;
+  stroke-linecap: round;
+}
+
+.counter__button:disabled {
+  cursor: default;
+}
+
+.counter__button:disabled .counter__icon {
+  opacity: 0.6;
+}
+
+.counter__count {
+  position: absolute;
+  right: 0;
+  left: 0;
+  text-align: center;
+  pointer-events: none;
+}
+
+.counter__indicator {
+  --counter-near: calc(var(--size-guest-counter-width) * 7 / 128);
+  --counter-far: calc(var(--size-guest-counter-width) * 89 / 128);
+  position: absolute;
+  top: 0;
+  right: var(--counter-far);
+  bottom: 0;
+  left: var(--counter-near);
+  border: 1px solid var(--color-line-light);
+  border-radius: 100px;
+  opacity: 0;
+  pointer-events: none;
+  /* Скрытый кружок переезжает только после того, как погас. */
+  transition:
+    opacity var(--duration-hover) var(--ease-hover),
+    left 0s var(--duration-hover),
+    right 0s var(--duration-hover);
+}
+
+@media (hover: hover) {
+  .counter:has(.counter__button:enabled:hover) .counter__indicator {
+    opacity: 1;
+    transition:
+      opacity var(--duration-hover) var(--ease-hover),
+      left var(--duration-hover) var(--ease-hover),
+      right var(--duration-hover) var(--ease-hover) 75ms;
+  }
+
+  .counter:has(.counter__button--plus:enabled:hover) .counter__indicator {
+    right: var(--counter-near);
+    left: var(--counter-far);
+    transition-delay: 0s, 75ms, 0s;
+  }
+
+  /* Один из знаков недоступен — кружок не растягивается, а появляется
+     сразу на своём месте (решение 10 декабря 2026). */
+  .counter:has(.counter__button:enabled:hover):has(.counter__button:disabled) .counter__indicator {
+    transition: opacity var(--duration-hover) var(--ease-hover);
+  }
+}
+
+.fields-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-text);
+  padding: var(--space-30);
+}
+
+.booking-popup__consent,
+.booking-popup__total {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-text);
+}
+
+.booking-popup__consent-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-inline-gap);
+  cursor: pointer;
+}
+
+.booking-popup__consent-label,
+.booking-popup__events,
+.booking-popup__total-row--extra,
+.booking-popup__form--no-sum .booking-popup__total-row,
+.booking-popup__form--no-sum .booking-popup__total-bar {
+  color: var(--color-text-dark-60);
+}
+
+.booking-popup .checkbox {
+  transition:
+    background-color var(--duration-hover) var(--ease-hover),
+    opacity 400ms ease-out;
+}
+
+.booking-popup__form--inactive .checkbox {
+  opacity: 0.4;
+}
+
+.booking-popup__total-row,
+.booking-popup__total-bar {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-inline-gap);
+}
+
+/* Обрезка строки не действует на флекс-контейнер — она на его частях. */
+.booking-popup__total-row > span,
+.booking-popup__total-bar > span {
+  display: block;
+  text-box: trim-both cap alphabetic;
+}
+
+.booking-popup__total-row[hidden] {
+  display: none;
+}
+
+.booking-popup__phone {
+  white-space: nowrap;
+}
+
+.booking-popup__footer {
+  position: relative;
+  flex: none;
+  padding-inline: var(--popup-pad);
+}
+
+.booking-popup__button {
+  width: 100%;
+}
+
+.booking-popup__total-bar {
+  display: none;
+}
+
+@media (max-width: 1203px) {
+  .booking-popup {
+    --popup-margin: var(--space-page);
+    --popup-pad: var(--space-30);
+    --popup-gap: var(--space-20);
+    border-radius: 3.8rem; /* в кадрах 768 и 1180 числом, токена нет */
+  }
+
+  .booking-popup::backdrop {
+    -webkit-backdrop-filter: blur(0.405rem);
+    backdrop-filter: blur(0.405rem);
+  }
+
+}
+
+/* Мобильный: на весь экран, колонки столбиком. Над кнопкой — строка Total,
+   пока полный расчёт ещё не показался: на её место он и приезжает. */
+@media (max-width: 743px) {
+  .booking-popup {
+    --popup-pad: var(--space-page);
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    border-radius: 0;
+  }
+
+  .booking-popup__form {
+    gap: 0;
+    padding-block: 0;
+  }
+
+  .booking-popup__header {
+    padding-block: var(--space-page);
+  }
+
+  .popup-close {
+    top: 1.7rem;
+    right: var(--space-page);
+  }
+
+  .booking-popup__body {
+    flex: 1;
+  }
+
+  /* Запас снизу: хвосты букв последней строки. */
+  .booking-popup__viewport {
+    padding-bottom: 4px;
+  }
+
+  .booking-popup__rooms {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, var(--size-room-pill-max)));
+  }
+
+  .booking-popup__columns {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .booking-popup__column--schedule {
+    width: auto;
+  }
+
+  .booking-popup__column--details {
+    flex: none;
+  }
+
+  .booking-popup__footer {
+    padding-block: var(--space-page) max(var(--space-page), env(safe-area-inset-bottom));
+  }
+
+  .booking-popup__total-bar {
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    bottom: 100%;
+    left: 0;
+    padding: var(--space-page) var(--space-page) 0;
+    border-top: 1px solid var(--color-line-dark);
+    background-color: var(--color-background-page);
+  }
+
+  .booking-popup__form--total-bar .booking-popup__total-bar {
+    display: flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .booking-popup__hint,
+  .booking-popup__panel,
+  .booking-popup .checkbox,
+  .calendar-arrow__chevron,
+  .popup-close__icon {
+    transition: none;
+  }
+
+  .counter .counter__indicator {
+    transition: none !important;
   }
 }

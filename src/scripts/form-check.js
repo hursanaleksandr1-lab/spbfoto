@@ -1,4 +1,4 @@
-/* form-check.js — проверка полей заявки (сертификаты: checkout, съёмки: booking).
+/* form-check.js — проверка полей заявки (сертификаты: checkout, съёмки: booking, попап брони).
    Поле, из которого ушли с неверным значением, получает состояние Error
    с сообщением; пока ошибка видна, она снимается, как только значение стало
    верным (решение 8 декабря 2026). Пустое поле, в которое ничего не вводили,
@@ -39,12 +39,14 @@ window.formCheck = (() => {
 
   const messageFor = (input) => {
     const value = input.value.trim();
+    // Необязательное поле (data-optional: комментарий в попапе брони).
+    if ('optional' in input.dataset) return '';
     if (ruleOf(input).check(value)) return '';
     return value === '' ? 'This field is required' : ruleOf(input).wrong;
   };
 
   // Вешает проверку на поля формы; возвращает «всё ли заполнено верно
-  // и стоит ли галочка согласия».
+  // и стоят ли все галочки согласия».
   return (form) => {
     const inputs = [...form.querySelectorAll('.input-field__input')];
     const touched = new Set();
@@ -65,6 +67,7 @@ window.formCheck = (() => {
     // Enter в поле не отправляет форму: отправки пока нет.
     form.addEventListener('submit', (event) => event.preventDefault());
 
-    return () => inputs.every((input) => !messageFor(input)) && form.elements.consent.checked;
+    return () => inputs.every((input) => !messageFor(input))
+      && [...form.querySelectorAll('.checkbox')].every((box) => box.checked);
   };
 })();

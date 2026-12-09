@@ -1,0 +1,300 @@
+/* booking-popup.js — попап брони (Figma: booking-popup).
+   Открывают ссылки #booking; закрывают крестик, Esc и щелчок по фону.
+   Пока зал не выбран, всё, кроме пилюль, неактивно. Занятость дней и часов
+   условная: данных студии нет. Кнопка включается, когда выбраны зал, дата
+   и часы, верны имя, телефон, почта и стоят обе галочки. Отправки нет:
+   нажатие пока ничего не делает. Нужен form-check.js. */
+
+(() => {
+  const popup = document.querySelector('[data-booking-popup]');
+  if (!popup || typeof popup.showModal !== 'function') return;
+
+  const get = (name) => popup.querySelector(`[data-${name}]`);
+  const all = (name) => [...popup.querySelectorAll(`[data-${name}]`)];
+
+  const form = get('booking-popup-form');
+  const body = get('booking-popup-body');
+  const viewport = get('booking-popup-viewport');
+  const locked = all('booking-popup-locked');
+  const dayButtons = all('day');
+  const hourButtons = all('hour');
+  const totalRow = get('total-row');
+  const button = get('booking-popup-button');
+
+  // Цены и вместимость — со страниц залов.
+  const ROOMS = {
+    cyclorama: { seed: 1, price: 40, included: 8 },
+    provence: { seed: 2, price: 50, included: 5 },
+    victorian: { seed: 3, price: 50, included: 6 },
+    library: { seed: 4, price: 50, included: 6 },
+  };
+  const EXTRA_GUEST = 5;
+  const FIRST_HOUR = 9; // часы начала: 9:00 … 21:00
+  const LAST_HOUR = 21;
+  const MAX_GUESTS = 99; // две цифры в счётчике
+
+  const startOfDay = (date) => new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  let today = startOfDay(new Date());
+
+  const state = {
+    room: null,
+    month: new Date(today.getFullYear(), today.getMonth(), 1),
+    date: null,
+    from: null, // первый и последний выбранный час
+    to: null,
+    firstHour: 11, // первый видимый час ленты
+    guests: 1,
+  };
+
+  // ---------- Условная занятость ----------
+
+  const isHourBusy = (date, hour) => {
+    const now = new Date();
+    if (+date === +startOfDay(now) && hour <= now.getHours()) return true;
+    const { seed } = ROOMS[state.room];
+    return (seed * 5 + date.getDate() * 3 + date.getMonth() * 2 + hour * 7) % 6 === 0;
+  };
+
+  const isDayBusy = (date) => {
+    if (date < today) return true;
+    if (!state.room) return false;
+    const { seed } = ROOMS[state.room];
+    if ((seed * 4 + date.getDate() * 5 + date.getMonth()) % 9 === 0) return true;
+    for (let hour = FIRST_HOUR; hour <= LAST_HOUR; hour += 1) {
+      if (!isHourBusy(date, hour)) return false;
+    }
+    return true;
+  };
+
+  const clearHours = () => { state.from = null; state.to = null; };
+
+  // После смены зала выбранное могло оказаться занятым.
+  const dropBusy = () => {
+    if (!state.date) return;
+    if (isDayBusy(state.date)) {
+      state.date = null;
+      clearHours();
+      return;
+    }
+    if (state.from === null) return;
+    for (let hour = state.from; hour <= state.to; hour += 1) {
+      if (isHourBusy(state.date, hour)) {
+        clearHours();
+        return;
+      }
+    }
+  };
+
+  // ---------- Отрисовка ----------
+
+  const monthName = new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric' });
+  const fullDate = new Intl.DateTimeFormat('en', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+
+  const drawCalendar = () => {
+    const year = state.month.getFullYear();
+    const month = state.month.getMonth();
+    get('month').textContent = monthName.format(state.month);
+    get('month-prev').disabled = state.month <= today;
+
+    const offset = (state.month.getDay() + 6) % 7; // неделя с понедельника
+    const length = new Date(year, month + 1, 0).getDate();
+    dayButtons.forEach((node, i) => {
+      const day = i - offset + 1;
+      if (day < 1 || day > length) {
+        node.textContent = '';
+        node.disabled = true;
+        node.removeAttribute('aria-label');
+        node.setAttribute('aria-pressed', 'false');
+        return;
+      }
+      const date = new Date(year, month, day);
+      node.textContent = day;
+      node.disabled = isDayBusy(date);
+      node.setAttribute('aria-label', fullDate.format(date));
+      node.setAttribute('aria-pressed', String(Boolean(state.date) && +date === +state.date));
+    });
+  };
+
+  const drawHours = () => {
+    hourButtons.forEach((node, i) => {
+      const hour = state.firstHour + i;
+      const picked = state.from !== null && hour >= state.from && hour <= state.to;
+      node.textContent = `${hour}:00`;
+      // Без даты часы приглушены; в неактивном попапе (зал не выбран) — нет,
+      // как в кадре no-room.
+      node.disabled = state.room ? (!state.date || isHourBusy(state.date, hour)) : false;
+      node.setAttribute('aria-pressed', String(picked));
+      node.classList.toggle('hour-cell--joined-left', picked && hour > state.from);
+      node.classList.toggle('hour-cell--joined-right', picked && hour < state.to);
+      // Соседи выделения, если его край виден в ленте.
+      node.classList.toggle('hour-cell--after', i > 0 && state.to !== null && hour === state.to + 1);
+      node.classList.toggle('hour-cell--before', i < hourButtons.length - 1 && state.from !== null && hour === state.from - 1);
+    });
+    get('hours-prev').disabled = state.firstHour <= FIRST_HOUR;
+    get('hours-next').disabled = state.firstHour >= LAST_HOUR - hourButtons.length + 1;
+  };
+
+  const drawTotal = () => {
+    const room = ROOMS[state.room];
+    const hours = state.from === null ? 0 : state.to - state.from + 1;
+    const extra = room ? Math.max(0, state.guests - room.included) : 0;
+    const hasSum = Boolean(room) && hours > 0;
+
+    get('guests').textContent = state.guests;
+    get('guests-minus').disabled = state.guests <= 1;
+    get('guests-plus').disabled = state.guests >= MAX_GUESTS;
+    if (room) get('guests-note').textContent = `Up to ${room.included} included, each extra €${EXTRA_GUEST}/hour`;
+
+    form.classList.toggle('booking-popup__form--no-sum', !hasSum);
+    get('extra-row').hidden = !(hasSum && extra);
+    if (hasSum) {
+      const rental = hours * room.price;
+      const guests = extra * EXTRA_GUEST * hours;
+      get('rental-label').textContent = `${hours} ${hours === 1 ? 'hour' : 'hours'} × €${room.price}`;
+      get('rental-amount').textContent = `€${rental}`;
+      get('extra-label').textContent = `Extra guests, ${extra} × €${EXTRA_GUEST}/hour`;
+      get('extra-amount').textContent = `€${guests}`;
+      all('total-amount').forEach((node) => { node.textContent = `€${rental + guests}`; });
+    } else {
+      get('rental-label').textContent = 'Rental';
+      get('rental-amount').textContent = '—';
+      all('total-amount').forEach((node) => { node.textContent = '—'; });
+    }
+  };
+
+  const isFilled = window.formCheck(form);
+
+  const updateButton = () => {
+    button.disabled = !(state.room && state.date && state.from !== null && isFilled());
+  };
+
+  // Линии среза и строка Total над кнопкой (только на мобильном).
+  const mobile = window.matchMedia('(max-width: 743px)');
+  const updateCuts = () => {
+    if (!popup.open) return;
+    const rest = viewport.scrollHeight - viewport.clientHeight - viewport.scrollTop;
+    const hasBar = mobile.matches
+      && totalRow.getBoundingClientRect().bottom > viewport.getBoundingClientRect().bottom + 1;
+    body.classList.toggle('booking-popup__body--cut-top', viewport.scrollTop > 0);
+    // Со строкой Total линию несёт она сама.
+    body.classList.toggle('booking-popup__body--cut-bottom', rest > 1 && !hasBar);
+    form.classList.toggle('booking-popup__form--total-bar', hasBar);
+  };
+
+  const draw = () => {
+    form.classList.toggle('booking-popup__form--inactive', !state.room);
+    locked.forEach((node) => { node.inert = !state.room; });
+    drawCalendar();
+    drawHours();
+    drawTotal();
+    updateButton();
+    updateCuts();
+  };
+
+  // ---------- Действия ----------
+
+  const pickRoom = () => {
+    const checked = form.querySelector('input[name="room"]:checked');
+    const value = checked ? checked.value : null;
+    if (value === state.room) return;
+    state.room = value;
+    dropBusy();
+    draw();
+  };
+
+  form.addEventListener('change', () => { pickRoom(); updateButton(); });
+  form.addEventListener('input', updateButton);
+
+  const shiftMonth = (step) => {
+    state.month = new Date(state.month.getFullYear(), state.month.getMonth() + step, 1);
+    drawCalendar();
+  };
+  get('month-prev').addEventListener('click', () => shiftMonth(-1));
+  get('month-next').addEventListener('click', () => shiftMonth(1));
+
+  dayButtons.forEach((node) => node.addEventListener('click', () => {
+    const date = new Date(state.month.getFullYear(), state.month.getMonth(), Number(node.textContent));
+    if (state.date && +date === +state.date) return;
+    state.date = date;
+    dropBusy();
+    draw();
+  }));
+
+  const shiftHours = (step) => {
+    state.firstHour += step;
+    drawHours();
+  };
+  get('hours-prev').addEventListener('click', () => shiftHours(-1));
+  get('hours-next').addEventListener('click', () => shiftHours(1));
+
+  // Соседний час продлевает выбор, крайний выбранный снимается,
+  // любой другой начинает выбор заново.
+  const pickHour = (hour) => {
+    const { from, to } = state;
+    if (from !== null && hour === from - 1) state.from = hour;
+    else if (from !== null && hour === to + 1) state.to = hour;
+    else if (from !== null && from === to && hour === from) clearHours();
+    else if (from !== null && from !== to && hour === from) state.from = from + 1;
+    else if (from !== null && from !== to && hour === to) state.to = to - 1;
+    else { state.from = hour; state.to = hour; }
+    draw();
+  };
+  hourButtons.forEach((node, i) => node.addEventListener('click', () => pickHour(state.firstHour + i)));
+
+  const setGuests = (step) => {
+    state.guests = Math.min(MAX_GUESTS, Math.max(1, state.guests + step));
+    drawTotal();
+    updateCuts();
+  };
+  get('guests-minus').addEventListener('click', () => setGuests(-1));
+  get('guests-plus').addEventListener('click', () => setGuests(1));
+
+  // ---------- Открытие и закрытие ----------
+
+  const open = () => {
+    if (popup.open) return;
+    // Страница под попапом не прокручивается и не дёргается на ширину полосы.
+    const bar = window.innerWidth - document.documentElement.clientWidth;
+    document.documentElement.classList.add('popup-open');
+    document.body.style.paddingRight = bar > 0 ? `${bar}px` : '';
+    today = startOfDay(new Date());
+    if (state.month < new Date(today.getFullYear(), today.getMonth(), 1)) {
+      state.month = new Date(today.getFullYear(), today.getMonth(), 1);
+    }
+    popup.showModal();
+    viewport.scrollTop = 0;
+    pickRoom();
+    draw();
+  };
+
+  popup.addEventListener('close', () => {
+    document.documentElement.classList.remove('popup-open');
+    document.body.style.paddingRight = '';
+  });
+
+  document.querySelectorAll('a[href="#booking"]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      open();
+    });
+  });
+
+  get('booking-popup-close').addEventListener('click', () => popup.close());
+
+  // Щелчок по фону: и нажатие, и отпускание вне карточки, чтобы выделение
+  // текста в поле, уведённое за край, попап не закрывало.
+  let pressedOutside = false;
+  popup.addEventListener('pointerdown', (event) => { pressedOutside = event.target === popup; });
+  popup.addEventListener('click', (event) => {
+    if (event.target === popup && pressedOutside) popup.close();
+  });
+
+  viewport.addEventListener('scroll', updateCuts, { passive: true });
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(updateCuts);
+    observer.observe(viewport);
+    observer.observe(viewport.lastElementChild);
+  }
+
+  draw();
+})();
