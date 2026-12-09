@@ -21,13 +21,29 @@
   let active = 0;
   let frame = 0;
 
+  // Всё, что нужно ленте, замеряется заранее: на прокрутке раскладка не
+  // читается, только scrollY (на старых iPhone замер в каждом кадре дорог).
+  let width = 0;
+  let start = 0;
+  let travel = 0;
+  let overflow = 0;
+  let firstLeft = {};
+
   // Места фото на полотне: offset* не учитывает его сдвиг.
   const measure = () => {
+    firstLeft = {};
     photos.forEach((p) => {
       p.visible = p.el.offsetParent !== null;
       p.left = p.el.offsetLeft;
       p.top = p.el.offsetTop;
+      if (p.visible) firstLeft[p.genre] = Math.min(firstLeft[p.genre] ?? Infinity, p.left);
     });
+    width = section.clientWidth;
+    travel = Math.max(section.offsetHeight - scene.offsetHeight, 0);
+    overflow = Math.max(canvas.offsetWidth - width, 0);
+    // Прокрутка, на которой блок закрепляется.
+    start = section.getBoundingClientRect().top + window.scrollY
+      - (parseFloat(getComputedStyle(scene).top) || 0);
   };
 
   // Жанр, чьё первое фото уже дошло до центра.
@@ -44,24 +60,20 @@
 
   const render = () => {
     frame = 0;
+
+    if (ribbon.matches) {
+      const progress = travel > 0 ? Math.min(Math.max((window.scrollY - start) / travel, 0), 1) : 0;
+      const shift = progress * overflow;
+      canvas.style.transform = `translate3d(${-shift}px, 0, 0)`;
+      // Пока полотно не тронулось, подпись — первого жанра.
+      activate(shift > 0 ? firstLeft : {}, width / 2 + shift);
+      return;
+    }
+
     const edges = {};
     const mark = (p, edge) => {
       if (p.visible) edges[p.genre] = Math.min(edges[p.genre] ?? Infinity, edge);
     };
-
-    if (ribbon.matches) {
-      const travel = section.offsetHeight - scene.offsetHeight;
-      const passed = scene.getBoundingClientRect().top - section.getBoundingClientRect().top;
-      const progress = travel > 0 ? Math.min(Math.max(passed / travel, 0), 1) : 0;
-      const width = section.clientWidth;
-      const shift = progress * Math.max(canvas.offsetWidth - width, 0);
-      canvas.style.transform = `translate3d(${-shift}px, 0, 0)`;
-      photos.forEach((p) => mark(p, p.left - shift));
-      // Пока полотно не тронулось, подпись — первого жанра.
-      activate(shift > 0 ? edges : {}, width / 2);
-      return;
-    }
-
     const origin = canvas.getBoundingClientRect().top;
     photos.forEach((p) => mark(p, origin + p.top));
     activate(edges, window.innerHeight / 2);
@@ -72,13 +84,39 @@
   };
 
   const reset = () => {
-    canvas.style.transform = '';
+    if (!ribbon.matches) canvas.style.transform = '';
     measure();
     queue();
   };
 
+  // Панель Safari при прокрутке меняет только высоту окна: ленту (она в svh)
+  // это не касается, перемерять нечего.
+  let lastWidth = window.innerWidth;
+  const onResize = () => {
+    if (ribbon.matches && window.innerWidth === lastWidth) return;
+    lastWidth = window.innerWidth;
+    reset();
+  };
+
+  // Фото раскодируются до того, как лента доедет до экрана, а не на ходу.
+  if ('IntersectionObserver' in window) {
+    const near = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      near.disconnect();
+      photos.forEach(({ el }) => {
+        if (el.offsetParent === null) return;
+        el.loading = 'eager';
+        el.decode?.().catch(() => {});
+      });
+    }, { rootMargin: '100% 0px' });
+    near.observe(section);
+  }
+
   measure();
   render();
   window.addEventListener('scroll', queue, { passive: true });
-  window.addEventListener('resize', reset);
+  window.addEventListener('resize', onResize);
+  // Сдвиг блока по странице: шрифты, содержимое выше.
+  window.addEventListener('load', reset);
+  if ('ResizeObserver' in window) new ResizeObserver(reset).observe(document.body);
 })();

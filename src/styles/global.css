@@ -356,7 +356,7 @@
     --size-header-notch-width: 5.3rem;
     --size-shoots-session-plate-max: 112.5rem;
     --size-form-width: 53rem;
-    --size-shoots-hero-button-width: 33rem; /* как у сертификатов; до 743 кнопка по тексту */
+    --size-shoots-hero-button-width: 33rem; /* как у сертификатов; до 743 — 200 */
     --size-input-row-height: 1.2rem;
     --space-timeline-text-top: 0.4rem;
     --size-timeline-step-min: 0px;
@@ -380,7 +380,7 @@
     --space-three-card-row-inset: 0px;
     --size-room-cta-corner-border: 15rem;
     --size-room-cta-border-anchor: 3rem;
-    --size-certificate-hero-button: 33rem; /* 1180 и 768 — 330 по кадрам; до 743 кнопка по тексту */
+    --size-certificate-hero-button: 33rem; /* 1180 и 768 — 330 по кадрам; до 743 — 200 */
     --size-rules-inner-max: 108.1rem;
     --size-rules-column: 75rem;
     --space-toc-indent: 2rem;
@@ -486,6 +486,8 @@
     --size-rental-row-min: 26rem;
     --size-timeline-ornament: 1.3rem;
     --size-timeline-star: 1.1rem;
+    --size-shoots-hero-button-width: 20rem; /* вручную: 200 до 743, решение 9 декабря 2026 */
+    --size-certificate-hero-button: 20rem; /* вручную: 200 до 743, решение 9 декабря 2026 */
   }
 }
 /* === /tokens === */

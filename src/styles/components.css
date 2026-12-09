@@ -1243,6 +1243,93 @@
   }
 }
 
+/* Строка «название — цена» у доплат (Figma: timeline-item__head, hasPrice):
+   цена Body L справа, по нижней линии названия. Шаг доплат —
+   size/timeline-addon-min. */
+.timeline-item__head {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-20);
+}
+
+.timeline-item__head .timeline-item__title {
+  flex: 1;
+  min-width: 0;
+}
+
+.timeline-item__price {
+  flex: none;
+}
+
+.timeline-item--add-on:not(:last-child) {
+  min-height: var(--size-timeline-addon-min);
+}
+
+/* ==========================================================================
+   Плашки «заголовок | таймлайн» (Figma: sessions; сертификаты, съёмки).
+   Через space/plate-gap, не шире size/shoots-session-plate-max, скругление
+   radius/card, поля и промежуток колонок space/subblock: заголовок (с подписью
+   через space/title-text) | список TimelineItem, колонки поровну. Пока колонки
+   рядом (от 820), заголовок липкий: space/100 от верха экрана, едет до низа
+   плашки; в одной колонке статичный (аннотации 768 / 360). До 819 — одна
+   колонка не шире size/text-column, промежуток space/group (кадры 768 / 360).
+   Цвета плашек — в стилях страниц.
+   ========================================================================== */
+
+.sessions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-plate-gap);
+  padding-inline: var(--space-page);
+}
+
+.sessions__plate {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-subblock);
+  width: 100%;
+  max-width: var(--size-shoots-session-plate-max);
+  padding: var(--space-subblock);
+  border-radius: var(--radius-card);
+}
+
+.sessions__heading,
+.sessions__items {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* Перенос как в кадрах («What is inside the / certificate»): выравнивание
+   строк H2 (balance) дало бы «What is inside / the certificate». */
+.sessions__title {
+  text-wrap: wrap;
+}
+
+.sessions__heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-title-text);
+}
+
+/* Липкий, пока заголовок стоит слева от списка (от 820; решение 8 декабря
+   2026, отменяет «статичный на 1180» из аннотации). */
+@media (min-width: 820px) {
+  .sessions__heading {
+    position: sticky;
+    top: var(--space-100);
+  }
+}
+
+@media (max-width: 819px) {
+  .sessions__plate {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-group);
+    max-width: var(--size-text-column);
+  }
+}
+
 /* ==========================================================================
    InlineLink — подчёркнутая ссылка со стрелкой-завитком (Figma: InlineLink,
    CurlArrow 36,5 × 12,6, линия 1). Состояний в макете нет.
@@ -2071,5 +2158,108 @@
   .nominal-pill,
   .checkbox {
     transition: none;
+  }
+}
+
+/* ==========================================================================
+   Отзывы (Figma: reviews; главная, съёмки). Лента от левого поля страницы, уходит за правый
+   край; прокрутка нативная с доводкой к полю, мышью перетаскивается
+   (global.js, data-drag-scroll). Полосы прокрутки нет, как в макете.
+   ========================================================================== */
+
+.reviews {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-title);
+}
+
+.reviews__defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.reviews__title {
+  padding-inline: var(--space-page);
+  text-align: center;
+}
+
+.reviews__gallery {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-button);
+  align-self: stretch;
+}
+
+.reviews__viewport {
+  position: relative;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--space-page);
+  scrollbar-width: none;
+}
+
+.reviews__viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.reviews__viewport:focus-visible {
+  outline-offset: -2px;
+}
+
+.reviews__viewport.is-dragging {
+  scroll-snap-type: none;
+  user-select: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .reviews__viewport {
+    cursor: grab;
+  }
+
+  .reviews__viewport.is-dragging {
+    cursor: grabbing;
+  }
+}
+
+.reviews__track {
+  display: flex;
+  gap: var(--space-card-gap);
+  width: max-content;
+  padding-inline: var(--space-page);
+}
+
+.reviews__track > .review-card {
+  min-height: var(--size-shoots-review-card-height);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.reviews__cta {
+  display: flex;
+  justify-content: center;
+  padding-inline: var(--space-page);
+}
+
+.reviews__button {
+  width: round(29rem, 1px);
+}
+
+@media (max-width: 1203px) {
+  .reviews__track > .review-card {
+    min-height: 0;
+  }
+
+  .reviews__button {
+    width: 33rem;
+  }
+}
+
+@media (max-width: 743px) {
+  .reviews__button {
+    width: 100%;
   }
 }

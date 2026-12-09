@@ -4,9 +4,8 @@
 
 /* ==========================================================================
    Шапка (Figma: hero). Раскладка — общая .hero--text в components.css.
-   Кнопка: size/certificate-hero-button (на 1180 / 768 — 330),
-   до 743 по тексту (решение октября 2026: на всю ширину она ложится
-   на завитки орнаментов).
+   Кнопка: size/certificate-hero-button (на 1180 / 768 — 330, до 743 —
+   200, решение 9 декабря 2026).
    ========================================================================== */
 
 .hero__button {
@@ -31,10 +30,6 @@
 @media (max-width: 743px) {
   .hero__break--mobile {
     display: inline;
-  }
-
-  .hero__button {
-    width: auto;
   }
 }
 
@@ -109,32 +104,9 @@
 }
 
 /* ==========================================================================
-   Что внутри и как работает (Figma: sessions). Две плашки через
-   space/plate-gap, не шире size/shoots-session-plate-max, скругление
-   radius/card, поля и промежуток колонок space/subblock: заголовок с подписью
-   (space/title-text) | список TimelineItem, колонки поровну. Пока колонки
-   рядом (от 820), заголовок липкий: space/100 от верха экрана, едет до низа
-   плашки; в одной колонке статичный (аннотации 768 / 360). До 819 — одна
-   колонка не шире size/text-column, промежуток space/group (кадры 768 / 360).
+   Что внутри и как работает (Figma: sessions). Раскладка плашек — общая
+   .sessions в components.css, здесь цвета и перенос подписи.
    ========================================================================== */
-
-.sessions {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-plate-gap);
-  padding-inline: var(--space-page);
-}
-
-.sessions__plate {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-subblock);
-  width: 100%;
-  max-width: var(--size-shoots-session-plate-max);
-  padding: var(--space-subblock);
-  border-radius: var(--radius-card);
-}
 
 .sessions__plate--inside {
   background-color: var(--color-background-dark);
@@ -146,45 +118,9 @@
   color: var(--color-text-dark);
 }
 
-.sessions__heading,
-.sessions__items {
-  flex: 1 1 0;
-  min-width: 0;
-}
-
-/* Перенос как в кадрах («What is inside the / certificate»): выравнивание
-   строк H2 (balance) дало бы «What is inside / the certificate». */
-.sessions__title {
-  text-wrap: wrap;
-}
-
-.sessions__heading {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-title-text);
-}
-
-/* Липкий, пока заголовок стоит слева от списка (от 820; решение 8 декабря
-   2026, отменяет «статичный на 1180» из аннотации). */
-@media (min-width: 820px) {
-  .sessions__heading {
-    position: sticky;
-    top: var(--space-100);
-  }
-}
-
 @media (max-width: 1203px) {
   .sessions__break {
     display: none;
-  }
-}
-
-@media (max-width: 819px) {
-  .sessions__plate {
-    flex-direction: column;
-    align-items: stretch;
-    gap: var(--space-group);
-    max-width: var(--size-text-column);
   }
 }
 

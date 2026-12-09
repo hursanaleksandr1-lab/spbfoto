@@ -6,7 +6,7 @@
    Шапка (Figma: hero). Раскладка — общая .hero--text в components.css.
    Плашка бордовая, поэтому орнаменты не на её нижнем крае, а в space/page
    от него, как от боков. Кнопка: size/shoots-hero-button-width,
-   до 743 по тексту (на всю ширину она ложится на завитки орнаментов).
+   до 743 — 200 (решение 9 декабря 2026).
    ========================================================================== */
 
 .hero {
@@ -29,10 +29,6 @@
 @media (max-width: 743px) {
   .hero__break--mobile {
     display: inline;
-  }
-
-  .hero__button {
-    width: auto;
   }
 }
 
@@ -68,6 +64,21 @@
 
 .genre-caption > * {
   white-space: nowrap;
+}
+
+/* Браузеры без text-box (Safari до 18.2, старые iPhone): строки выше на пустоту
+   над и под буквами, подпись не влезала в свою высоту и прижимала цену к фото.
+   Та же обрезка отрицательными полями; доли em — из метрик Lora и Source Sans 3
+   при высоте строки 0,95 и 1,1. */
+@supports not (text-box: trim-both cap alphabetic) {
+  .genre-caption__title {
+    margin-block: -0.141em -0.109em;
+  }
+
+  .genre-caption__text,
+  .genre-caption__price {
+    margin-block: -0.202em -0.238em;
+  }
 }
 
 .genres__photo {
@@ -153,7 +164,6 @@
     position: relative;
     width: calc(var(--canvas-width) * var(--unit));
     height: calc(var(--canvas-height) * var(--unit));
-    will-change: transform;
   }
 
   .genres__photo {
@@ -161,6 +171,9 @@
     top: calc(var(--ty) * var(--unit));
     width: calc(var(--tw) * var(--unit));
     height: calc(var(--th) * var(--unit));
+    /* Слой у каждого фото, а не у всего полотна: полотно шире предела слоя
+       старых iPhone, и Safari дорисовывал его кусками на ходу. */
+    will-change: transform;
   }
 
   .genres__photo--flow {
@@ -186,5 +199,94 @@
 @media (prefers-reduced-motion: reduce) {
   .genre-caption {
     transition: none;
+  }
+}
+
+/* ==========================================================================
+   Что входит и путь до фото (Figma: sessions). Раскладка плашек — общая
+   .sessions в components.css. Светлая плашка — сетка: слева заголовок,
+   справа список, «You can add» (сдвиг space/timeline-text-indent) и доплаты.
+   Заголовок стоит в строке списка, поэтому липкий ход кончается у низа
+   последнего пункта, до «You can add» (решение 9 декабря 2026).
+   В бордовой — до низа плашки.
+   ========================================================================== */
+
+.sessions__plate--includes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--space-subblock);
+  background-color: var(--color-accent-light);
+  color: var(--color-text-dark);
+}
+
+.sessions__plate--includes .sessions__heading {
+  position: static;
+  align-self: stretch;
+  grid-row: 1;
+}
+
+.sessions__plate--includes > :not(.sessions__heading) {
+  grid-column: 2;
+}
+
+.sessions__subhead {
+  padding-top: var(--space-group);
+  padding-left: var(--space-timeline-text-indent);
+}
+
+.sessions__add-ons {
+  padding-top: var(--space-text);
+}
+
+.sessions__plate--steps {
+  background-color: var(--color-background-dark);
+  color: var(--color-text-light);
+}
+
+@media (max-width: 1203px) {
+  .sessions__add-ons {
+    padding-top: var(--space-title-text);
+  }
+}
+
+/* Липнет сам заголовок внутри растянутой ячейки: прилипни ячейка, Chrome
+   ограничил бы ход всей плашкой, а не строками сетки. */
+@media (min-width: 820px) {
+  .sessions__plate--includes .sessions__title {
+    position: sticky;
+    top: var(--space-100);
+  }
+}
+
+/* Кадр 1180: «From request / to photographs». */
+@media (min-width: 820px) and (max-width: 1203px) {
+  .sessions__title {
+    text-wrap: balance;
+  }
+}
+
+@media (max-width: 819px) {
+  .sessions__plate--includes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sessions__plate--includes .sessions__heading {
+    grid-row: auto;
+    padding-bottom: var(--space-group);
+  }
+
+  .sessions__plate--includes > :not(.sessions__heading) {
+    grid-column: 1;
+  }
+}
+
+/* ==========================================================================
+   Отзывы (Figma: reviews). Лента — общая .reviews в components.css, здесь
+   перенос заголовка: с 1204 одна строка, до 1203 две (кадры 1180 / 768 / 360).
+   ========================================================================== */
+
+@media (min-width: 1204px) {
+  .reviews__break {
+    display: none;
   }
 }
