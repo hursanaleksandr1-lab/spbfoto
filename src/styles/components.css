@@ -257,6 +257,7 @@
     width: max-content;
     height: auto;
     margin-inline: auto;
+    will-change: transform; /* свой слой: уезжает ровно над слоями фото */
     display: grid;
     grid-template-columns: 1fr auto;
     grid-template-areas: "logo toggle";
@@ -2059,7 +2060,15 @@
 
 .input-field--light {
   --input-line: var(--color-line-light);
+  --input-placeholder: var(--color-text-light-60);
   color: var(--color-text-light);
+}
+
+/* Тёмный тип — на светлой подложке. */
+.input-field--dark {
+  --input-line: var(--color-line-dark);
+  --input-placeholder: var(--color-text-dark-60);
+  color: var(--color-text-dark);
 }
 
 .input-field--error {
@@ -2091,7 +2100,7 @@
 }
 
 .input-field__input::placeholder {
-  color: var(--color-text-light-60);
+  color: var(--input-placeholder);
   opacity: 1;
 }
 
@@ -2135,6 +2144,16 @@
 
 .checkbox--light:checked {
   background-color: var(--color-accent-light);
+  box-shadow: none;
+}
+
+.checkbox--dark {
+  --checkbox-mark: var(--color-accent-light);
+  box-shadow: inset 0 0 0 1px var(--color-line-dark);
+}
+
+.checkbox--dark:checked {
+  background-color: var(--color-accent-dark);
   box-shadow: none;
 }
 
@@ -2260,6 +2279,209 @@
 
 @media (max-width: 743px) {
   .reviews__button {
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
+   Плашка с формой (Figma: checkout на сертификатах, booking на съёмках).
+   CutPlate в полях страницы: вырезы size/cert-corner, пунктир
+   size/cert-corner-border с отступом space/plate-border, поля
+   space/cta-plate-y / -x. Колонка по центру через space/group: шапка (не шире
+   size/text-column, заголовок → подпись space/title-text), звезда (только
+   с 1204), форма (не шире size/form-width, части через space/button).
+   Поля и согласие через space/text, галочка → подпись space/inline-gap,
+   галочка по центру подписи и при двух строках (решение 8 декабря 2026).
+   Цвета — в стилях страниц.
+   ========================================================================== */
+
+.checkout,
+.booking {
+  padding-inline: var(--space-page);
+}
+
+.checkout__plate,
+.booking__plate {
+  --cut-corner-radius: calc(var(--size-cert-corner) / 2);
+  --cut-border-radius: calc(var(--size-cert-corner-border) / 2);
+  --cut-border-inset: var(--space-plate-border);
+
+  /* Сверх 1920 плашка не растёт (tokens.md, «Резиновая вёрстка»). */
+  max-width: calc(192rem - 2 * var(--space-page));
+  margin-inline: auto;
+  padding: var(--space-cta-plate-y) var(--space-cta-plate-x);
+}
+
+.checkout__row,
+.booking__row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-group);
+  padding-inline: var(--space-cta-inner-x);
+}
+
+.checkout__head,
+.booking__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-title-text);
+  width: 100%;
+  max-width: var(--size-text-column);
+  text-align: center;
+}
+
+.checkout__form,
+.booking__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-button);
+  width: 100%;
+  max-width: var(--size-form-width);
+}
+
+.checkout__fields,
+.booking__fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-text);
+}
+
+.checkout__consent,
+.booking__consent {
+  display: flex;
+  align-items: center;
+  gap: var(--space-inline-gap);
+  cursor: pointer;
+}
+
+@media (max-width: 1203px) {
+  .checkout__star,
+  .booking__star {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Сертификат (Figma: certificate; главная в плашке, съёмки на бордовой
+   полосе). Текст и видео — группа по центру с зазором space/subblock; при
+   сужении сжимается видео, текст своей ширины. На 768 и 360 колонка
+   рассыпается: текст, видео, подпись с кнопкой. Кадров между 1180 и 768 нет;
+   столбиком с 1147 (брейкпоинт колонок rental), иначе видео в ряду
+   сжималось до 120.
+   ========================================================================== */
+
+.certificate__row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-subblock);
+}
+
+.certificate__text-column {
+  display: flex;
+  flex: 0 1 var(--size-text-column);
+  justify-content: center;
+  min-width: 0;
+}
+
+.certificate__info,
+.certificate__details,
+.certificate__heading,
+.certificate__cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.certificate__info {
+  width: 100%;
+  gap: var(--space-group);
+}
+
+.certificate__details {
+  width: 100%;
+  gap: var(--space-text);
+}
+
+.certificate__heading {
+  width: 100%;
+  gap: var(--space-title-text);
+}
+
+.certificate__title {
+  width: 100%;
+}
+
+.certificate__text {
+  width: 100%;
+  max-width: var(--size-cert-text);
+}
+
+.certificate__cta {
+  gap: var(--space-tight);
+}
+
+.certificate__button {
+  width: round(38.6rem, 1px);
+}
+
+/* Видео сжимается первым: большая доля сжатия. */
+.certificate__video {
+  flex: 0 1000 var(--size-video-max);
+  min-width: 0;
+  aspect-ratio: 1;
+}
+
+.certificate__video-media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Видео с прозрачным фоном (HEVC с альфой для Safari, VP9 с альфой для
+     остальных): под конвертом сама плашка, совпадать фону не с чем, поэтому
+     растушёвка краёв больше не нужна (6 декабря 2026). */
+}
+
+@media (max-width: 1203px) {
+  .certificate__star {
+    display: none;
+  }
+
+  .certificate__button {
+    width: 33rem;
+  }
+}
+
+@media (max-width: 1147px) {
+  .certificate__row {
+    flex-direction: column;
+  }
+
+  .certificate__text-column,
+  .certificate__info {
+    display: contents;
+  }
+
+  .certificate__details {
+    max-width: var(--size-text-column);
+  }
+
+  .certificate__video {
+    flex: none;
+    order: 1;
+    width: 100%;
+    max-width: var(--size-video-max);
+  }
+
+  .certificate__cta {
+    order: 2;
+    width: 100%;
+  }
+}
+
+@media (max-width: 743px) {
+  .certificate__button {
     width: 100%;
   }
 }

@@ -7,10 +7,11 @@
   <link rel="preload" href="../fonts/lora-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/source-sans-3-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../styles/global.css?v=2026-12-09b">
-  <link rel="stylesheet" href="../styles/components.css?v=2026-12-09c">
-  <link rel="stylesheet" href="../styles/page-photoshoots.css?v=2026-12-09l">
-  <script src="../scripts/global.js?v=2026-12-09a" defer></script>
-  <script src="../scripts/page-photoshoots.js?v=2026-12-09e" defer></script>
+  <link rel="stylesheet" href="../styles/components.css?v=2026-12-09e">
+  <link rel="stylesheet" href="../styles/page-photoshoots.css?v=2026-12-09o">
+  <script src="../scripts/global.js?v=2026-12-09c" defer></script>
+  <script src="../scripts/form-check.js?v=2026-12-09a" defer></script>
+  <script src="../scripts/page-photoshoots.js?v=2026-12-09g" defer></script>
 </head>
 <body>
   <header class="header" data-header>
@@ -80,6 +81,9 @@
       </svg>
     </section>
 
+    <!-- До 1147 лента жанров и следующий блок закрепляются вместе. -->
+    <div class="genres-stage">
+    <div class="genres-stage__pin" data-genres-pin data-header-avoid-pin>
     <!-- Жанры съёмок (Figma: genres, GenreCaption). Одна разметка на два вида.
          С 1148 — полотно 1920 × 5105, уменьшается с шириной; подпись липнет
          к центру экрана и отпускается на Kids. Параллакса нет, фото раздвинуты,
@@ -89,7 +93,7 @@
          Координаты фото — из кадров (часть --x / --y раздвинута): --x… 1920, --t… 768, --m… 360.
          Движение и смена подписей — scripts/page-photoshoots.js. -->
     <section class="genres" aria-label="What we shoot" data-genres>
-      <div class="genres__scene" data-genres-scene>
+      <div class="genres__scene">
         <div class="genres__captions-track">
           <div class="genres__captions" data-header-avoid>
             <div class="genre-caption is-active" data-genres-caption="portrait">
@@ -311,6 +315,8 @@
         </ol>
       </div>
     </section>
+    </div>
+    </div>
 
     <!-- Отзывы (Figma: reviews, ReviewCard). Лента, как на главной. -->
     <section class="reviews" id="reviews" aria-labelledby="reviews-title">
@@ -408,6 +414,79 @@
         </div>
       </div>
     </section>
+
+    <!-- Бордовая полоса до подвала (Figma: photoshoots__offers): заявка
+         на съёмку (booking) и сертификат (certificate, как на главной,
+         но без плашки). Проверка полей — scripts/form-check.js. -->
+    <div class="photoshoots__offers">
+      <section class="booking" id="request" aria-labelledby="booking-title">
+        <div class="booking__plate cut-plate">
+          <svg class="cut-plate__border" aria-hidden="true" data-cut-border><path /></svg>
+          <div class="booking__row">
+            <div class="booking__head">
+              <h2 class="booking__title text-h2" id="booking-title">Book a session</h2>
+              <p class="booking__subtitle text-body-l">We will call within the hour and find a time with the&nbsp;photographer</p>
+            </div>
+            <svg class="booking__star decorative-star" viewBox="0 0 17 30" aria-hidden="true"><path d="M8.5 0L9.07541 4.96807C9.60647 9.55323 12.6896 13.4453 17 15C12.6896 16.5547 9.60647 20.4468 9.07541 25.0319L8.5 30L7.92459 25.0319C7.39352 20.4468 4.31041 16.5547 0 15C4.31041 13.4453 7.39352 9.55323 7.92459 4.96807L8.5 0Z" /></svg>
+            <form class="booking__form" novalidate data-booking>
+              <div class="booking__fields">
+                <div class="input-field input-field--dark">
+                  <label class="input-field__field">
+                    <input class="input-field__input text-body-s" type="text" name="name" placeholder="Name" autocomplete="name" aria-describedby="booking-name-error" aria-label="Name">
+                  </label>
+                  <p class="input-field__error text-body-s" id="booking-name-error" hidden></p>
+                </div>
+                <div class="input-field input-field--dark">
+                  <label class="input-field__field">
+                    <input class="input-field__input text-body-s" type="tel" name="phone" placeholder="Phone" autocomplete="tel" aria-describedby="booking-phone-error" aria-label="Phone">
+                  </label>
+                  <p class="input-field__error text-body-s" id="booking-phone-error" hidden></p>
+                </div>
+                <label class="booking__consent">
+                  <input class="checkbox checkbox--dark" type="checkbox" name="consent">
+                  <span class="booking__consent-text text-body-s">I agree to the processing of my personal&nbsp;data</span>
+                </label>
+              </div>
+              <button class="booking__button button button--dark text-label-button" type="button" disabled data-booking-button>
+                Leave a request
+                <svg class="button__border" aria-hidden="true"><rect class="button__fill" /><rect class="button__dash" /></svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="certificate" id="certificate" aria-labelledby="certificate-title">
+          <div class="certificate__row">
+            <div class="certificate__text-column">
+              <div class="certificate__info">
+                <div class="certificate__details">
+                  <div class="certificate__heading">
+                    <h2 class="certificate__title text-h2" id="certificate-title">A photo session you can give as a gift</h2>
+                    <p class="certificate__text text-body-l">Thirty photographs to keep.<br class="certificate__break"> Session can be booked any day within three months.</p>
+                  </div>
+                  <p class="certificate__price text-body-l">from €179</p>
+                  <p class="certificate__note text-body-l">4 photoshoots to choose from</p>
+                </div>
+                <svg class="certificate__star decorative-star decorative-star--light" viewBox="0 0 17 30" aria-hidden="true"><path d="M8.5 0L9.07541 4.96807C9.60647 9.55323 12.6896 13.4453 17 15C12.6896 16.5547 9.60647 20.4468 9.07541 25.0319L8.5 30L7.92459 25.0319C7.39352 20.4468 4.31041 16.5547 0 15C4.31041 13.4453 7.39352 9.55323 7.92459 4.96807L8.5 0Z" /></svg>
+                <div class="certificate__cta">
+                  <p class="certificate__cta-note text-body-s">Sent to your email right after payment</p>
+                  <a class="certificate__button button button--light text-label-button" href="certificates.html">
+                    Choose a gift
+                    <svg class="button__border" aria-hidden="true"><rect class="button__fill" /><rect class="button__dash" /></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="certificate__video">
+              <video class="certificate__video-media" width="720" height="720" muted playsinline preload="none" disablepictureinpicture poster="../images/certificate/envelope-opening-start.webp?v=2026-12-08m" aria-label="An envelope opens to show a Love Story gift certificate" data-play-once data-play-once-end="../images/certificate/envelope-opening-end.webp?v=2026-12-08m">
+                <source src="../images/certificate/envelope-opening.mov?v=2026-12-08m" type='video/quicktime; codecs="hvc1"'>
+                <source src="../images/certificate/envelope-opening.webm?v=2026-12-08m" type="video/webm">
+              </video>
+            </div>
+          </div>
+      </section>
+    </div>
   </main>
 
   <footer class="footer">

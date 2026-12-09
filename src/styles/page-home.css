@@ -600,11 +600,8 @@
 /* ==========================================================================
    Сертификат (Figma: certificate). Плашка CutPlate в полях страницы: уголки
    size/cert-corner, пунктир size/cert-corner-border с отступом
-   space/plate-border (концентричны). Текст и видео — группа по центру с
-   зазором space/subblock; при сужении сжимается видео, текст своей ширины.
-   На 768 и 360 колонка рассыпается: текст, видео, подпись с кнопкой. Кадров
-   между 1180 и 768 нет; столбиком с 1147 (брейкпоинт колонок rental), иначе
-   видео в ряду сжималось до 120.
+   space/plate-border (концентричны). Содержимое — общее .certificate
+   в components.css (и на съёмках, там без плашки).
    ========================================================================== */
 
 .certificate {
@@ -623,123 +620,10 @@
   text-align: center;
 }
 
-.certificate__row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-subblock);
-}
-
-.certificate__text-column {
-  display: flex;
-  flex: 0 1 var(--size-text-column);
-  justify-content: center;
-  min-width: 0;
-}
-
-.certificate__info,
-.certificate__details,
-.certificate__heading,
-.certificate__cta {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.certificate__info {
-  width: 100%;
-  gap: var(--space-group);
-}
-
-.certificate__details {
-  width: 100%;
-  gap: var(--space-text);
-}
-
-.certificate__heading {
-  width: 100%;
-  gap: var(--space-title-text);
-}
-
-.certificate__title {
-  width: 100%;
-}
-
-.certificate__text {
-  width: 100%;
-  max-width: var(--size-cert-text);
-}
-
-.certificate__cta {
-  gap: var(--space-tight);
-}
-
-.certificate__button {
-  width: round(38.6rem, 1px);
-}
-
-/* Видео сжимается первым: большая доля сжатия. */
-.certificate__video {
-  flex: 0 1000 var(--size-video-max);
-  min-width: 0;
-  aspect-ratio: 1;
-}
-
-.certificate__video-media {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  /* Видео с прозрачным фоном (HEVC с альфой для Safari, VP9 с альфой для
-     остальных): под конвертом сама плашка, совпадать фону не с чем, поэтому
-     растушёвка краёв больше не нужна (6 декабря 2026). */
-}
-
-@media (max-width: 1203px) {
-  .certificate__star {
-    display: none;
-  }
-
-  .certificate__button {
-    width: 33rem;
-  }
-}
-
-@media (max-width: 1147px) {
-  .certificate__row {
-    flex-direction: column;
-  }
-
-  .certificate__text-column,
-  .certificate__info {
-    display: contents;
-  }
-
-  .certificate__details {
-    max-width: var(--size-text-column);
-  }
-
-  .certificate__video {
-    flex: none;
-    order: 1;
-    width: 100%;
-    max-width: var(--size-video-max);
-  }
-
-  .certificate__cta {
-    order: 2;
-    width: 100%;
-  }
-}
-
 @media (max-width: 743px) {
   .certificate__details,
   .certificate__cta {
     padding-inline: var(--space-card-gap);
-  }
-
-  .certificate__button {
-    width: 100%;
   }
 }
 

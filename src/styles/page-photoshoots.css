@@ -42,6 +42,12 @@
   position: relative;
 }
 
+/* Жанры и следующий блок (sessions). С 1148 обёртки нет в раскладке. */
+.genres-stage,
+.genres-stage__pin {
+  display: contents;
+}
+
 .genres__captions {
   display: grid;
   justify-items: center;
@@ -130,7 +136,9 @@
 
 /* ---------- лента: 1147 и уже ---------- */
 @media (max-width: 1147px) {
-  .genres {
+  /* Лента и следующий блок закрепляются вместе: он всё время стоит под фото
+     через space/block, а не остаётся далеко внизу (решение 9 декабря 2026). */
+  .genres-stage {
     /* Полотно из кадра: ширина с полями, высота двух рядов, высота подписи. */
     --canvas-width: 2905;
     --canvas-height: 789;
@@ -140,13 +148,25 @@
     /* Низкий экран: полотно уменьшается, чтобы блок был виден целиком. */
     --unit: clamp(0.4px, calc((100svh - var(--pin-top) - var(--caption-height) - var(--space-title-text) - var(--space-15)) / var(--canvas-height)), 1px);
 
-    /* Высота блока и путь полотна: пиксель прокрутки — пиксель сдвига. */
-    height: calc(var(--caption-height) + var(--space-title-text) + var(--canvas-height) * var(--unit) + max(0px, var(--canvas-width) * var(--unit) - 100vw));
+    display: block;
+  }
+
+  /* Путь полотна: пиксель прокрутки — пиксель сдвига. */
+  .genres-stage::after {
+    content: "";
+    display: block;
+    height: max(0px, var(--canvas-width) * var(--unit) - 100vw);
+  }
+
+  .genres-stage__pin {
+    position: sticky;
+    top: var(--pin-top);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-block);
   }
 
   .genres__scene {
-    position: sticky;
-    top: var(--pin-top);
     display: flex;
     flex-direction: column;
     gap: var(--space-title-text);
@@ -182,7 +202,7 @@
 }
 
 @media (max-width: 743px) {
-  .genres {
+  .genres-stage {
     --canvas-width: 1848;
     --canvas-height: 499;
     --caption-height: 7rem;
@@ -287,6 +307,49 @@
 
 @media (min-width: 1204px) {
   .reviews__break {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Заявка и сертификат на бордовой полосе (Figma: photoshoots__offers).
+   Полоса начинается посередине промежутка над плашкой заявки и идёт до
+   подвала вплотную; между блоками и до подвала space/block. Заявка — общая
+   плашка с формой, сертификат — общий .certificate, без плашки
+   (components.css).
+   ========================================================================== */
+
+.photoshoots__offers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-block);
+  margin-block: calc(var(--space-block) / -2) calc(-1 * var(--space-block));
+  padding-block: calc(var(--space-block) / 2) var(--space-block);
+  background-color: var(--color-background-dark);
+}
+
+.booking__plate {
+  --cut-plate-fill: var(--color-accent-light);
+  --cut-plate-line: var(--color-line-dark);
+  color: var(--color-text-dark);
+}
+
+.booking__consent-text {
+  color: var(--color-text-dark-60);
+}
+
+.certificate {
+  padding-inline: var(--space-cta-plate-x);
+  color: var(--color-text-light);
+  text-align: center;
+}
+
+.certificate__cta {
+  padding-inline: var(--space-cta-inner-x);
+}
+
+@media (min-width: 1204px) {
+  .certificate__break {
     display: none;
   }
 }

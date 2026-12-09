@@ -8,7 +8,8 @@
 (() => {
   const section = document.querySelector('[data-genres]');
   if (!section) return;
-  const scene = section.querySelector('[data-genres-scene]');
+  const pin = section.closest('[data-genres-pin]');
+  const stage = pin.parentElement;
   const canvas = section.querySelector('[data-genres-canvas]');
   const captions = [...section.querySelectorAll('[data-genres-caption]')];
 
@@ -39,11 +40,11 @@
       if (p.visible) firstLeft[p.genre] = Math.min(firstLeft[p.genre] ?? Infinity, p.left);
     });
     width = section.clientWidth;
-    travel = Math.max(section.offsetHeight - scene.offsetHeight, 0);
+    travel = Math.max(stage.offsetHeight - pin.offsetHeight, 0);
     overflow = Math.max(canvas.offsetWidth - width, 0);
     // Прокрутка, на которой блок закрепляется.
-    start = section.getBoundingClientRect().top + window.scrollY
-      - (parseFloat(getComputedStyle(scene).top) || 0);
+    start = stage.getBoundingClientRect().top + window.scrollY
+      - (parseFloat(getComputedStyle(pin).top) || 0);
   };
 
   // Жанр, чьё первое фото уже дошло до центра.
@@ -119,4 +120,22 @@
   // Сдвиг блока по странице: шрифты, содержимое выше.
   window.addEventListener('load', reset);
   if ('ResizeObserver' in window) new ResizeObserver(reset).observe(document.body);
+})();
+
+// ---------- Заявка ----------
+// Кнопка включается, когда заполнены имя и телефон и стоит галочка согласия;
+// нажатие пока ничего не делает (решение 9 декабря 2026, как у заказа
+// сертификата). Проверка полей — form-check.js.
+(() => {
+  const form = document.querySelector('[data-booking]');
+  if (!form) return;
+  const button = form.querySelector('[data-booking-button]');
+  const isReady = window.formCheck(form);
+  const update = () => { button.disabled = !isReady(); };
+
+  form.addEventListener('input', update);
+  form.addEventListener('change', update);
+
+  // Браузер может вернуть поля при «Назад» — учесть их сразу.
+  update();
 })();

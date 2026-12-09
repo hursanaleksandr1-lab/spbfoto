@@ -112,11 +112,34 @@ document.addEventListener('touchstart', () => {}, { passive: true });
   // Закреплённое содержимое, которое капсула не должна накрывать: пока оно
   // под ней, капсула не показывается (data-header-avoid; подпись жанров
   // на странице съёмок, решение 9 декабря 2026).
+  // Границы по прокрутке считаются заранее, без замеров на ходу: замер липкой
+  // подписи в каждом кадре дёргал шапку на iPhone (9 декабря 2026). Подпись —
+  // верх липкого блока; её путь — путь этого блока по родителю.
   const avoid = [...document.querySelectorAll('[data-header-avoid]')];
-  const isCovering = () => mobile.matches && avoid.some((node) => {
-    const { top, bottom } = node.getBoundingClientRect();
-    return bottom > 0 && top < header.offsetTop + header.offsetHeight;
-  });
+  let avoidZones = [];
+  const measureAvoid = () => {
+    if (isOpen()) return;
+    avoidZones = [];
+    if (!mobile.matches) return;
+    const headerBottom = header.offsetTop + header.offsetHeight;
+    avoid.forEach((node) => {
+      const pin = node.closest('[data-header-avoid-pin]') || node;
+      const top = pin.parentElement.getBoundingClientRect().top + window.scrollY;
+      const travel = pin.parentElement.offsetHeight - pin.offsetHeight;
+      avoidZones.push({
+        from: top - headerBottom,
+        // Запас в высоту шапки: снизу она успевает уйти до встречи с подписью.
+        to: top + travel + node.offsetHeight + headerBottom,
+      });
+    });
+  };
+  const isCovering = () => avoidZones.some(({ from, to }) => window.scrollY > from && window.scrollY < to);
+  if (avoid.length) {
+    measureAvoid();
+    window.addEventListener('load', measureAvoid);
+    mobile.addEventListener('change', measureAvoid);
+    if ('ResizeObserver' in window) new ResizeObserver(measureAvoid).observe(document.body);
+  }
 
   window.addEventListener('scroll', () => {
     const y = window.scrollY;
@@ -835,4 +858,51 @@ document.addEventListener('touchstart', () => {}, { passive: true });
   window.addEventListener('load', snap);
   if (document.fonts) document.fonts.ready.then(snap);
   snap();
+})();
+
+// ---------- Сертификат: анимация один раз ----------
+// Аннотация блока certificate: запуск, когда видео целиком попало в экран,
+// проигрывается один раз и останавливается на последнем кадре. Видео
+// с прозрачным фоном (решение 6 декабря 2026: анимированный WebP на старом
+// iPhone шёл рывками, обычное видео давало фон не в цвет плашки). До запуска —
+// первый кадр (poster); на подлёте видео начинает грузиться. При уменьшенном
+// движении или если браузер не дал запустить (режим энергосбережения на
+// iPhone) — сразу последний кадр.
+(() => {
+  const videos = document.querySelectorAll('video[data-play-once]');
+  if (!videos.length) return;
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const showEnd = (video) => {
+    video.poster = video.dataset.playOnceEnd;
+    video.removeAttribute('autoplay');
+  };
+  if (motion.matches || !('IntersectionObserver' in window)) {
+    videos.forEach(showEnd);
+    return;
+  }
+  const near = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      near.unobserve(entry.target);
+      entry.target.preload = 'auto';
+      entry.target.load();
+    });
+  }, { rootMargin: '100% 0px' });
+  const full = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      // Если видео выше окна, «целиком» — сколько влезает.
+      const need = Math.min(1, window.innerHeight / entry.boundingClientRect.height) - 0.01;
+      if (!entry.isIntersecting || entry.intersectionRatio < need) return;
+      const video = entry.target;
+      full.unobserve(video);
+      near.unobserve(video);
+      video.muted = true;
+      const started = video.play();
+      if (started) started.catch(() => showEnd(video));
+    });
+  }, { threshold: Array.from({ length: 21 }, (_, i) => i / 20).concat(0.99) });
+  videos.forEach((video) => {
+    near.observe(video);
+    full.observe(video);
+  });
 })();

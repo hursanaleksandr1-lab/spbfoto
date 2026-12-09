@@ -209,53 +209,6 @@
   motion.addEventListener('change', queue);
 })();
 
-// ---------- Сертификат: анимация один раз ----------
-// Аннотация блока certificate: запуск, когда видео целиком попало в экран,
-// проигрывается один раз и останавливается на последнем кадре. Видео
-// с прозрачным фоном (решение 6 декабря 2026: анимированный WebP на старом
-// iPhone шёл рывками, обычное видео давало фон не в цвет плашки). До запуска —
-// первый кадр (poster); на подлёте видео начинает грузиться. При уменьшенном
-// движении или если браузер не дал запустить (режим энергосбережения на
-// iPhone) — сразу последний кадр.
-(() => {
-  const videos = document.querySelectorAll('video[data-play-once]');
-  if (!videos.length) return;
-  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const showEnd = (video) => {
-    video.poster = video.dataset.playOnceEnd;
-    video.removeAttribute('autoplay');
-  };
-  if (motion.matches || !('IntersectionObserver' in window)) {
-    videos.forEach(showEnd);
-    return;
-  }
-  const near = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      near.unobserve(entry.target);
-      entry.target.preload = 'auto';
-      entry.target.load();
-    });
-  }, { rootMargin: '100% 0px' });
-  const full = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      // Если видео выше окна, «целиком» — сколько влезает.
-      const need = Math.min(1, window.innerHeight / entry.boundingClientRect.height) - 0.01;
-      if (!entry.isIntersecting || entry.intersectionRatio < need) return;
-      const video = entry.target;
-      full.unobserve(video);
-      near.unobserve(video);
-      video.muted = true;
-      const started = video.play();
-      if (started) started.catch(() => showEnd(video));
-    });
-  }, { threshold: Array.from({ length: 21 }, (_, i) => i / 20).concat(0.99) });
-  videos.forEach((video) => {
-    near.observe(video);
-    full.observe(video);
-  });
-})();
-
 // ---------- Финальный призыв: фото за курсором ----------
 // Курсор вправо — фото влево (вниз — вверх), каждое на свою глубину: крупные
 // ближе и сдвигаются сильнее (решение 7 декабря 2026, «очень мягко и с
