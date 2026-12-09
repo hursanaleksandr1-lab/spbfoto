@@ -109,12 +109,21 @@ document.addEventListener('touchstart', () => {}, { passive: true });
     setState(false);
   });
 
+  // Закреплённое содержимое, которое капсула не должна накрывать: пока оно
+  // под ней, капсула не показывается (data-header-avoid; подпись жанров
+  // на странице съёмок, решение 9 декабря 2026).
+  const avoid = [...document.querySelectorAll('[data-header-avoid]')];
+  const isCovering = () => mobile.matches && avoid.some((node) => {
+    const { top, bottom } = node.getBoundingClientRect();
+    return bottom > 0 && top < header.offsetTop + header.offsetHeight;
+  });
+
   window.addEventListener('scroll', () => {
     const y = window.scrollY;
     if (Math.abs(y - lastY) < 4) return;
     const goingDown = y > lastY;
     const pastHeader = y > header.offsetTop + header.offsetHeight;
-    if (!isOpen()) header.classList.toggle('header--hidden', goingDown && pastHeader);
+    if (!isOpen()) header.classList.toggle('header--hidden', (goingDown && pastHeader) || isCovering());
     lastY = y;
   }, { passive: true });
 

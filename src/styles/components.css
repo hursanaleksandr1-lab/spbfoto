@@ -773,6 +773,16 @@
   text-align: center;
 }
 
+/* Подзаголовок и кнопка (сертификаты, съёмки). */
+.hero--text .hero__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-button);
+  width: 100%;
+  max-width: var(--size-text-column);
+}
+
 .hero--text .hero__ornament {
   position: absolute;
   bottom: 0;

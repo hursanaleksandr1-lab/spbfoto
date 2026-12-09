@@ -1,0 +1,190 @@
+/* page-photoshoots.css — съёмки (Figma: photoshoots-1920 / 1440 / 1180 / 768 /
+   360). Брейкпоинты проекта: 1203 / 743 (tokens.md).
+   С 1204 — кадры 1920 / 1440, 744–1203 — 1180 / 768, до 743 — 360. */
+
+/* ==========================================================================
+   Шапка (Figma: hero). Раскладка — общая .hero--text в components.css.
+   Плашка бордовая, поэтому орнаменты не на её нижнем крае, а в space/page
+   от него, как от боков. Кнопка: size/shoots-hero-button-width,
+   до 743 по тексту (на всю ширину она ложится на завитки орнаментов).
+   ========================================================================== */
+
+.hero {
+  background-color: var(--color-background-dark);
+  color: var(--color-text-light);
+}
+
+.hero--text .hero__ornament {
+  bottom: var(--space-page);
+}
+
+.hero__button {
+  width: var(--size-shoots-hero-button-width);
+}
+
+.hero__break--mobile {
+  display: none;
+}
+
+@media (max-width: 743px) {
+  .hero__break--mobile {
+    display: inline;
+  }
+
+  .hero__button {
+    width: auto;
+  }
+}
+
+/* ==========================================================================
+   Жанры съёмок (Figma: genres, GenreCaption). Два вида:
+   с 1148 — вертикальный поток, до 1147 — полотно с прокруткой вбок
+   (решение 22 октября 2026). Подпись одна, сменяется прозрачностью 0,35 с.
+   ========================================================================== */
+
+.genres {
+  position: relative;
+}
+
+.genres__captions {
+  display: grid;
+  justify-items: center;
+}
+
+.genre-caption {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-text);
+  text-align: center;
+  opacity: 0;
+  transition: opacity 350ms ease;
+}
+
+.genre-caption.is-active {
+  opacity: 1;
+}
+
+.genre-caption > * {
+  white-space: nowrap;
+}
+
+.genres__photo {
+  position: absolute;
+  object-fit: cover;
+  border-radius: var(--radius-photo);
+}
+
+.genres__photo--mid { border-radius: var(--radius-photo-mid); }
+.genres__photo--far { border-radius: var(--radius-photo-far); }
+
+/* ---------- поток: 1148 и шире ---------- */
+@media (min-width: 1148px) {
+  .genres__scene {
+    position: relative;
+    max-width: 1920px;
+    margin-inline: auto;
+  }
+
+  .genres__canvas {
+    position: relative;
+    aspect-ratio: 1920 / 5105;
+  }
+
+  .genres__photo {
+    left: calc(var(--x) / 1920 * 100%);
+    top: calc(var(--y) / 5105 * 100%);
+    width: calc(var(--w) / 1920 * 100%);
+    height: calc(var(--h) / 5105 * 100%);
+  }
+
+  /* Дорожка подписи: от центра первой подписи в кадре (507 + 145 / 2) до 4310 —
+     там, между фото Kids, подпись отпускается и уезжает со страницей. */
+  .genres__captions-track {
+    position: absolute;
+    inset: calc(579.5 / 5105 * 100%) 0 calc((5105 - 4310) / 5105 * 100%);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .genres__captions {
+    position: sticky;
+    top: 50vh;
+    height: 0;
+    align-content: center;
+    align-items: center;
+  }
+}
+
+/* ---------- лента: 1147 и уже ---------- */
+@media (max-width: 1147px) {
+  .genres {
+    /* Полотно из кадра: ширина с полями, высота двух рядов, высота подписи. */
+    --canvas-width: 2905;
+    --canvas-height: 789;
+    --caption-height: 9.2rem;
+    --pin-top: 4rem; /* 40 от верха экрана — аннотация кадров 768 / 360 */
+
+    /* Низкий экран: полотно уменьшается, чтобы блок был виден целиком. */
+    --unit: clamp(0.4px, calc((100svh - var(--pin-top) - var(--caption-height) - var(--space-title-text) - var(--space-15)) / var(--canvas-height)), 1px);
+
+    /* Высота блока и путь полотна: пиксель прокрутки — пиксель сдвига. */
+    height: calc(var(--caption-height) + var(--space-title-text) + var(--canvas-height) * var(--unit) + max(0px, var(--canvas-width) * var(--unit) - 100vw));
+  }
+
+  .genres__scene {
+    position: sticky;
+    top: var(--pin-top);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-title-text);
+  }
+
+  .genres__captions {
+    height: var(--caption-height);
+  }
+
+  .genres__viewport {
+    overflow-x: clip;
+  }
+
+  .genres__canvas {
+    position: relative;
+    width: calc(var(--canvas-width) * var(--unit));
+    height: calc(var(--canvas-height) * var(--unit));
+    will-change: transform;
+  }
+
+  .genres__photo {
+    left: calc(var(--tx) * var(--unit));
+    top: calc(var(--ty) * var(--unit));
+    width: calc(var(--tw) * var(--unit));
+    height: calc(var(--th) * var(--unit));
+  }
+
+  .genres__photo--flow {
+    display: none;
+  }
+}
+
+@media (max-width: 743px) {
+  .genres {
+    --canvas-width: 1848;
+    --canvas-height: 499;
+    --caption-height: 7rem;
+  }
+
+  .genres__photo {
+    left: calc(var(--mx) * var(--unit));
+    top: calc(var(--my) * var(--unit));
+    width: calc(var(--mw) * var(--unit));
+    height: calc(var(--mh) * var(--unit));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .genre-caption {
+    transition: none;
+  }
+}

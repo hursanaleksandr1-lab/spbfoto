@@ -356,7 +356,7 @@
     --size-header-notch-width: 5.3rem;
     --size-shoots-session-plate-max: 112.5rem;
     --size-form-width: 53rem;
-    --size-shoots-hero-button-width: 39.5rem;
+    --size-shoots-hero-button-width: 33rem; /* как у сертификатов; до 743 кнопка по тексту */
     --size-input-row-height: 1.2rem;
     --space-timeline-text-top: 0.4rem;
     --size-timeline-step-min: 0px;

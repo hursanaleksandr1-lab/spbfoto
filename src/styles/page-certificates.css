@@ -4,20 +4,10 @@
 
 /* ==========================================================================
    Шапка (Figma: hero). Раскладка — общая .hero--text в components.css.
-   hero__body — подзаголовок и кнопка, не шире size/text-column, промежуток
-   space/button. Кнопка: size/certificate-hero-button (на 1180 / 768 — 330),
+   Кнопка: size/certificate-hero-button (на 1180 / 768 — 330),
    до 743 по тексту (решение октября 2026: на всю ширину она ложится
    на завитки орнаментов).
    ========================================================================== */
-
-.hero__body {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-button);
-  width: 100%;
-  max-width: var(--size-text-column);
-}
 
 .hero__button {
   width: var(--size-certificate-hero-button);
