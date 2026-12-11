@@ -413,18 +413,32 @@
    не включил стопку (класс is-stacked), блок стоит статично, как в макете.
    ========================================================================== */
 
-.photoshoots {
+/* Обёртка нужна только до 1147 (ниже), на десктопе её нет. */
+.photoshoots-stage {
   --photoshoots-cards: 4;
+  /* Покой после последней смены — в долях шага (решение 11 декабря 2026:
+     вдвое короче, был целый шаг). Читает и scripts/page-home.js. */
+  --photoshoots-rest: 0.5;
+  /* Шаг — три четверти экрана; смен на одну меньше, чем карточек. */
+  --photoshoots-travel: calc((var(--photoshoots-cards) - 1 + var(--photoshoots-rest)) * 75svh);
+  display: contents;
+}
+
+.photoshoots-stage__pin {
+  display: contents;
+}
+
+.photoshoots {
   /* Улетающая карточка поворачивается и растёт — вбок за край не прокручивать. */
   overflow-x: clip;
 }
 
-/* По экрану прокрутки на карточку, как у примера: трек = блок + (N − 1) экранов.
+/* Прокрутка на смену карточек: трек = блок + --photoshoots-travel.
    Распорка, а не padding: липкий элемент держится только в контентной области. */
 .photoshoots.is-stacked::after {
   content: "";
   display: block;
-  height: calc((var(--photoshoots-cards) - 1) * 100svh);
+  height: var(--photoshoots-travel);
 }
 
 .photoshoots__pin {
@@ -440,6 +454,40 @@
   /* По центру малой высоты окна (svh): она не меняется, когда Safari прячет
      или показывает свою панель, — заголовок не прыгает (6 декабря 2026). */
   top: round(calc((100svh - var(--photoshoots-pin-height, 0px)) / 2), 1px);
+}
+
+/* Стопка и следующий блок закрепляются вместе: он стоит под стопкой через
+   space/block и виден, если хватает высоты экрана (решение 11 декабря 2026,
+   как лента на съёмках). Стопка по-прежнему по центру экрана. */
+@media (max-width: 1147px) {
+  .photoshoots-stage {
+    display: block;
+  }
+
+  .photoshoots-stage__pin {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-block);
+  }
+
+  .photoshoots-stage.is-stacked .photoshoots-stage__pin {
+    position: sticky;
+    top: round(calc((100svh - var(--photoshoots-pin-height, 0px)) / 2), 1px);
+  }
+
+  .photoshoots.is-stacked .photoshoots__pin {
+    position: static;
+  }
+
+  .photoshoots.is-stacked::after {
+    content: none;
+  }
+
+  .photoshoots-stage.is-stacked::after {
+    content: "";
+    display: block;
+    height: var(--photoshoots-travel);
+  }
 }
 
 .photoshoots__title {

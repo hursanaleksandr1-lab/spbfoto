@@ -41,3 +41,62 @@
     });
   });
 })();
+
+// ---------- Переходы по странице ----------
+// Кнопка первого экрана (к номиналам) и карточки номиналов (к заказу) ведут
+// плавной прокруткой, а не скачком (решение 11 декабря 2026). Прокрутка своя:
+// штатная в Safari длится 0,2 с при любом пути и читается как скачок.
+// Колесо, палец или клавиша её прерывают. При уменьшенном движении — сразу.
+(() => {
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // Около экрана пути — 0,8 с, длиннее — дольше, но не больше 1,2 с.
+  const MIN = 800;
+  const MAX = 1200;
+  const ease = (p) => (p < 0.5 ? 4 * p ** 3 : 1 - (2 - 2 * p) ** 3 / 2);
+  let frame = 0;
+
+  const stop = () => {
+    cancelAnimationFrame(frame);
+    frame = 0;
+  };
+
+  ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((type) => {
+    window.addEventListener(type, stop, { passive: true });
+  });
+
+  const scrollToBlock = (target) => {
+    stop();
+    const place = () => Math.min(
+      target.getBoundingClientRect().top + window.scrollY,
+      document.documentElement.scrollHeight - window.innerHeight,
+    );
+    if (motion.matches) {
+      window.scrollTo({ top: place(), behavior: 'instant' });
+      return;
+    }
+    const from = window.scrollY;
+    const screens = Math.abs(place() - from) / window.innerHeight;
+    const duration = Math.min(MIN + Math.max(screens - 1, 0) * 200, MAX);
+    let start = 0;
+    const step = (time) => {
+      if (!start) start = time;
+      const p = Math.min((time - start) / duration, 1);
+      // Место цели — на каждом кадре: по пути могли догрузиться фото.
+      window.scrollTo({ top: from + (place() - from) * ease(p), behavior: 'instant' });
+      frame = p < 1 ? requestAnimationFrame(step) : 0;
+    };
+    frame = requestAnimationFrame(step);
+  };
+
+  document.querySelectorAll('.hero__button[href^="#"], [data-nominal]').forEach((link) => {
+    const target = document.querySelector(link.getAttribute('href'));
+    if (!target) return;
+    link.addEventListener('click', (event) => {
+      // Открытие в новой вкладке — как у обычной ссылки.
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      scrollToBlock(target);
+      history.replaceState(null, '', `#${target.id}`);
+    });
+  });
+})();

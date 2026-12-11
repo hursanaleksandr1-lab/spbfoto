@@ -69,14 +69,18 @@
 // ---------- Фотосессии: стопка полароидов на прокрутке ----------
 // Механика и тайминги сняты с lxlcreative.co.uk, блок Our services (решение
 // 6 декабря 2026), одни на всех ширинах. Блок держится по центру экрана,
-// на карточку отведён экран прокрутки; передняя улетает вверх, остальные
+// на смену карточки — три четверти экрана прокрутки; передняя улетает вверх, остальные
 // встают на шаг ближе, текст меняется на середине шага. Последняя карточка
-// остаётся, после неё — ещё отрезок покоя и блок уходит.
+// остаётся, после неё — полшага покоя (11 декабря 2026, был шаг) и блок уходит.
 // Геометрия глубины — из макета, а не из примера.
 (() => {
   const section = document.querySelector('[data-photoshoots]');
   if (!section) return;
   const pin = section.querySelector('.photoshoots__pin');
+  // До 1147 закрепляется не сам блок, а он вместе со следующим.
+  const stage = section.closest('[data-photoshoots-stage]');
+  const stagePin = stage.querySelector('[data-photoshoots-stage-pin]');
+  const joined = window.matchMedia('(max-width: 1147px)');
   const cards = [...section.querySelectorAll('[data-photoshoots-card]')];
   const texts = [...section.querySelectorAll('[data-photoshoots-text]')];
   const n = cards.length;
@@ -122,13 +126,16 @@
   let frame = 0;
 
   const measure = () => {
-    const pinHeight = pin.offsetHeight;
-    section.style.setProperty('--photoshoots-pin-height', `${pinHeight}px`);
-    const top = parseFloat(getComputedStyle(pin).top) || 0;
-    const sectionTop = section.getBoundingClientRect().top + window.scrollY;
-    const travel = section.offsetHeight - pinHeight;
-    pinStart = sectionTop - top;
-    segment = Math.max(travel / n, 1);
+    // Центрируется только стопка, без следующего блока.
+    stage.style.setProperty('--photoshoots-pin-height', `${pin.offsetHeight}px`);
+    const track = joined.matches ? stage : section;
+    const sticky = joined.matches ? stagePin : pin;
+    const top = parseFloat(getComputedStyle(sticky).top) || 0;
+    const trackTop = track.getBoundingClientRect().top + window.scrollY;
+    const travel = track.offsetHeight - sticky.offsetHeight;
+    pinStart = trackTop - top;
+    const rest = parseFloat(getComputedStyle(stage).getPropertyValue('--photoshoots-rest')) || 0;
+    segment = Math.max(travel / (n - 1 + rest), 1);
   };
 
   const progress = () => (window.scrollY - pinStart) / segment;
@@ -194,6 +201,7 @@
   };
 
   section.classList.add('is-stacked');
+  stage.classList.add('is-stacked');
   measure();
   current = progress();
   render(current);

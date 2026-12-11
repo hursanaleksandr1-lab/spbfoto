@@ -8,11 +8,11 @@
   <link rel="preload" href="fonts/source-sans-3-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles/global.css?v=2026-12-09b">
   <link rel="stylesheet" href="styles/components.css?v=2026-12-11l">
-  <link rel="stylesheet" href="styles/page-home.css?v=2026-12-09b">
+  <link rel="stylesheet" href="styles/page-home.css?v=2026-12-11b">
   <script src="scripts/global.js?v=2026-12-11a" defer></script>
   <script src="scripts/form-check.js?v=2026-12-11a" defer></script>
   <script src="scripts/booking-popup.js?v=2026-12-11f" defer></script>
-  <script src="scripts/page-home.js?v=2026-12-09a" defer></script>
+  <script src="scripts/page-home.js?v=2026-12-11b" defer></script>
 </head>
 <body>
   <header class="header" data-header>
@@ -272,6 +272,9 @@
     <!-- Фотосессии (Figma: photoshoots, Polaroid). Блок закрепляется, прокрутка снимает
          переднюю карточку, текст меняется вместе с ней; механика и тайминги по
          lxlcreative.co.uk, одна на всех ширинах (решение 6 декабря 2026). -->
+    <!-- До 1147 стопка и следующий блок закрепляются вместе. -->
+    <div class="photoshoots-stage" data-photoshoots-stage>
+    <div class="photoshoots-stage__pin" data-photoshoots-stage-pin>
     <section class="photoshoots" id="photoshoots" aria-labelledby="photoshoots-title" data-photoshoots>
       <div class="photoshoots__pin">
         <h2 class="photoshoots__title text-h2" id="photoshoots-title">Photoshoots</h2>
@@ -377,6 +380,9 @@
         </div>
       </div>
     </section>
+
+    </div>
+    </div>
 
     <!-- Отзывы (Figma: reviews, ReviewCard). Лента в один ряд от левого поля страницы,
          уходит за правый край; листается свайпом, тачпадом и перетаскиванием мышью,
