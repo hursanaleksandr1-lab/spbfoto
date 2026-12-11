@@ -17,7 +17,6 @@
   const viewport = get('booking-popup-viewport');
   const locked = all('booking-popup-locked');
   const dayButtons = all('day');
-  const hourButtons = all('hour');
   const button = get('booking-popup-button');
 
   // Цены и вместимость — со страниц залов.
@@ -31,6 +30,14 @@
   const FIRST_HOUR = 9; // часы начала: 9:00 … 21:00
   const LAST_HOUR = 21;
   const MAX_GUESTS = 99; // две цифры в счётчике
+
+  // В разметке пять ячеек часа; лента прокручивается, нужны все.
+  const strip = get('hour').parentElement;
+  while (strip.children.length <= LAST_HOUR - FIRST_HOUR) {
+    strip.append(strip.lastElementChild.cloneNode(true));
+  }
+  const hourButtons = all('hour');
+  hourButtons.forEach((node, i) => { node.textContent = `${FIRST_HOUR + i}:00`; });
 
   const startOfDay = (date) => new Date(date.getFullYear(), date.getMonth(), date.getDate());
   let today = startOfDay(new Date());
@@ -97,7 +104,9 @@
 
     const offset = (state.month.getDay() + 6) % 7; // неделя с понедельника
     const length = new Date(year, month + 1, 0).getDate();
+    const cells = Math.ceil((offset + length) / 7) * 7; // только недели месяца
     dayButtons.forEach((node, i) => {
+      node.hidden = i >= cells;
       const day = i - offset + 1;
       if (day < 1 || day > length) {
         node.textContent = '';
@@ -114,29 +123,37 @@
     });
   };
 
-  // Часов в ленте: четыре на планшете и десктопе до 1599, иначе пять.
+  // Сколько часов видно: четыре на планшете и десктопе до 1599, иначе пять.
   const fourHours = window.matchMedia('(min-width: 744px) and (max-width: 1599px)');
+  const lastFirstHour = () => LAST_HOUR - (fourHours.matches ? 4 : 5) + 1;
+
+  // То, что зависит от положения ленты: стрелки и края.
+  const drawStrip = () => {
+    const first = state.firstHour;
+    const last = first + (LAST_HOUR - lastFirstHour());
+    hourButtons.forEach((node, i) => {
+      const hour = FIRST_HOUR + i;
+      node.classList.toggle('hour-cell--outside', hour < first || hour > last);
+      // Соседи выделения, если его край виден в ленте.
+      node.classList.toggle('hour-cell--after', state.to !== null && hour === state.to + 1 && state.to >= first);
+      node.classList.toggle('hour-cell--before', state.from !== null && hour === state.from - 1 && state.from <= last);
+    });
+    get('hours-prev').disabled = first <= FIRST_HOUR;
+    get('hours-next').disabled = first >= lastFirstHour();
+  };
 
   const drawHours = () => {
-    const count = fourHours.matches ? 4 : hourButtons.length;
-    state.firstHour = Math.min(state.firstHour, LAST_HOUR - count + 1);
     hourButtons.forEach((node, i) => {
-      node.hidden = i >= count;
-      const hour = state.firstHour + i;
+      const hour = FIRST_HOUR + i;
       const picked = state.from !== null && hour >= state.from && hour <= state.to;
-      node.textContent = `${hour}:00`;
       // Без даты часы приглушены; в неактивном попапе (зал не выбран) — нет,
       // как в кадре no-room.
       node.disabled = state.room ? (!state.date || isHourBusy(state.date, hour)) : false;
       node.setAttribute('aria-pressed', String(picked));
       node.classList.toggle('hour-cell--joined-left', picked && hour > state.from);
       node.classList.toggle('hour-cell--joined-right', picked && hour < state.to);
-      // Соседи выделения, если его край виден в ленте.
-      node.classList.toggle('hour-cell--after', i > 0 && state.to !== null && hour === state.to + 1);
-      node.classList.toggle('hour-cell--before', i < count - 1 && state.from !== null && hour === state.from - 1);
     });
-    get('hours-prev').disabled = state.firstHour <= FIRST_HOUR;
-    get('hours-next').disabled = state.firstHour >= LAST_HOUR - count + 1;
+    drawStrip();
   };
 
   const drawTotal = () => {
@@ -205,10 +222,23 @@
   form.addEventListener('change', () => { pickRoom(); updateButton(); });
   form.addEventListener('input', updateButton);
 
+  // В месяцах от четырёх до шести недель, и карточка меняет высоту. Верх её
+  // стоит на месте, чтобы стрелки не уезжали из-под курсора; сдвигается, только
+  // если низ не помещается. На мобильном попап во весь экран.
+  const mobile = window.matchMedia('(max-width: 743px)');
+  const releaseTop = () => { popup.style.marginBlock = ''; };
+
   const shiftMonth = (step) => {
+    const { top } = popup.getBoundingClientRect();
     state.month = new Date(state.month.getFullYear(), state.month.getMonth() + step, 1);
     drawCalendar();
+    if (mobile.matches) return;
+    releaseTop();
+    const margin = (window.innerHeight - parseFloat(getComputedStyle(popup).maxHeight)) / 2;
+    const lowest = window.innerHeight - margin - popup.offsetHeight;
+    popup.style.marginBlock = `${Math.min(top, lowest)}px auto`;
   };
+  window.addEventListener('resize', releaseTop);
   get('month-prev').addEventListener('click', () => shiftMonth(-1));
   get('month-next').addEventListener('click', () => shiftMonth(1));
 
@@ -220,12 +250,64 @@
     draw();
   }));
 
+  // Лента часов. Стрелка ведёт её на час; пока она едет, первый видимый час —
+  // тот, куда едет, поэтому частые нажатия складываются.
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let byArrow = false;
+  let settleTimer = 0;
+
+  const hourStep = () => hourButtons[1].getBoundingClientRect().left
+    - hourButtons[0].getBoundingClientRect().left;
+
+  const placeStrip = (behavior) => {
+    strip.scrollTo({ left: (state.firstHour - FIRST_HOUR) * hourStep(), behavior });
+  };
+
+  const readStrip = () => {
+    const step = hourStep();
+    if (!popup.open || !step) return;
+    const hour = FIRST_HOUR + Math.round(strip.scrollLeft / step);
+    state.firstHour = Math.min(lastFirstHour(), Math.max(FIRST_HOUR, hour));
+    drawStrip();
+  };
+
+  const settleStrip = () => {
+    byArrow = false;
+    strip.classList.remove('hours-panel__cells--moving');
+    readStrip();
+  };
+
+  strip.addEventListener('scroll', () => {
+    strip.classList.add('hours-panel__cells--moving');
+    if (!byArrow) readStrip();
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(settleStrip, 150);
+  }, { passive: true });
+
+  // Палец или колесо перехватывают ленту у стрелки.
+  ['touchstart', 'wheel'].forEach((type) => {
+    strip.addEventListener(type, () => { byArrow = false; }, { passive: true });
+  });
+
   const shiftHours = (step) => {
-    state.firstHour += step;
-    drawHours();
+    const hour = Math.min(lastFirstHour(), Math.max(FIRST_HOUR, state.firstHour + step));
+    if (hour === state.firstHour) return;
+    state.firstHour = hour;
+    byArrow = true;
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(settleStrip, 600); // если прокрутка не началась
+    drawStrip();
+    placeStrip(calm.matches ? 'auto' : 'smooth');
   };
   get('hours-prev').addEventListener('click', () => shiftHours(-1));
   get('hours-next').addEventListener('click', () => shiftHours(1));
+
+  // При открытии и смене ширины лента встаёт на тот же час.
+  const resetStrip = () => {
+    state.firstHour = Math.min(state.firstHour, lastFirstHour());
+    if (popup.open) placeStrip('instant');
+    drawStrip();
+  };
 
   // Соседний час продлевает выбор, крайний выбранный снимается,
   // любой другой начинает выбор заново.
@@ -239,7 +321,7 @@
     else { state.from = hour; state.to = hour; }
     draw();
   };
-  hourButtons.forEach((node, i) => node.addEventListener('click', () => pickHour(state.firstHour + i)));
+  hourButtons.forEach((node, i) => node.addEventListener('click', () => pickHour(FIRST_HOUR + i)));
 
   const setGuests = (step) => {
     state.guests = Math.min(MAX_GUESTS, Math.max(1, state.guests + step));
@@ -276,8 +358,10 @@
     if (state.month < new Date(today.getFullYear(), today.getMonth(), 1)) {
       state.month = new Date(today.getFullYear(), today.getMonth(), 1);
     }
+    releaseTop();
     popup.showModal();
     viewport.scrollTop = 0;
+    resetStrip();
     pickRoom();
     draw();
   };
@@ -304,12 +388,12 @@
     if (event.target === popup && pressedOutside) popup.close();
   });
 
-  fourHours.addEventListener('change', drawHours);
   viewport.addEventListener('scroll', updateCuts, { passive: true });
   if ('ResizeObserver' in window) {
     const observer = new ResizeObserver(updateCuts);
     observer.observe(viewport);
     observer.observe(viewport.lastElementChild);
+    new ResizeObserver(resetStrip).observe(strip);
   }
 
   draw();
