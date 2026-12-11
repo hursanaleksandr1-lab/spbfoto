@@ -6,6 +6,15 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 // нужен для состояния «нажато» у кнопок (решение 8 декабря 2026).
 document.addEventListener('touchstart', () => {}, { passive: true });
 
+// iPhone и iPad увеличивают страницу, когда палец ставит курсор в поле с текстом
+// мельче 16 px. Ограничение масштаба это отключает; щипок на iOS оно не
+// запрещает. На Android запретило бы, поэтому только iOS (11 декабря 2026).
+if (/iP(hone|ad|od)/.test(navigator.userAgent)
+  || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+  const meta = document.querySelector('meta[name="viewport"]');
+  if (meta) meta.content += ', maximum-scale=1';
+}
+
 // ---------- Шапка ----------
 // Прячется при прокрутке вниз, появляется при прокрутке вверх (решение 1 октября).
 // На мобильном капсула плавно растягивается в меню и сжимается обратно.

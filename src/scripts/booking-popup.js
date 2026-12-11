@@ -18,7 +18,6 @@
   const locked = all('booking-popup-locked');
   const dayButtons = all('day');
   const hourButtons = all('hour');
-  const totalRow = get('total-row');
   const button = get('booking-popup-button');
 
   // Цены и вместимость — со страниц залов.
@@ -115,8 +114,14 @@
     });
   };
 
+  // Часов в ленте: четыре на планшете и десктопе до 1599, иначе пять.
+  const fourHours = window.matchMedia('(min-width: 744px) and (max-width: 1599px)');
+
   const drawHours = () => {
+    const count = fourHours.matches ? 4 : hourButtons.length;
+    state.firstHour = Math.min(state.firstHour, LAST_HOUR - count + 1);
     hourButtons.forEach((node, i) => {
+      node.hidden = i >= count;
       const hour = state.firstHour + i;
       const picked = state.from !== null && hour >= state.from && hour <= state.to;
       node.textContent = `${hour}:00`;
@@ -128,10 +133,10 @@
       node.classList.toggle('hour-cell--joined-right', picked && hour < state.to);
       // Соседи выделения, если его край виден в ленте.
       node.classList.toggle('hour-cell--after', i > 0 && state.to !== null && hour === state.to + 1);
-      node.classList.toggle('hour-cell--before', i < hourButtons.length - 1 && state.from !== null && hour === state.from - 1);
+      node.classList.toggle('hour-cell--before', i < count - 1 && state.from !== null && hour === state.from - 1);
     });
     get('hours-prev').disabled = state.firstHour <= FIRST_HOUR;
-    get('hours-next').disabled = state.firstHour >= LAST_HOUR - hourButtons.length + 1;
+    get('hours-next').disabled = state.firstHour >= LAST_HOUR - count + 1;
   };
 
   const drawTotal = () => {
@@ -168,17 +173,12 @@
     button.disabled = !(state.room && state.date && state.from !== null && isFilled());
   };
 
-  // Линии среза и строка Total над кнопкой (только на мобильном).
-  const mobile = window.matchMedia('(max-width: 743px)');
+  // Линии среза.
   const updateCuts = () => {
     if (!popup.open) return;
     const rest = viewport.scrollHeight - viewport.clientHeight - viewport.scrollTop;
-    const hasBar = mobile.matches
-      && totalRow.getBoundingClientRect().bottom > viewport.getBoundingClientRect().bottom + 1;
     body.classList.toggle('booking-popup__body--cut-top', viewport.scrollTop > 0);
-    // Со строкой Total линию несёт она сама.
-    body.classList.toggle('booking-popup__body--cut-bottom', rest > 1 && !hasBar);
-    form.classList.toggle('booking-popup__form--total-bar', hasBar);
+    body.classList.toggle('booking-popup__body--cut-bottom', rest > 1);
   };
 
   const draw = () => {
@@ -249,6 +249,21 @@
   get('guests-minus').addEventListener('click', () => setGuests(-1));
   get('guests-plus').addEventListener('click', () => setGuests(1));
 
+  // Кружок наведения: переезжает только с доступного знака на доступный.
+  const counter = get('guests-plus').parentElement;
+  const placeIndicator = (name, otherName) => {
+    const other = get(otherName);
+    get(name).addEventListener('pointerenter', (event) => {
+      if (get(name).disabled) return;
+      const fromOther = !other.disabled && event.relatedTarget instanceof Element
+        && other.contains(event.relatedTarget);
+      counter.classList.toggle('counter--slide', fromOther);
+      counter.classList.toggle('counter--at-plus', name === 'guests-plus');
+    });
+  };
+  placeIndicator('guests-minus', 'guests-plus');
+  placeIndicator('guests-plus', 'guests-minus');
+
   // ---------- Открытие и закрытие ----------
 
   const open = () => {
@@ -289,6 +304,7 @@
     if (event.target === popup && pressedOutside) popup.close();
   });
 
+  fourHours.addEventListener('change', drawHours);
   viewport.addEventListener('scroll', updateCuts, { passive: true });
   if ('ResizeObserver' in window) {
     const observer = new ResizeObserver(updateCuts);
