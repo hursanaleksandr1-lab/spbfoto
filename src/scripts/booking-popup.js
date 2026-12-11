@@ -24,18 +24,17 @@
   const dayButtons = all('day');
   const button = get('booking-popup-button');
 
-  // Цены и вместимость — со страниц залов.
+  // Цены и вместимость — со страниц залов; extra — за лишнего гостя в час,
+  // max — больше людей в зал не записать (решение 11 декабря 2026).
   const ROOMS = {
-    cyclorama: { name: 'Cyclorama', title: 'Book the Cyclorama', seed: 1, price: 40, included: 8 },
-    provence: { name: 'Provence', title: 'Book Provence', seed: 2, price: 50, included: 5 },
-    victorian: { name: 'Victorian', title: 'Book Victorian', seed: 3, price: 50, included: 6 },
-    library: { name: 'Library', title: 'Book Library', seed: 4, price: 50, included: 6 },
+    cyclorama: { name: 'Cyclorama', title: 'Book the Cyclorama', seed: 1, price: 40, included: 8, extra: 5, max: 15 },
+    provence: { name: 'Provence', title: 'Book Provence', seed: 2, price: 50, included: 5, extra: 8, max: 10 },
+    victorian: { name: 'Victorian', title: 'Book Victorian', seed: 3, price: 50, included: 6, extra: 8, max: 10 },
+    library: { name: 'Library', title: 'Book Library', seed: 4, price: 50, included: 6, extra: 8, max: 10 },
   };
   const COMMON_TITLE = title.textContent;
-  const EXTRA_GUEST = 5;
   const FIRST_HOUR = 9; // часы начала: 9:00 … 21:00
   const LAST_HOUR = 21;
-  const MAX_GUESTS = 99; // две цифры в счётчике
 
   // В разметке пять ячеек часа; лента прокручивается, нужны все.
   const strip = get('hour').parentElement;
@@ -77,6 +76,8 @@
     }
     return true;
   };
+
+  const maxGuests = () => (state.room ? ROOMS[state.room].max : 1);
 
   const clearHours = () => { state.from = null; state.to = null; };
 
@@ -170,17 +171,17 @@
 
     get('guests').textContent = state.guests;
     get('guests-minus').disabled = state.guests <= 1;
-    get('guests-plus').disabled = state.guests >= MAX_GUESTS;
-    if (room) get('guests-note').textContent = `Up to ${room.included} included, each extra €${EXTRA_GUEST}/hour`;
+    get('guests-plus').disabled = state.guests >= maxGuests();
+    if (room) get('guests-note').textContent = `${room.included} included, extra €${room.extra}/hour, ${room.max} max`;
 
     form.classList.toggle('booking-popup__form--no-sum', !hasSum);
     get('extra-row').hidden = !(hasSum && extra);
     if (hasSum) {
       const rental = hours * room.price;
-      const guests = extra * EXTRA_GUEST * hours;
+      const guests = extra * room.extra * hours;
       get('rental-label').textContent = `${hours} ${hours === 1 ? 'hour' : 'hours'} × €${room.price}`;
       get('rental-amount').textContent = `€${rental}`;
-      get('extra-label').textContent = `Extra guests, ${extra} × €${EXTRA_GUEST}/hour`;
+      get('extra-label').textContent = `Extra guests, ${extra} × €${room.extra}/hour`;
       get('extra-amount').textContent = `€${guests}`;
       all('total-amount').forEach((node) => { node.textContent = `€${rental + guests}`; });
     } else {
@@ -221,8 +222,10 @@
     const value = checked ? checked.value : null;
     if (value === state.room) return;
     state.room = value;
+    state.guests = Math.min(state.guests, maxGuests());
     dropBusy();
     draw();
+    showFirstFree();
   };
 
   form.addEventListener('change', () => { pickRoom(); updateButton(); });
@@ -254,6 +257,7 @@
     state.date = date;
     dropBusy();
     draw();
+    showFirstFree();
   }));
 
   // Лента часов. Стрелка ведёт её на час; пока она едет, первый видимый час —
@@ -308,6 +312,18 @@
   get('hours-prev').addEventListener('click', () => shiftHours(-1));
   get('hours-next').addEventListener('click', () => shiftHours(1));
 
+  // Лента встаёт на первый свободный час дня (решение 11 декабря 2026). Если
+  // часы уже выбраны и остались свободны — стоит, где стояла.
+  const showFirstFree = () => {
+    if (!state.room || !state.date || state.from !== null) return;
+    for (let hour = FIRST_HOUR; hour <= LAST_HOUR; hour += 1) {
+      if (!isHourBusy(state.date, hour)) {
+        shiftHours(hour - state.firstHour);
+        return;
+      }
+    }
+  };
+
   // При открытии и смене ширины лента встаёт на тот же час.
   const resetStrip = () => {
     state.firstHour = Math.min(state.firstHour, lastFirstHour());
@@ -330,7 +346,7 @@
   hourButtons.forEach((node, i) => node.addEventListener('click', () => pickHour(FIRST_HOUR + i)));
 
   const setGuests = (step) => {
-    state.guests = Math.min(MAX_GUESTS, Math.max(1, state.guests + step));
+    state.guests = Math.max(1, Math.min(maxGuests(), state.guests + step));
     drawTotal();
     updateCuts();
   };
