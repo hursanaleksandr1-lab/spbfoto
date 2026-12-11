@@ -2539,7 +2539,7 @@ html.popup-open {
   /* Высота с ужатыми полями и остаток места сверх неё. При обычных полях
      выше на 90 (две по 30 поля и три по 10 шаги): треть остатка — полю,
      девятая часть — шагу. */
-  --popup-room: calc(100dvh - 2 * var(--popup-margin) - 92.2rem);
+  --popup-room: calc(100dvh - 2 * var(--popup-margin) - var(--popup-low, 92.2rem));
   --popup-pad: clamp(var(--space-30), var(--space-30) + var(--popup-room) / 3, var(--space-60));
   --popup-gap: clamp(var(--space-20), var(--space-20) + var(--popup-room) / 9, var(--space-30));
 
@@ -2703,7 +2703,7 @@ html.popup-open {
   gap: var(--space-text);
 }
 
-/* Гаснет после выбора зала, место остаётся: раскладка не прыгает. */
+/* Гаснет после выбора зала; от 1600 место остаётся. */
 .booking-popup__hint {
   text-align: center;
   transition: opacity 400ms ease-out;
@@ -2900,10 +2900,9 @@ html.popup-open {
   border-bottom-right-radius: 0;
 }
 
-/* Планшет и десктоп до 1599: при тексте 16 в ленте четыре часа, ячейки
-   шире, плашка выступает на 3 (решение 11 декабря 2026; то же условие
-   в booking-popup.js). */
-@media (min-width: 744px) and (max-width: 1599px) {
+/* До 1599 часы делят ленту поровну: ячейки шире, плашка выступает на 3
+   (решение 11 декабря 2026). Часов пять, от 744 — четыре (booking-popup.js). */
+@media (max-width: 1599px) {
   .hours-panel__cells {
     --hour-out: 3px;
   }
@@ -3164,6 +3163,34 @@ html.popup-open {
   display: none;
 }
 
+/* Уже 1600 пилюли в 20 от заголовка: два space/tight и 4 запаса. До выбора зала
+   между ними подсказка, после выбора её место сворачивается
+   (решение 11 декабря 2026). */
+@media (max-width: 1599px) {
+  .booking-popup {
+    --popup-low: 88.7rem; /* попап стал ниже */
+  }
+
+  .booking-popup__body {
+    margin-top: calc(var(--space-tight) - var(--popup-gap));
+  }
+
+  .booking-popup__intro {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    gap: var(--space-tight);
+    transition: grid-template-rows 400ms ease-out;
+  }
+
+  .booking-popup__form:not(.booking-popup__form--inactive) .booking-popup__intro {
+    grid-template-rows: 0fr auto;
+  }
+
+  .booking-popup__hint {
+    min-height: 0;
+  }
+}
+
 @media (max-width: 1203px) {
   .booking-popup {
     --popup-margin: var(--space-page);
@@ -3198,7 +3225,7 @@ html.popup-open {
   }
 
   .booking-popup__header {
-    padding-block: var(--space-page);
+    padding-block: var(--space-page) var(--space-tight);
   }
 
   .popup-close {
@@ -3208,6 +3235,7 @@ html.popup-open {
 
   .booking-popup__body {
     flex: 1;
+    margin-top: 0;
   }
 
   .booking-popup__viewport {
@@ -3255,6 +3283,7 @@ html.popup-open {
 
 @media (prefers-reduced-motion: reduce) {
   .booking-popup__hint,
+  .booking-popup__intro,
   .booking-popup__panel,
   .booking-popup .checkbox,
   .calendar-arrow__chevron,
