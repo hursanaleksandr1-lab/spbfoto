@@ -1,9 +1,13 @@
 /* booking-popup.js — попап брони (Figma: booking-popup).
    Открывают ссылки #booking; закрывают крестик, Esc и щелчок по фону.
+   Ссылка с data-booking-room="<зал>" открывает попап этого зала: название
+   в заголовке, пилюль нет (Figma: booking-popup--provence). Ссылка без него —
+   общий «Book a room»; на странице зала (data-page-room у попапа) её зал
+   в пилюлях уже отмечен, если другой не выбирали.
    Пока зал не выбран, всё, кроме пилюль, неактивно. Занятость дней и часов
    условная: данных студии нет. Кнопка включается, когда выбраны зал, дата
    и часы, верны имя, телефон, почта и стоят обе галочки. Отправки нет:
-   нажатие пока ничего не делает. Нужен form-check.js. */
+   нажатие сразу показывает экран успеха. Нужен form-check.js. */
 
 (() => {
   const popup = document.querySelector('[data-booking-popup]');
@@ -13,6 +17,7 @@
   const all = (name) => [...popup.querySelectorAll(`[data-${name}]`)];
 
   const form = get('booking-popup-form');
+  const title = document.getElementById('booking-popup-title');
   const body = get('booking-popup-body');
   const viewport = get('booking-popup-viewport');
   const locked = all('booking-popup-locked');
@@ -21,11 +26,12 @@
 
   // Цены и вместимость — со страниц залов.
   const ROOMS = {
-    cyclorama: { seed: 1, price: 40, included: 8 },
-    provence: { seed: 2, price: 50, included: 5 },
-    victorian: { seed: 3, price: 50, included: 6 },
-    library: { seed: 4, price: 50, included: 6 },
+    cyclorama: { name: 'Cyclorama', title: 'Book the Cyclorama', seed: 1, price: 40, included: 8 },
+    provence: { name: 'Provence', title: 'Book Provence', seed: 2, price: 50, included: 5 },
+    victorian: { name: 'Victorian', title: 'Book Victorian', seed: 3, price: 50, included: 6 },
+    library: { name: 'Library', title: 'Book Library', seed: 4, price: 50, included: 6 },
   };
+  const COMMON_TITLE = title.textContent;
   const EXTRA_GUEST = 5;
   const FIRST_HOUR = 9; // часы начала: 9:00 … 21:00
   const LAST_HOUR = 21;
@@ -348,8 +354,20 @@
 
   // ---------- Открытие и закрытие ----------
 
-  const open = () => {
+  // Вид попапа: зал задан ссылкой или выбирается пилюлями.
+  const setView = (linkRoom) => {
+    const own = linkRoom && ROOMS[linkRoom] ? linkRoom : null;
+    popup.classList.toggle('booking-popup--room', Boolean(own));
+    title.textContent = own ? ROOMS[own].title : COMMON_TITLE;
+    const room = own || (state.room ? null : popup.dataset.pageRoom);
+    const input = room && form.querySelector(`input[name="room"][value="${room}"]`);
+    if (input) input.checked = true;
+    pickRoom();
+  };
+
+  const open = (linkRoom) => {
     if (popup.open) return;
+    if (!success.hidden) resetPopup();
     // Страница под попапом не прокручивается и не дёргается на ширину полосы.
     const bar = window.innerWidth - document.documentElement.clientWidth;
     document.documentElement.classList.add('popup-open');
@@ -359,14 +377,77 @@
       state.month = new Date(today.getFullYear(), today.getMonth(), 1);
     }
     releaseTop();
+    setView(linkRoom);
     popup.showModal();
     viewport.scrollTop = 0;
     resetStrip();
-    pickRoom();
     draw();
   };
 
+  // ---------- Экран успеха ----------
+
+  const success = get('booking-success');
+  const successTitle = document.getElementById('booking-success-title');
+  const dayMonth = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long' });
+
+  // Орнаменты — четыре копии углового из подвала.
+  const source = document.querySelector('.footer__ornaments .ornament');
+  const ornaments = source ? ['lt', 'rt', 'lb', 'rb'].map((corner) => {
+    const copy = source.cloneNode(true);
+    copy.removeAttribute('data-ornament-draw');
+    copy.setAttribute('class', `ornament booking-success__ornament booking-success__ornament--${corner}`);
+    copy.setAttribute('aria-hidden', 'true');
+    success.prepend(copy);
+    return copy;
+  }) : [];
+
+  const showSuccess = () => {
+    get('booking-success-booked').textContent = `${ROOMS[state.room].name}, ${dayMonth.format(state.date)}, ${state.from}:00 to ${state.to + 1}:00`;
+
+    const before = popup.getBoundingClientRect();
+    releaseTop();
+    form.hidden = true;
+    success.hidden = false;
+    popup.classList.add('booking-popup--success');
+    popup.setAttribute('aria-labelledby', 'booking-success-title');
+    successTitle.focus({ preventScroll: true });
+    if (calm.matches) return;
+
+    // Карточка плавно дорастает до нового размера, содержимое проявляется.
+    const after = popup.getBoundingClientRect();
+    const shift = (before.top + before.bottom - after.top - after.bottom) / 2;
+    const color = getComputedStyle(popup).backgroundColor;
+    const timing = { duration: 400, easing: 'ease-out' };
+    popup.animate([
+      { height: `${before.height}px`, transform: `translateY(${shift}px)`, backgroundColor: getComputedStyle(document.body).getPropertyValue('--color-background-page') },
+      { height: `${after.height}px`, transform: 'none', backgroundColor: color },
+    ], timing);
+    success.animate([{ opacity: 0 }, { opacity: 1 }], timing);
+    ornaments.forEach((svg) => svg.classList.add('ornament--drawing'));
+  };
+
+  // После закрытия форма пустая, как при первом открытии.
+  const resetPopup = () => {
+    popup.classList.remove('booking-popup--success');
+    popup.setAttribute('aria-labelledby', 'booking-popup-title');
+    ornaments.forEach((svg) => svg.classList.remove('ornament--drawing'));
+    success.hidden = true;
+    form.hidden = false;
+    form.reset();
+    state.room = null;
+    state.date = null;
+    clearHours();
+    state.month = new Date(today.getFullYear(), today.getMonth(), 1);
+    state.firstHour = 11;
+    state.guests = 1;
+    draw();
+  };
+
+  button.addEventListener('click', showSuccess);
+  get('booking-success-button').addEventListener('click', () => popup.close());
+
   popup.addEventListener('close', () => {
+    if (!success.hidden) resetPopup();
     document.documentElement.classList.remove('popup-open');
     document.body.style.paddingRight = '';
   });
@@ -374,7 +455,7 @@
   document.querySelectorAll('a[href="#booking"]').forEach((link) => {
     link.addEventListener('click', (event) => {
       event.preventDefault();
-      open();
+      open(link.dataset.bookingRoom);
     });
   });
 

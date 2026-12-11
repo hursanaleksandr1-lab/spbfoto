@@ -64,6 +64,12 @@ window.formCheck = (() => {
       });
     });
 
+    // Очищенная форма — без ошибок.
+    form.addEventListener('reset', () => {
+      touched.clear();
+      inputs.forEach((input) => { if (!('optional' in input.dataset)) showError(input, ''); });
+    });
+
     // Enter в поле не отправляет форму: отправки пока нет.
     form.addEventListener('submit', (event) => event.preventDefault());
 

@@ -7,11 +7,11 @@
   <link rel="preload" href="../fonts/lora-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/source-sans-3-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../styles/global.css?v=2026-12-09b">
-  <link rel="stylesheet" href="../styles/components.css?v=2026-12-11j">
+  <link rel="stylesheet" href="../styles/components.css?v=2026-12-11l">
   <link rel="stylesheet" href="../styles/page-photoshoots.css?v=2026-12-09o">
   <script src="../scripts/global.js?v=2026-12-11a" defer></script>
-  <script src="../scripts/form-check.js?v=2026-12-10a" defer></script>
-  <script src="../scripts/booking-popup.js?v=2026-12-11d" defer></script>
+  <script src="../scripts/form-check.js?v=2026-12-11a" defer></script>
+  <script src="../scripts/booking-popup.js?v=2026-12-11f" defer></script>
   <script src="../scripts/page-photoshoots.js?v=2026-12-09h" defer></script>
 </head>
 <body>
@@ -792,6 +792,26 @@
         </button>
       </div>
     </form>
+
+    <!-- Экран успеха (Figma: booking-success). Сменяет форму после нажатия
+         кнопки; орнаменты в углы ставит booking-popup.js, копируя из подвала. -->
+    <section class="booking-success" aria-labelledby="booking-success-title" hidden data-booking-success>
+      <div class="booking-success__content">
+        <h2 class="booking-success__title text-h2" id="booking-success-title" tabindex="-1">Request received</h2>
+        <div class="booking-success__summary">
+          <p class="booking-success__booked text-body-l" data-booking-success-booked></p>
+          <p class="booking-success__next text-body-l">We will call within the hour, confirm the booking and email you the payment link</p>
+        </div>
+        <div class="booking-success__info">
+          <p class="booking-success__address text-body-s">18 Alderwick Mews, entrance 1, 3rd floor</p>
+          <p class="booking-success__reminder text-body-s">Indoor shoes or studio slippers<br>The dressing room is free for an hour before the shoot</p>
+        </div>
+        <button class="booking-success__button button button--light text-label-button" type="button" data-booking-success-button>
+          Back to the site
+          <svg class="button__border" aria-hidden="true"><rect class="button__fill" /><rect class="button__dash" /></svg>
+        </button>
+      </div>
+    </section>
   </dialog>
 </body>
 </html>

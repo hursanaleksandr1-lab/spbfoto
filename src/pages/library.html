@@ -7,10 +7,12 @@
   <link rel="preload" href="../fonts/lora-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/source-sans-3-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../styles/global.css?v=2026-12-09b">
-  <link rel="stylesheet" href="../styles/components.css?v=2026-12-11j">
+  <link rel="stylesheet" href="../styles/components.css?v=2026-12-11l">
   <link rel="stylesheet" href="../styles/page-room.css?v=2026-12-08o">
   <script src="../scripts/page-room.js?v=2026-12-08m" defer></script>
   <script src="../scripts/global.js?v=2026-12-11a" defer></script>
+  <script src="../scripts/form-check.js?v=2026-12-11a" defer></script>
+  <script src="../scripts/booking-popup.js?v=2026-12-11f" defer></script>
 </head>
 <body>
   <header class="header" data-header>
@@ -96,14 +98,14 @@
               <p class="room-info-plate__price text-body-s">From €50/hour</p>
             </div>
             <svg class="room-info-plate__star decorative-star" viewBox="0 0 17 30" aria-hidden="true"><path d="M8.5 0L9.07541 4.96807C9.60647 9.55323 12.6896 13.4453 17 15C12.6896 16.5547 9.60647 20.4468 9.07541 25.0319L8.5 30L7.92459 25.0319C7.39352 20.4468 4.31041 16.5547 0 15C4.31041 13.4453 7.39352 9.55323 7.92459 4.96807L8.5 0Z" /></svg>
-            <a class="room-info-plate__button button button--dark text-label-button" href="#booking">
+            <a class="room-info-plate__button button button--dark text-label-button" href="#booking" data-booking-room="library">
               Book Library
               <svg class="button__border" aria-hidden="true"><rect class="button__fill" /><rect class="button__dash" /></svg>
             </a>
           </div>
         </div>
       </div>
-      <a class="gallery__book button button--dark text-label-button" href="#booking">
+      <a class="gallery__book button button--dark text-label-button" href="#booking" data-booking-room="library">
         Book Library
         <svg class="button__border" aria-hidden="true"><rect class="button__fill" /><rect class="button__dash" /></svg>
       </a>
@@ -268,7 +270,7 @@
           </div>
           <svg class="room-cta__star decorative-star decorative-star--light" viewBox="0 0 17 30" aria-hidden="true"><path d="M8.5 0L9.07541 4.96807C9.60647 9.55323 12.6896 13.4453 17 15C12.6896 16.5547 9.60647 20.4468 9.07541 25.0319L8.5 30L7.92459 25.0319C7.39352 20.4468 4.31041 16.5547 0 15C4.31041 13.4453 7.39352 9.55323 7.92459 4.96807L8.5 0Z" /></svg>
           <div class="room-cta__buttons">
-            <a class="room-cta__button button button--light text-label-button" href="#booking">
+            <a class="room-cta__button button button--light text-label-button" href="#booking" data-booking-room="library">
               Book Library
               <svg class="button__border" aria-hidden="true"><rect class="button__fill" /><rect class="button__dash" /></svg>
             </a>
@@ -431,5 +433,209 @@
   <a class="back-to-top" href="#top" aria-label="Back to top" data-back-to-top>
     <svg class="back-to-top__icon" viewBox="0 0 14 7" aria-hidden="true"><path d="M0 7L7 0L14 7" /></svg>
   </a>
+  <!-- Попап брони (Figma: booking-popup-1920). Открывают ссылки #booking;
+       календарь, часы, гости и расчёт — booking-popup.js. -->
+  <dialog class="booking-popup" aria-labelledby="booking-popup-title" data-booking-popup data-page-room="library">
+    <form class="booking-popup__form booking-popup__form--inactive" novalidate data-booking-popup-form>
+      <div class="booking-popup__header">
+        <h2 class="booking-popup__title text-h2" id="booking-popup-title" tabindex="-1" autofocus>Book a room</h2>
+        <button class="popup-close" type="button" aria-label="Close" data-booking-popup-close>
+          <svg class="popup-close__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M0 0L24 24M0 24L24 0" /></svg>
+        </button>
+      </div>
+
+      <div class="booking-popup__body" data-booking-popup-body>
+        <div class="booking-popup__viewport" data-booking-popup-viewport>
+          <div class="booking-popup__intro">
+            <p class="booking-popup__hint text-body-l" id="booking-popup-hint">To continue booking, choose a room</p>
+            <div class="booking-popup__rooms" role="radiogroup" aria-label="Room">
+            <label class="booking-popup__room nominal-pill nominal-pill--dark text-body-l">
+              <input class="nominal-pill__input" type="radio" name="room" value="cyclorama">
+              Cyclorama
+            </label>
+            <label class="booking-popup__room nominal-pill nominal-pill--dark text-body-l">
+              <input class="nominal-pill__input" type="radio" name="room" value="provence">
+              Provence
+            </label>
+            <label class="booking-popup__room nominal-pill nominal-pill--dark text-body-l">
+              <input class="nominal-pill__input" type="radio" name="room" value="victorian">
+              Victorian
+            </label>
+            <label class="booking-popup__room nominal-pill nominal-pill--dark text-body-l">
+              <input class="nominal-pill__input" type="radio" name="room" value="library">
+              Library
+            </label>
+            </div>
+          </div>
+
+          <div class="booking-popup__columns">
+            <div class="booking-popup__column booking-popup__column--schedule" inert data-booking-popup-locked>
+              <div class="booking-popup__panel calendar-panel">
+                <div class="calendar-panel__month-row">
+                  <button class="calendar-arrow calendar-arrow--prev" type="button" aria-label="Previous month" data-month-prev><svg class="calendar-arrow__chevron" viewBox="0 0 8 16" aria-hidden="true"><path d="M7 1L1 8L7 15" /></svg></button>
+                  <p class="calendar-panel__month text-body-l" aria-live="polite" data-month></p>
+                  <button class="calendar-arrow calendar-arrow--next" type="button" aria-label="Next month" data-month-next><svg class="calendar-arrow__chevron" viewBox="0 0 8 16" aria-hidden="true"><path d="M1 1L7 8L1 15" /></svg></button>
+                </div>
+                <div class="calendar-panel__grid">
+                  <div class="calendar-panel__week" aria-hidden="true">
+                    <span class="calendar-panel__weekday text-body-s">Mo</span>
+                    <span class="calendar-panel__weekday text-body-s">Tu</span>
+                    <span class="calendar-panel__weekday text-body-s">We</span>
+                    <span class="calendar-panel__weekday text-body-s">Th</span>
+                    <span class="calendar-panel__weekday text-body-s">Fr</span>
+                    <span class="calendar-panel__weekday text-body-s">Sa</span>
+                    <span class="calendar-panel__weekday text-body-s">Su</span>
+                  </div>
+                  <div class="calendar-panel__days">
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="booking-popup__panel hours-panel">
+                <div class="hours-panel__strip">
+                  <button class="calendar-arrow calendar-arrow--prev" type="button" aria-label="Earlier hours" data-hours-prev><svg class="calendar-arrow__chevron" viewBox="0 0 8 16" aria-hidden="true"><path d="M7 1L1 8L7 15" /></svg></button>
+                  <div class="hours-panel__cells">
+                    <button class="hour-cell text-body-s" type="button" data-hour></button>
+                    <button class="hour-cell text-body-s" type="button" data-hour></button>
+                    <button class="hour-cell text-body-s" type="button" data-hour></button>
+                    <button class="hour-cell text-body-s" type="button" data-hour></button>
+                    <button class="hour-cell text-body-s" type="button" data-hour></button>
+                  </div>
+                  <button class="calendar-arrow calendar-arrow--next" type="button" aria-label="Later hours" data-hours-next><svg class="calendar-arrow__chevron" viewBox="0 0 8 16" aria-hidden="true"><path d="M1 1L7 8L1 15" /></svg></button>
+                </div>
+              </div>
+
+              <div class="booking-popup__panel guests-panel">
+                <div class="guests-panel__row">
+                  <p class="guests-panel__label text-body-l">Guests:</p>
+                  <div class="counter">
+                    <button class="counter__button counter__button--minus" type="button" aria-label="Fewer guests" data-guests-minus><svg class="counter__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8H15" /></svg></button>
+                    <output class="counter__count text-body-s" aria-live="polite" data-guests>1</output>
+                    <button class="counter__button counter__button--plus" type="button" aria-label="More guests" data-guests-plus><svg class="counter__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8H15M8 1V15" /></svg></button>
+                    <span class="counter__indicator" aria-hidden="true"></span>
+                  </div>
+                </div>
+                <p class="guests-panel__note text-body-s" data-guests-note>Up to 8 included, each extra €5/hour</p>
+              </div>
+            </div>
+
+            <div class="booking-popup__column booking-popup__column--details">
+              <div class="booking-popup__panel fields-panel" inert data-booking-popup-locked>
+                <div class="input-field input-field--light">
+                  <label class="input-field__field">
+                    <input class="input-field__input text-body-s" type="text" name="name" placeholder="Name" autocomplete="name" aria-label="Name" aria-describedby="booking-popup-name-error">
+                  </label>
+                  <p class="input-field__error text-body-s" id="booking-popup-name-error" hidden></p>
+                </div>
+                <div class="input-field input-field--light">
+                  <label class="input-field__field">
+                    <input class="input-field__input text-body-s" type="tel" name="phone" placeholder="Phone" autocomplete="tel" aria-label="Phone" aria-describedby="booking-popup-phone-error">
+                  </label>
+                  <p class="input-field__error text-body-s" id="booking-popup-phone-error" hidden></p>
+                </div>
+                <div class="input-field input-field--light">
+                  <label class="input-field__field">
+                    <input class="input-field__input text-body-s" type="email" name="email" placeholder="Email" autocomplete="email" aria-label="Email" aria-describedby="booking-popup-email-error">
+                  </label>
+                  <p class="input-field__error text-body-s" id="booking-popup-email-error" hidden></p>
+                </div>
+                <div class="input-field input-field--light">
+                  <label class="input-field__field">
+                    <input class="input-field__input text-body-s" type="text" name="comment" placeholder="Comment, if any" autocomplete="off" aria-label="Comment, if any" data-optional>
+                  </label>
+                </div>
+              </div>
+              <div class="booking-popup__consent" inert data-booking-popup-locked>
+                <label class="booking-popup__consent-row">
+                  <input class="checkbox checkbox--dark" type="checkbox" name="rules">
+                  <span class="booking-popup__consent-label text-body-s">I have read the rental rules</span>
+                </label>
+                <label class="booking-popup__consent-row">
+                  <input class="checkbox checkbox--dark" type="checkbox" name="consent">
+                  <span class="booking-popup__consent-label text-body-s">I agree to the processing of my personal&nbsp;data</span>
+                </label>
+              </div>
+              <div class="booking-popup__total">
+                <p class="booking-popup__total-row text-body-l" data-rental-row><span data-rental-label>Rental</span><span data-rental-amount>—</span></p>
+                <p class="booking-popup__total-row booking-popup__total-row--extra text-body-l" hidden data-extra-row><span data-extra-label></span><span data-extra-amount></span></p>
+                <p class="booking-popup__total-row booking-popup__total-row--sum text-h4" data-total-row><span>Total</span><span data-total-amount>—</span></p>
+                <p class="booking-popup__events text-body-s">Event pricing, call <a class="booking-popup__phone" href="tel:+35315550182">+353 1 555 0182</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="booking-popup__footer">
+        <p class="booking-popup__total-bar text-h4" data-total-bar><span>Total</span><span data-total-amount>—</span></p>
+        <button class="booking-popup__button button button--dark text-label-button" type="button" disabled data-booking-popup-button>
+          Leave a request
+          <svg class="button__border" aria-hidden="true"><rect class="button__fill" /><rect class="button__dash" /></svg>
+        </button>
+      </div>
+    </form>
+
+    <!-- Экран успеха (Figma: booking-success). Сменяет форму после нажатия
+         кнопки; орнаменты в углы ставит booking-popup.js, копируя из подвала. -->
+    <section class="booking-success" aria-labelledby="booking-success-title" hidden data-booking-success>
+      <div class="booking-success__content">
+        <h2 class="booking-success__title text-h2" id="booking-success-title" tabindex="-1">Request received</h2>
+        <div class="booking-success__summary">
+          <p class="booking-success__booked text-body-l" data-booking-success-booked></p>
+          <p class="booking-success__next text-body-l">We will call within the hour, confirm the booking and email you the payment link</p>
+        </div>
+        <div class="booking-success__info">
+          <p class="booking-success__address text-body-s">18 Alderwick Mews, entrance 1, 3rd floor</p>
+          <p class="booking-success__reminder text-body-s">Indoor shoes or studio slippers<br>The dressing room is free for an hour before the shoot</p>
+        </div>
+        <button class="booking-success__button button button--light text-label-button" type="button" data-booking-success-button>
+          Back to the site
+          <svg class="button__border" aria-hidden="true"><rect class="button__fill" /><rect class="button__dash" /></svg>
+        </button>
+      </div>
+    </section>
+  </dialog>
 </body>
 </html>

@@ -2703,6 +2703,15 @@ html.popup-open {
   gap: var(--space-text);
 }
 
+/* Попап зала (Figma: booking-popup--provence): зал задан, пилюль нет. */
+.booking-popup--room {
+  --popup-low: 82.4rem; /* без пилюль ниже */
+}
+
+.booking-popup--room .booking-popup__intro {
+  display: none;
+}
+
 /* Гаснет после выбора зала; от 1600 место остаётся. */
 .booking-popup__hint {
   text-align: center;
@@ -3194,6 +3203,10 @@ html.popup-open {
     --popup-low: 90.7rem; /* попап стал ниже */
   }
 
+  .booking-popup--room {
+    --popup-low: 83.6rem;
+  }
+
   .booking-popup__body {
     margin-top: calc(var(--space-tight) - var(--popup-gap));
   }
@@ -3211,6 +3224,11 @@ html.popup-open {
 
   .booking-popup__hint {
     min-height: 0;
+  }
+
+  /* В попапе зала в тех же 20 от заголовка стоят плашки. */
+  .booking-popup--room .booking-popup__columns {
+    margin-top: var(--space-tight);
   }
 }
 
@@ -3249,6 +3267,11 @@ html.popup-open {
 
   .booking-popup__header {
     padding-block: var(--space-page) var(--space-tight);
+  }
+
+  /* Длинное название зала переносится, а не заходит на крестик. */
+  .booking-popup--room .booking-popup__title {
+    padding-inline: calc(var(--size-booking-close) + var(--space-tight));
   }
 
   .popup-close {
@@ -3301,6 +3324,127 @@ html.popup-open {
   /* Сумма — только в закреплённой строке. */
   .booking-popup__total-row--sum {
     display: none;
+  }
+}
+
+/* Экран успеха (Figma: booking-success). Та же карточка, другой цвет и своя
+   высота; на низком окне сжимается место вокруг содержимого. */
+.booking-popup__form[hidden],
+.booking-success[hidden] {
+  display: none;
+}
+
+.booking-popup--success {
+  /* Высота кадра 1920 (на 1440 — 701), токена нет. */
+  height: min(93.4rem, 100dvh - 2 * var(--popup-margin));
+  background-color: var(--color-background-dark);
+}
+
+.booking-success {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding-inline: var(--space-page);
+  overflow: hidden auto;
+  color: var(--color-text-light);
+}
+
+.booking-success__content {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-title-text);
+  width: 100%;
+  max-width: var(--size-booking-success-content-width);
+  margin: auto;
+  text-align: center;
+}
+
+.booking-success__title {
+  outline: none;
+}
+
+.booking-success__summary,
+.booking-success__info {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: var(--space-text);
+}
+
+.booking-success__next,
+.booking-success__info {
+  color: var(--color-text-light-60);
+}
+
+.booking-success__button {
+  width: 100%;
+  max-width: var(--size-booking-success-button-width);
+}
+
+.booking-success__ornament {
+  --inset: var(--space-30);
+  position: absolute;
+  pointer-events: none;
+}
+
+.booking-success__ornament--lt,
+.booking-success__ornament--rt {
+  top: var(--inset);
+}
+
+.booking-success__ornament--lb,
+.booking-success__ornament--rb {
+  bottom: var(--inset);
+}
+
+.booking-success__ornament--lt,
+.booking-success__ornament--lb {
+  left: var(--inset);
+}
+
+.booking-success__ornament--rt,
+.booking-success__ornament--rb {
+  right: var(--inset);
+}
+
+.booking-success__ornament--rt {
+  transform: scaleX(-1);
+}
+
+.booking-success__ornament--lb {
+  transform: scaleY(-1);
+}
+
+.booking-success__ornament--rb {
+  transform: scale(-1);
+}
+
+/* На таком низком окне орнаменты задели бы текст. */
+@media (max-height: 559px) and (min-width: 744px), (max-height: 479px) {
+  .booking-success__ornament {
+    display: none;
+  }
+}
+
+@media (min-width: 744px) and (max-width: 1203px) {
+  .booking-popup--success {
+    height: min(73.9rem, 100dvh - 2 * var(--popup-margin)); /* кадр 768 */
+  }
+
+  .booking-success__ornament {
+    --inset: var(--space-page);
+  }
+}
+
+@media (max-width: 743px) {
+  .booking-popup--success {
+    height: 100%;
   }
 }
 
