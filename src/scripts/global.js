@@ -906,6 +906,12 @@ if (/iP(hone|ad|od)/.test(navigator.userAgent)
       full.unobserve(video);
       near.unobserve(video);
       video.muted = true;
+      // Скорость из data-play-rate (конверт сертификата — 1.1, решение
+      // 12 декабря 2026); load() сбрасывает playbackRate, поэтому ставится
+      // и defaultPlaybackRate.
+      const rate = parseFloat(video.dataset.playRate) || 1;
+      video.defaultPlaybackRate = rate;
+      video.playbackRate = rate;
       const started = video.play();
       if (started) started.catch(() => showEnd(video));
     });

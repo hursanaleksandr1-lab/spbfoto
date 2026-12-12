@@ -1155,18 +1155,18 @@
 
 /* ==========================================================================
    TimelineItem — пункт таймлайна (Figma: TimelineItem; сертификаты, съёмки).
-   Слева орнамент шириной size/timeline-ornament: звезда (size/timeline-star),
-   завиток, линия до следующего пункта, завиток над следующей звездой —
-   у последнего пункта только звезда. Справа через space/timeline-gap текст:
-   поле сверху space/timeline-text-top, заголовок H4 → space/20 → описание
-   Body S. Шаг на десктопе не меньше size/timeline-step-min; до 1203 шаг
-   по тексту, под пунктом space/group, заголовок → описание space/text
+   Слева ListMarker в колонке его ширины, по середине строки заголовка
+   (место прежней звезды size/timeline-star); орнамент с завитками и линией
+   снят 12 декабря 2026. Справа через space/inline-gap, как в RoomPrices,
+   текст: поле сверху space/timeline-text-top, заголовок H4 → space/20 →
+   описание Body S. Шаг на десктопе не меньше size/timeline-step-min; до 1203
+   шаг по тексту, под пунктом space/group, заголовок → описание space/text
    (кадры 1180 / 768 / 360). Цвет: --light на бордовом, --dark на светлом.
    ========================================================================== */
 
 .timeline-item {
   display: flex;
-  gap: var(--space-timeline-gap);
+  gap: var(--space-inline-gap);
   min-height: var(--size-timeline-step-min);
 }
 
@@ -1188,42 +1188,12 @@
   display: flex;
   flex: none;
   flex-direction: column;
-  align-items: center;
-  width: var(--size-timeline-ornament);
+  width: var(--size-list-marker-width);
 }
 
-/* Двойной класс: общий .decorative-star ниже в файле задаёт свои размер
-   и цвет. */
-.timeline-item .timeline-item__star {
-  flex: none;
-  width: var(--size-timeline-star);
-  height: auto;
-  aspect-ratio: 17 / 30;
+.timeline-item .timeline-item__marker {
+  margin-top: calc(var(--size-timeline-star) * 30 / 17 / 2 - var(--size-list-marker-height) / 2);
   fill: var(--timeline-line);
-}
-
-.timeline-item__curl {
-  flex: none;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 20 / 18.5;
-  overflow: visible;
-  fill: none;
-  stroke: var(--timeline-line);
-  stroke-width: 1px;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
-}
-
-.timeline-item__curl path {
-  vector-effect: non-scaling-stroke;
-}
-
-.timeline-item__line {
-  flex: 1;
-  width: 1px;
-  background-color: var(--timeline-line);
 }
 
 .timeline-item__text {
@@ -2483,6 +2453,18 @@
 .certificate__text {
   width: 100%;
   max-width: var(--size-cert-text);
+}
+
+/* Число в мелкой строке над кнопкой (срок «3 months»): на ступень выше
+   строки — Body L; на 360, где Body L и Body S оба 14, размером H4 (16). */
+.certificate__cta-number {
+  font-size: var(--font-body-l);
+}
+
+@media (max-width: 743px) {
+  .certificate__cta-number {
+    font-size: var(--font-h4);
+  }
 }
 
 .certificate__cta {

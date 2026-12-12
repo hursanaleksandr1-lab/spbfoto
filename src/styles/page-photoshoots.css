@@ -225,7 +225,7 @@
 /* ==========================================================================
    Что входит и путь до фото (Figma: sessions). Раскладка плашек — общая
    .sessions в components.css. Светлая плашка — сетка: слева заголовок,
-   справа список, «You can add» (сдвиг space/timeline-text-indent) и доплаты.
+   справа список, «You can add» (сдвиг на колонку маркера и space/inline-gap) и доплаты.
    Заголовок стоит в строке списка, поэтому липкий ход кончается у низа
    последнего пункта, до «You can add» (решение 9 декабря 2026).
    В бордовой — до низа плашки.
@@ -251,7 +251,7 @@
 
 .sessions__subhead {
   padding-top: var(--space-group);
-  padding-left: var(--space-timeline-text-indent);
+  padding-left: calc(var(--size-list-marker-width) + var(--space-inline-gap));
 }
 
 .sessions__add-ons {
