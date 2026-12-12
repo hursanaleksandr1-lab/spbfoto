@@ -1786,6 +1786,38 @@
   stroke-dasharray: 5 3;
 }
 
+/* Safari до 18.2 (старые iPhone) не знает text-box: над буквами и под ними
+   оставались пустые поля строк, и подпись с значением расходились на 22
+   вместо 15 (снимок с iPhone, 12 декабря 2026). Та же обрезка
+   отрицательными полями; доли em — из метрик Source Sans 3 (подъём 1,024,
+   спуск 0,4, прописные 0,66) при высоте строки 1,4 и 1,1, как у подписей
+   жанров на съёмках. */
+/* На мобильном подпись карточки — стилем H4 (решение 12 декабря 2026). */
+@media (max-width: 743px) {
+  .room-spec-card__eyebrow {
+    font-size: var(--font-h4);
+    line-height: 1.1;
+  }
+}
+
+@supports not (text-box: trim-both cap alphabetic) {
+  .room-spec-card__eyebrow {
+    margin-block: -0.352em -0.388em;
+  }
+
+  .room-spec-card__value {
+    margin-block: -0.202em -0.238em;
+  }
+}
+
+@supports not (text-box: trim-both cap alphabetic) {
+  @media (max-width: 743px) {
+    .room-spec-card__eyebrow {
+      margin-block: -0.202em -0.238em;
+    }
+  }
+}
+
 /* ==========================================================================
    RoomScheme — схема зала сверху (Figma: RoomScheme). Схема не обрезается:
    рамка берёт пропорцию картинки. Внутри сплошная светлая рамка на отступе
@@ -3179,6 +3211,24 @@ html.popup-open {
 
 .booking-popup__phone {
   white-space: nowrap;
+}
+
+/* «rental rules» у галочки — ссылка на правила, подчёркнута (решение
+   12 декабря 2026). Открывается в новой вкладке: выбранное в попапе
+   не теряется. Цвет и кегль — от подписи, при наведении — полный цвет. */
+.booking-popup__rules-link {
+  text-decoration: underline;
+  transition: color var(--duration-hover) var(--ease-hover);
+}
+
+@media (hover: hover) {
+  .booking-popup__rules-link:hover {
+    color: var(--color-text-dark);
+  }
+}
+
+.booking-popup__rules-link:focus-visible {
+  color: var(--color-text-dark);
 }
 
 .booking-popup__footer {

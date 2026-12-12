@@ -348,8 +348,3 @@
   padding-inline: var(--space-cta-inner-x);
 }
 
-@media (min-width: 1204px) {
-  .certificate__break {
-    display: none;
-  }
-}
