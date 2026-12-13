@@ -2455,18 +2455,6 @@
   max-width: var(--size-cert-text);
 }
 
-/* Число в мелкой строке над кнопкой (срок «3 months»): на ступень выше
-   строки — Body L; на 360, где Body L и Body S оба 14, размером H4 (16). */
-.certificate__cta-number {
-  font-size: var(--font-body-l);
-}
-
-@media (max-width: 743px) {
-  .certificate__cta-number {
-    font-size: var(--font-h4);
-  }
-}
-
 .certificate__cta {
   gap: var(--space-tight);
 }
