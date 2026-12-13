@@ -8,11 +8,11 @@
   <link rel="preload" href="fonts/source-sans-3-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles/global.css?v=2026-12-13a">
   <link rel="stylesheet" href="styles/components.css?v=2026-12-13a">
-  <link rel="stylesheet" href="styles/page-home.css?v=2026-12-11b">
+  <link rel="stylesheet" href="styles/page-home.css?v=2026-12-14b">
   <script src="scripts/global.js?v=2026-12-12a" defer></script>
   <script src="scripts/form-check.js?v=2026-12-11a" defer></script>
   <script src="scripts/booking-popup.js?v=2026-12-11j" defer></script>
-  <script src="scripts/page-home.js?v=2026-12-11b" defer></script>
+  <script src="scripts/page-home.js?v=2026-12-14b" defer></script>
 </head>
 <body>
   <header class="header" data-header>
@@ -499,8 +499,15 @@
             </div>
           </div>
         </div>
-        <div class="contacts__map">
-          <img class="contacts__map-image" src="images/contacts/map-placeholder-1920.jpg" srcset="images/contacts/map-placeholder-960.jpg 960w, images/contacts/map-placeholder-1920.jpg 1920w" sizes="100vw" width="1920" height="758" alt="Map of Dublin city centre around the studio" loading="lazy" decoding="async">
+        <!-- Карта-имитация (решения 14 декабря 2026): склеенная картинка OSM
+             вокруг метки (zoom 17), тянется в пределах картинки, без зума.
+             Координаты метки в пикселях картинки — data-marker. -->
+        <div class="contacts__map map-view" data-map-view tabindex="0" role="region" aria-label="Map: the studio in Dublin 8. Drag or use arrow keys to move">
+          <img class="map-view__image" data-map-image data-marker="1279.8 512.5" src="images/contacts/map-z17.webp" width="2560" height="1024" alt="" draggable="false" loading="lazy" decoding="async">
+          <svg class="map-view__marker" data-map-marker viewBox="0 0 40 50" aria-hidden="true">
+            <path class="map-view__marker-pin" d="M20 49C20 49 2 30.5 2 19a18 18 0 0 1 36 0c0 11.5-18 30-18 30Z" />
+            <circle class="map-view__marker-dot" cx="20" cy="19" r="7" />
+          </svg>
           <p class="contacts__map-credit">© OpenStreetMap contributors</p>
         </div>
       </div>

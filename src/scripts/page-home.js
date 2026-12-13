@@ -353,3 +353,181 @@
   if (document.fonts) document.fonts.ready.then(measure);
   measure();
 })();
+
+// ---------- Карта в контактах ----------
+// Имитация встроенной карты (решения 14 декабря 2026): одна склеенная картинка
+// OSM, метка привязана к точке карты. Карта тянется мышью и пальцем с инерцией
+// только в пределах картинки, у края пружинит. Зума нет. На телефоне
+// вертикальный жест листает страницу (touch-action: pan-y).
+(() => {
+  const view = document.querySelector('[data-map-view]');
+  if (!view) return;
+
+  const img = view.querySelector('[data-map-image]');
+  const marker = view.querySelector('[data-map-marker]');
+  const card = view.closest('.contacts__body')?.querySelector('.address-card');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const RUBBER = 0.35;
+  const FRICTION = 0.94;
+  const [MX, MY] = img.dataset.marker.split(' ').map(Number);
+  const IW = Number(img.getAttribute('width'));
+  const IH = Number(img.getAttribute('height'));
+
+  let s = 1; // больше 1 только на экранах шире картинки
+  let ox = 0;
+  let oy = 0;
+  let cw = 0;
+  let ch = 0;
+  let pinW = 0;
+  let pinH = 0;
+  let touched = false;
+  let frame = 0;
+  let drag = null;
+
+  const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
+  const rubber = (v, min, max) => {
+    if (v < min) return min - (min - v) * RUBBER;
+    if (v > max) return max + (v - max) * RUBBER;
+    return v;
+  };
+  const bounds = () => ({ minX: cw - IW * s, maxX: 0, minY: ch - IH * s, maxY: 0 });
+
+  const render = () => {
+    img.style.transform = `translate3d(${ox}px, ${oy}px, 0) scale(${s})`;
+    marker.style.transform = `translate3d(${ox + MX * s - pinW / 2}px, ${oy + MY * s - pinH}px, 0)`;
+  };
+
+  // Где стоит метка при открытии: на широких — посередине свободной от
+  // карточки части справа, на мобильном — посередине видимой под карточкой.
+  const home = () => {
+    const box = view.getBoundingClientRect();
+    const cr = card ? card.getBoundingClientRect() : null;
+    let x = cw / 2;
+    let y = ch / 2 + pinH / 2;
+    if (cr && cr.bottom > box.top && cr.top < box.top + ch && cr.right < box.right - pinW) {
+      if (cr.bottom - box.top < ch * 0.5) {
+        const covered = cr.bottom - box.top;
+        y = covered + (ch - covered) / 2 + pinH / 2;
+      } else {
+        x = (cr.right - box.left + cw) / 2;
+      }
+    }
+    const b = bounds();
+    ox = clamp(x - MX * s, b.minX, b.maxX);
+    oy = clamp(y - MY * s, b.minY, b.maxY);
+  };
+
+  const measure = () => {
+    cw = view.clientWidth;
+    ch = view.clientHeight;
+    const pr = marker.getBoundingClientRect();
+    pinW = pr.width;
+    pinH = pr.height;
+    s = Math.max(cw / IW, ch / IH, 1);
+    if (!touched) {
+      home();
+    } else {
+      const b = bounds();
+      ox = clamp(ox, b.minX, b.maxX);
+      oy = clamp(oy, b.minY, b.maxY);
+    }
+    render();
+  };
+
+  const stopGlide = () => {
+    cancelAnimationFrame(frame);
+    frame = 0;
+  };
+
+  // Инерция после броска; за краем — пружина обратно.
+  const glide = (vx, vy) => {
+    stopGlide();
+    let last = performance.now();
+    const axis = (pos, v, min, max, dt) => {
+      if (pos < min || pos > max) {
+        const edge = pos < min ? min : max;
+        pos += (edge - pos) * Math.min(0.2 * dt, 1);
+        if (Math.abs(edge - pos) < 0.3) pos = edge;
+        return [pos, 0];
+      }
+      return [pos + v * dt, v * FRICTION ** dt];
+    };
+    const step = (now) => {
+      const dt = Math.min((now - last) / 16.67, 3);
+      last = now;
+      const b = bounds();
+      [ox, vx] = axis(ox, vx, b.minX, b.maxX, dt);
+      [oy, vy] = axis(oy, vy, b.minY, b.maxY, dt);
+      render();
+      const inside = ox >= b.minX && ox <= b.maxX && oy >= b.minY && oy <= b.maxY;
+      if (inside && Math.abs(vx) < 0.05 && Math.abs(vy) < 0.05) {
+        frame = 0;
+        return;
+      }
+      frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+  };
+
+  view.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 || !view.classList.contains('is-ready')) return;
+    stopGlide();
+    touched = true;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, ox, oy, samples: [[e.timeStamp, e.clientX, e.clientY]] };
+    view.setPointerCapture(e.pointerId);
+    view.classList.add('is-dragging');
+  });
+
+  view.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const b = bounds();
+    ox = rubber(drag.ox + e.clientX - drag.x, b.minX, b.maxX);
+    oy = rubber(drag.oy + e.clientY - drag.y, b.minY, b.maxY);
+    drag.samples.push([e.timeStamp, e.clientX, e.clientY]);
+    if (drag.samples.length > 5) drag.samples.shift();
+    render();
+  });
+
+  const endDrag = (e, cancelled) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    view.classList.remove('is-dragging');
+    let vx = 0;
+    let vy = 0;
+    const smp = drag.samples;
+    const [t0, x0, y0] = smp[0];
+    const [t1, x1, y1] = smp[smp.length - 1];
+    // Пауза перед отпусканием гасит бросок.
+    if (!cancelled && !motion.matches && t1 - t0 > 0 && e.timeStamp - t1 < 80) {
+      vx = ((x1 - x0) / (t1 - t0)) * 16.67;
+      vy = ((y1 - y0) / (t1 - t0)) * 16.67;
+    }
+    drag = null;
+    glide(vx, vy);
+  };
+
+  view.addEventListener('pointerup', (e) => endDrag(e, false));
+  view.addEventListener('pointercancel', (e) => endDrag(e, true));
+  view.addEventListener('lostpointercapture', (e) => endDrag(e, true));
+
+  view.addEventListener('keydown', (e) => {
+    const STEP = 100;
+    const moves = { ArrowLeft: [STEP, 0], ArrowRight: [-STEP, 0], ArrowUp: [0, STEP], ArrowDown: [0, -STEP] };
+    if (e.target !== view || !moves[e.key] || !view.classList.contains('is-ready')) return;
+    e.preventDefault();
+    touched = true;
+    stopGlide();
+    const b = bounds();
+    ox = clamp(ox + moves[e.key][0], b.minX, b.maxX);
+    oy = clamp(oy + moves[e.key][1], b.minY, b.maxY);
+    render();
+  });
+
+  const start = () => {
+    view.classList.add('is-ready');
+    measure();
+    new ResizeObserver(() => measure()).observe(view);
+  };
+
+  if (img.complete && img.naturalWidth) start();
+  else img.addEventListener('load', start, { once: true });
+})();
