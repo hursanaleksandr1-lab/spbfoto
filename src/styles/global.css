@@ -207,8 +207,8 @@
   --size-room-cta-button-width: round(42rem, 1px);
   --size-room-cta-paragraph-width: round(66rem, 1px);
   --space-room-gallery-top: round(10.3rem, 1px);
-  --size-list-marker-width: round(0.9rem, 1px);
-  --size-list-marker-height: round(1.6rem, 1px);
+  --size-list-marker-width: round(1.2rem, 1px);
+  --size-list-marker-height: round(2.1rem, 1px);
   --size-accordion-marker: round(1.6rem, 1px);
   --space-three-card-row-inset: round(clamp(0px, calc(1px + -1 * (100vw - 1440px) / 480), 1px), 1px);
   --size-room-cta-corner-border: round(30rem, 1px);
@@ -383,8 +383,8 @@
     --size-room-cta-button-width: 31.5rem;
     --size-room-cta-paragraph-width: 49.5rem;
     --space-room-gallery-top: 7.7rem;
-    --size-list-marker-width: 0.7rem;
-    --size-list-marker-height: 1.2rem;
+    --size-list-marker-width: 0.9rem;
+    --size-list-marker-height: 1.6rem;
     --size-accordion-marker: 1.2rem;
     --space-three-card-row-inset: 0px;
     --size-room-cta-corner-border: 15rem;
@@ -473,8 +473,8 @@
     --size-footer-button-width: 23.6rem;
     --size-review-card-width: 29rem;
     --size-room-spec-side-width: 10.5rem;
-    --size-list-marker-width: 0.5rem;
-    --size-list-marker-height: 0.9rem;
+    --size-list-marker-width: 0.7rem;
+    --size-list-marker-height: 1.2rem;
     --size-room-cta-corner-border: 11rem;
     --size-calendar-day: 4rem;
     --size-calendar-day-circle: 3.6rem;
@@ -669,6 +669,14 @@ ol {
 /* Выделенное число внутри строки: тот же кегль, SemiBold. */
 .text-strong {
   font-weight: var(--font-weight-strong);
+}
+
+/* Принудительный перенос между частями текста (решение 14 декабря 2026).
+   Не <br>: через него Chrome не выравнивает строки (balance, pretty), а
+   каждый блок выравнивается сам. */
+.text-line {
+  display: block;
+  text-wrap: balance;
 }
 
 .text-body-s {

@@ -357,8 +357,8 @@
 // ---------- Карта в контактах ----------
 // Имитация встроенной карты (решения 14 декабря 2026): одна склеенная картинка
 // OSM, метка привязана к точке карты. Карта тянется мышью и пальцем с инерцией
-// только в пределах картинки, у края пружинит. Зума нет. На телефоне
-// вертикальный жест листает страницу (touch-action: pan-y).
+// только в пределах картинки, у края пружинит. Зума нет. На телефоне жест
+// достаётся либо карте, либо странице — по первому движению пальца.
 (() => {
   const view = document.querySelector('[data-map-view]');
   if (!view) return;
@@ -469,27 +469,24 @@
     frame = requestAnimationFrame(step);
   };
 
-  view.addEventListener('pointerdown', (e) => {
-    if (e.button !== 0 || !view.classList.contains('is-ready')) return;
+  // Общее для мыши и пальца: начало, ход и конец перетаскивания.
+  const beginDrag = (x, y, t) => {
     stopGlide();
     touched = true;
-    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, ox, oy, samples: [[e.timeStamp, e.clientX, e.clientY]] };
-    view.setPointerCapture(e.pointerId);
+    drag = { x, y, ox, oy, samples: [[t, x, y]] };
     view.classList.add('is-dragging');
-  });
+  };
 
-  view.addEventListener('pointermove', (e) => {
-    if (!drag || e.pointerId !== drag.id) return;
+  const moveDrag = (x, y, t) => {
     const b = bounds();
-    ox = rubber(drag.ox + e.clientX - drag.x, b.minX, b.maxX);
-    oy = rubber(drag.oy + e.clientY - drag.y, b.minY, b.maxY);
-    drag.samples.push([e.timeStamp, e.clientX, e.clientY]);
+    ox = rubber(drag.ox + x - drag.x, b.minX, b.maxX);
+    oy = rubber(drag.oy + y - drag.y, b.minY, b.maxY);
+    drag.samples.push([t, x, y]);
     if (drag.samples.length > 5) drag.samples.shift();
     render();
-  });
+  };
 
-  const endDrag = (e, cancelled) => {
-    if (!drag || e.pointerId !== drag.id) return;
+  const finishDrag = (t, cancelled) => {
     view.classList.remove('is-dragging');
     let vx = 0;
     let vy = 0;
@@ -497,7 +494,7 @@
     const [t0, x0, y0] = smp[0];
     const [t1, x1, y1] = smp[smp.length - 1];
     // Пауза перед отпусканием гасит бросок.
-    if (!cancelled && !motion.matches && t1 - t0 > 0 && e.timeStamp - t1 < 80) {
+    if (!cancelled && !motion.matches && t1 - t0 > 0 && t - t1 < 80) {
       vx = ((x1 - x0) / (t1 - t0)) * 16.67;
       vy = ((y1 - y0) / (t1 - t0)) * 16.67;
     }
@@ -505,9 +502,73 @@
     glide(vx, vy);
   };
 
-  view.addEventListener('pointerup', (e) => endDrag(e, false));
-  view.addEventListener('pointercancel', (e) => endDrag(e, true));
-  view.addEventListener('lostpointercapture', (e) => endDrag(e, true));
+  // Мышь и перо — pointer-события; палец — touch-события ниже.
+  let pointerId = null;
+
+  view.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'touch' || e.button !== 0 || !view.classList.contains('is-ready')) return;
+    pointerId = e.pointerId;
+    beginDrag(e.clientX, e.clientY, e.timeStamp);
+    view.setPointerCapture(e.pointerId);
+  });
+
+  view.addEventListener('pointermove', (e) => {
+    if (drag && e.pointerId === pointerId) moveDrag(e.clientX, e.clientY, e.timeStamp);
+  });
+
+  const endPointer = (e, cancelled) => {
+    if (!drag || e.pointerId !== pointerId) return;
+    pointerId = null;
+    finishDrag(e.timeStamp, cancelled);
+  };
+
+  view.addEventListener('pointerup', (e) => endPointer(e, false));
+  view.addEventListener('pointercancel', (e) => endPointer(e, true));
+  view.addEventListener('lostpointercapture', (e) => endPointer(e, true));
+
+  // Палец: направление решает первое движение. Больше по горизонтали — жест
+  // целиком у карты (страница не листается, карта ходит в обе стороны);
+  // больше по вертикали — жест целиком у страницы, карта стоит. Два пальца —
+  // всегда страница.
+  let touch = null;
+
+  view.addEventListener('touchstart', (e) => {
+    if (!view.classList.contains('is-ready')) return;
+    if (e.touches.length !== 1) {
+      if (touch && touch.lock === 'map' && drag) finishDrag(e.timeStamp, true);
+      touch = null;
+      return;
+    }
+    stopGlide();
+    const t = e.touches[0];
+    touch = { id: t.identifier, x: t.clientX, y: t.clientY, lock: null };
+  }, { passive: true });
+
+  view.addEventListener('touchmove', (e) => {
+    if (!touch) return;
+    const t = [...e.changedTouches].find((c) => c.identifier === touch.id);
+    if (!t) return;
+    if (!touch.lock) {
+      const dx = t.clientX - touch.x;
+      const dy = t.clientY - touch.y;
+      if (Math.hypot(dx, dy) < 4) return;
+      touch.lock = Math.abs(dx) > Math.abs(dy) ? 'map' : 'page';
+      if (touch.lock === 'map') beginDrag(touch.x, touch.y, e.timeStamp);
+    }
+    if (touch.lock !== 'map') return;
+    if (e.cancelable) e.preventDefault();
+    moveDrag(t.clientX, t.clientY, e.timeStamp);
+  }, { passive: false });
+
+  const endTouch = (e, cancelled) => {
+    if (!touch) return;
+    if (![...e.changedTouches].some((c) => c.identifier === touch.id)) return;
+    if (touch.lock === 'map' && drag) finishDrag(e.timeStamp, cancelled);
+    touch = null;
+  };
+
+  view.addEventListener('touchend', (e) => endTouch(e, false));
+  view.addEventListener('touchcancel', (e) => endTouch(e, true));
 
   view.addEventListener('keydown', (e) => {
     const STEP = 100;

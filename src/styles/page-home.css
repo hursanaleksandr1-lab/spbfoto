@@ -722,7 +722,6 @@
    по центру. Метка и подпись не двигаются вместе с картой. */
 .map-view {
   cursor: grab;
-  touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
