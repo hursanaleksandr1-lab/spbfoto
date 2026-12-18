@@ -19,10 +19,13 @@ window.formCheck = (() => {
 
   // Сообщения: пустое — как в ките (Input Field, Error); неверная почта
   // и телефон — свои строки (черновик, в ките их нет).
+  // Язык сообщений — по lang страницы (русская версия с 18 декабря 2026).
+  const RU = document.documentElement.lang.startsWith('ru');
+  const REQUIRED = RU ? 'Обязательное поле' : 'This field is required';
   const rules = {
-    email: { check: isEmail, wrong: 'Enter a valid email' },
-    name: { check: (value) => value !== '', wrong: 'This field is required' },
-    tel: { check: isPhone, wrong: 'Enter a valid phone number' },
+    email: { check: isEmail, wrong: RU ? 'Введите корректную почту' : 'Enter a valid email' },
+    name: { check: (value) => value !== '', wrong: REQUIRED },
+    tel: { check: isPhone, wrong: RU ? 'Введите корректный номер телефона' : 'Enter a valid phone number' },
   };
 
   const showError = (input, message) => {
@@ -42,7 +45,7 @@ window.formCheck = (() => {
     // Необязательное поле (data-optional: комментарий в попапе брони).
     if ('optional' in input.dataset) return '';
     if (ruleOf(input).check(value)) return '';
-    return value === '' ? 'This field is required' : ruleOf(input).wrong;
+    return value === '' ? REQUIRED : ruleOf(input).wrong;
   };
 
   // Вешает проверку на поля формы; возвращает «всё ли заполнено верно

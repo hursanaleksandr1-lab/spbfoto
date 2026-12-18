@@ -49,7 +49,8 @@ if (/iP(hone|ad|od)/.test(navigator.userAgent)
   const setState = (open) => {
     header.classList.toggle('header--open', open);
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    const ru = document.documentElement.lang.startsWith('ru');
+    toggle.setAttribute('aria-label', open ? (ru ? 'Закрыть меню' : 'Close menu') : (ru ? 'Открыть меню' : 'Open menu'));
   };
 
   // Плашка меняет ширину и высоту одновременно; содержимое меню проявляется

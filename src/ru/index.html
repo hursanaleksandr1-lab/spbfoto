@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Свет в окне — фотостудия</title>
+  <link rel="alternate" hreflang="en" href="../">
+  <link rel="alternate" hreflang="ru" href="./">
+  <link rel="preload" href="../fonts/lora-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/source-sans-3-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/lora-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/source-sans-3-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles/global.css?v=2026-12-18a">
+  <link rel="stylesheet" href="../styles/components.css?v=2026-12-18a">
+  <link rel="stylesheet" href="../styles/page-home.css?v=2026-12-14c">
+  <script src="../scripts/global.js?v=2026-12-18a" defer></script>
+  <script src="../scripts/form-check.js?v=2026-12-18a" defer></script>
+  <script src="../scripts/booking-popup.js?v=2026-12-18b" defer></script>
+  <script src="../scripts/page-home.js?v=2026-12-14c" defer></script>
+</head>
+<body>
+  <header class="header" data-header>
+    <div class="header__bar" aria-hidden="true">
+      <svg class="header__shape" data-header-shape>
+        <defs>
+          <path data-corner="lt" d="M10.7646 23.8945H0.00683594C0.00400178 23.7351 0 23.5747 0 23.4131C4.70626e-05 14.9891 3.8957 9.48945 5.84375 7.79199V4.39746H6.38184C8.80245 4.39746 10.7646 2.42855 10.7646 0V23.8945Z" />
+          <path data-corner="lb" d="M10.7646 23.8955C10.7646 21.4708 8.80249 19.5049 6.38184 19.5049H5.84375V16.1152C3.89562 14.4203 0 8.92885 0 0.518555C9.72767e-07 0.344433 0.00453444 0.171615 0.0078125 0H10.7646V23.8955Z" />
+          <path data-corner="rt" d="M0 0C6.0363e-05 2.42843 1.96238 4.39725 4.38281 4.39746H4.9209V7.79199C6.86888 9.48922 10.7646 14.9887 10.7646 23.4131C10.7646 23.5747 10.7606 23.7351 10.7578 23.8945H0V0Z" />
+          <path data-corner="rb" d="M10.7646 0.518555C10.7646 8.92923 6.86894 14.4206 4.9209 16.1152V19.5049H4.38281C1.96234 19.5051 0 21.4709 0 23.8955V0H10.7578C10.7611 0.171612 10.7646 0.344436 10.7646 0.518555Z" />
+        </defs>
+        <path class="header__shape-path" />
+      </svg>
+    </div>
+
+    <nav class="header__nav" id="header-menu" aria-label="Главное меню">
+      <a class="header__link menu-item text-label-nav" href="#rooms">Залы</a>
+      <a class="header__link menu-item text-label-nav" href="../pages/photoshoots.html">Съёмки</a>
+      <a class="header__link menu-item text-label-nav" href="../pages/rules.html">Правила</a>
+      <a class="header__link menu-item text-label-nav" href="#contacts">Контакты</a>
+    </nav>
+
+    <a class="header__logo logo" href="./" aria-label="Свет в окне, главная страница">
+      <img class="logo__mark" src="../images/logo-mark.svg" alt="" width="53" height="63">
+      <img class="logo__mark logo__mark--mobile" src="../images/logo-mark-mobile.svg" alt="" width="35" height="42">
+    </a>
+
+    <div class="header__actions">
+      <a class="header__phone menu-item text-label-nav" href="tel:+79315550862">+7 931 555-08-62</a>
+      <div class="header__lang" aria-label="Язык">
+        <a class="header__lang-en menu-item menu-item--dimmed text-label-nav" href="../" lang="en" hreflang="en">En</a>
+        <span class="header__lang-divider menu-item menu-item--dimmed text-label-nav" aria-hidden="true">·</span>
+        <a class="header__lang-ru menu-item text-label-nav" href="./" lang="ru" aria-current="true">Ru</a>
+      </div>
+      <a class="header-button text-label-button" href="#booking">
+        Забронировать
+        <svg class="header-button__border" aria-hidden="true"><rect /></svg>
+      </a>
+    </div>
+
+    <button class="header__toggle menu-toggle" type="button" aria-expanded="false" aria-controls="header-menu" aria-label="Открыть меню" data-header-toggle>
+      <span class="menu-toggle__line"></span>
+      <span class="menu-toggle__line"></span>
+      <span class="menu-toggle__line"></span>
+    </button>
+  </header>
+
+  <main class="page">
+
+    <!-- Первый экран. Сейчас фото; потом здесь будет видео, фото станет его poster. -->
+    <section class="hero" id="top" aria-label="Свет в окне">
+      <div class="hero__media" data-hero-media aria-hidden="true">
+        <img class="hero__image"
+             src="../images/hero/hero-1600.jpg"
+             srcset="../images/hero/hero-900.jpg 900w, ../images/hero/hero-1600.jpg 1600w, ../images/hero/hero-2500.jpg 2500w"
+             sizes="100vw" alt="" width="2500" height="1666" fetchpriority="high">
+      </div>
+
+      <div class="hero__content">
+        <h1 class="hero__title text-h1">Арендуйте эпоху на час</h1>
+        <div class="hero__lead">
+          <p class="hero__text text-body-l">Фотостудия «Свет в окне» в Ламповом переулке</p>
+          <a class="hero__button button button--dark text-label-button" href="#booking">
+            Забронировать
+            <svg class="button__border" aria-hidden="true"><rect class="button__fill" /><rect class="button__dash" /></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero__scroll">
+        <a class="hero__scroll-link" href="#rooms" aria-label="Прокрутить к следующему разделу" data-scroll-next>
+          <img class="hero__scroll-hint" src="../images/hero/scroll-hint.svg" alt="" width="46" height="16">
+        </a>
+      </div>
+    </section>
+
+    <!-- Залы (Figma: rooms, RoomTile). Изнанка — только при наведении курсором и на ширине от 1204;
+         без наведения карточка сразу ведёт на страницу зала (решение 6 декабря 2026). -->
+    <section class="rooms" id="rooms" aria-labelledby="rooms-title">
+      <svg class="rooms__defs" aria-hidden="true" focusable="false">
+        <defs>
+          <path id="curl-arrow" d="M0.415047 12.6518C0.142919 12.6987 -0.0396485 12.9574 0.00726995 13.2295C0.0541884 13.5016 0.312826 13.6842 0.584953 13.6373L0.5 13.1445L0.415047 12.6518ZM16 3.64453L16.495 3.71525L16 3.64453ZM0.5 13.1445L0.584953 13.6373C3.03509 13.2148 6.75916 12.2279 9.98446 10.6301C11.5975 9.83097 13.1065 8.86901 14.2698 7.73177C15.4342 6.59355 16.2747 5.25693 16.495 3.71525L16 3.64453L15.505 3.57382C15.3253 4.83214 14.6325 5.97885 13.5708 7.01668C12.5081 8.05548 11.0983 8.96227 9.54054 9.734C6.42418 11.2779 2.79825 12.2409 0.415047 12.6518L0.5 13.1445ZM16 3.64453L16.495 3.71525C16.6273 2.78925 16.5709 2.02225 16.32 1.41965C16.0618 0.799715 15.6111 0.388488 15.0423 0.175832C13.9601 -0.22876 12.5321 0.109359 11.2223 0.733908C9.88279 1.37264 8.53074 2.37455 7.53889 3.50042C6.56376 4.6073 5.85302 5.9321 6.00347 7.2033L6.5 7.14454L6.99653 7.08577C6.89698 6.24455 7.37374 5.20065 8.28924 4.16146C9.18801 3.14124 10.4297 2.21971 11.6527 1.63654C12.9054 1.0392 14.0086 0.856969 14.6921 1.11251C15.0061 1.22991 15.2468 1.44387 15.3968 1.8041C15.5541 2.18167 15.6227 2.74982 15.505 3.57382L16 3.64453ZM6.5 7.14454L6.00347 7.2033C6.09342 7.96338 6.66489 8.54094 7.39646 8.96337C8.14016 9.39281 9.14849 9.72297 10.3245 9.95638C12.6826 10.4244 15.829 10.5253 19.1787 10.1635C25.8492 9.44293 33.5307 6.86172 37.4069 1.43515L37 1.14453L36.5931 0.853912C32.9693 5.92734 25.6508 8.45855 19.0713 9.16923C15.796 9.52302 12.7549 9.41921 10.5192 8.97551C9.39839 8.75307 8.50828 8.45063 7.89651 8.09738C7.27261 7.73711 7.03158 7.3819 6.99653 7.08577L6.5 7.14454ZM37.4932 1.06233C37.4478 0.789947 37.1902 0.605937 36.9178 0.651334L32.479 1.39113C32.2066 1.43653 32.0226 1.69414 32.068 1.96653C32.1134 2.23891 32.371 2.42292 32.6434 2.37752L36.589 1.71993L37.2466 5.6655C37.292 5.93789 37.5496 6.1219 37.822 6.0765C38.0944 6.0311 38.2784 5.77349 38.233 5.5011L37.4932 1.06233Z" />
+      <path vector-effect="non-scaling-stroke" id="room-tile-line-victorian" transform="translate(20 20)" d="M354.774 0H45.2261V8C45.2261 28.4345 28.6607 45 8.22613 45H0V801H8.22612C28.6607 801 45.2261 817.565 45.2261 838V846H354.774V838C354.774 817.565 371.339 801 391.774 801H400V45H391.774C371.339 45 354.774 28.4345 354.774 8V0Z" />
+          <path vector-effect="non-scaling-stroke" id="room-tile-line-provence" transform="translate(20 20)" d="M400 200C400 89.5431 310.457 0 200 0C89.5431 0 0 89.5431 0 200V646C0 756.457 89.5431 846 200 846C310.457 846 400 756.457 400 646V200Z" />
+          <path vector-effect="non-scaling-stroke" id="room-tile-line-library" transform="translate(20 20)" d="M200 0C241.11 0 277.156 21.7485 297.237 54.4629L303.092 64H371C387.016 64 400 76.9837 400 93V753C400 769.016 387.016 782 371 782H303.092L297.237 791.537C277.156 824.252 241.11 846 200 846C158.89 846 122.844 824.252 102.763 791.537L96.9082 782H29C12.9838 782 0 769.016 0 753V93C0 76.9837 12.9838 64 29 64H96.9082L102.763 54.4629C122.844 21.7485 158.89 0 200 0Z" />
+          <path vector-effect="non-scaling-stroke" id="room-tile-line-cyclorama" transform="translate(20 20)" d="M257 846C335.977 846 400 781.977 400 703V0H143C64.0233 0 0 64.0233 0 143V846H257Z" />
+        </defs>
+      </svg>
+      <h2 class="rooms__title text-h2" id="rooms-title">Наши залы</h2>
+      <ul class="rooms__cards">
+        <li class="rooms__item">
+          <a class="room-tile room-tile--victorian" href="../pages/victorian.html">
+            <span class="room-tile__body">
+              <span class="room-tile__front">
+                <img class="room-tile__photo" src="../images/rooms/victorian-440.jpg" srcset="../images/rooms/victorian-440.jpg 440w, ../images/rooms/victorian-880.jpg 880w" sizes="(max-width: 743px) 50vw, 25vw" alt="" width="440" height="886" loading="lazy" decoding="async">
+                <svg class="room-tile__frame-line" viewBox="0 0 440 886" preserveAspectRatio="none" aria-hidden="true"><use href="#room-tile-line-victorian" /></svg>
+                <span class="room-tile__plate room-plate"><span class="room-plate__label text-h4">Викториан</span></span>
+              </span>
+              <span class="room-tile__back">
+                <svg class="room-tile__frame-line" viewBox="0 0 440 886" preserveAspectRatio="none" aria-hidden="true"><use href="#room-tile-line-victorian" /></svg>
+                <span class="room-tile__content">
+                  <span class="room-tile__header">
+                    <span class="room-tile__title">
+                      <span class="room-tile__name text-h4" aria-hidden="true">Викториан</span>
+                      <span class="room-tile__specs text-body-s">48 м² · потолок 2,5 м</span>
+                    </span>
+                    <span class="room-tile__price text-body-s">от 2 000 ₽/час</span>
+                  </span>
+                  <span class="room-tile__description text-body-s">Тяжёлый свет сквозь кружево, глубокая тень, золото в углах. Бархат и тёмное дерево держат человека в кадре как картинная рама: осанка находится сама, и даже случайный жест выглядит обдуманным. Снимки получаются похожими на портретную живопись, плотный цвет и объём даёт сам зал, а не обработка.</span>
+                </span>
+                <span class="room-tile__link-slot">
+                  <span class="inline-link">
+                    <span class="inline-link__label text-link-inline">Смотреть зал</span>
+                    <svg class="inline-link__arrow curl-arrow" viewBox="0 0 39 14" aria-hidden="true"><use href="#curl-arrow" /></svg>
+                  </span>
+                </span>
+              </span>
+            </span>
+          </a>
+        </li>
+        <li class="rooms__item">
+          <a class="room-tile room-tile--provence" href="../pages/provence.html">
+            <span class="room-tile__body">
+              <span class="room-tile__front">
+                <img class="room-tile__photo" src="../images/rooms/provence-440.jpg" srcset="../images/rooms/provence-440.jpg 440w, ../images/rooms/provence-880.jpg 880w" sizes="(max-width: 743px) 50vw, 25vw" alt="" width="440" height="886" loading="lazy" decoding="async">
+                <svg class="room-tile__frame-line" viewBox="0 0 440 886" preserveAspectRatio="none" aria-hidden="true"><use href="#room-tile-line-provence" /></svg>
+                <span class="room-tile__plate room-plate"><span class="room-plate__label text-h4">Прованс</span></span>
+              </span>
+              <span class="room-tile__back">
+                <svg class="room-tile__frame-line" viewBox="0 0 440 886" preserveAspectRatio="none" aria-hidden="true"><use href="#room-tile-line-provence" /></svg>
+                <span class="room-tile__content">
+                  <span class="room-tile__header">
+                    <span class="room-tile__title">
+                      <span class="room-tile__name text-h4" aria-hidden="true">Прованс</span>
+                      <span class="room-tile__specs text-body-s">42 м² · потолок 3,5 м</span>
+                    </span>
+                    <span class="room-tile__price text-body-s">от 2 000 ₽/час</span>
+                  </span>
+                  <span class="room-tile__description text-body-s">Здесь всё розовое и молочное, и этот цвет возвращается на лица, выглядеть уставшим не получится даже с утра. Зал задаёт настроение сам: люди начинают улыбаться раньше, чем их об этом попросят. Кадры выходят лёгкими и немного праздничными, будто снимали не съёмку, а чей-то очень нарядный день.</span>
+                </span>
+                <span class="room-tile__link-slot">
+                  <span class="inline-link">
+                    <span class="inline-link__label text-link-inline">Смотреть зал</span>
+                    <svg class="inline-link__arrow curl-arrow" viewBox="0 0 39 14" aria-hidden="true"><use href="#curl-arrow" /></svg>
+                  </span>
+                </span>
+              </span>
+            </span>
+          </a>
+        </li>
+        <li class="rooms__item">
+          <a class="room-tile room-tile--library" href="../pages/library.html">
+            <span class="room-tile__body">
+              <span class="room-tile__front">
+                <img class="room-tile__photo" src="../images/rooms/library-440.jpg" srcset="../images/rooms/library-440.jpg 440w, ../images/rooms/library-880.jpg 880w" sizes="(max-width: 743px) 50vw, 25vw" alt="" width="440" height="886" loading="lazy" decoding="async">
+                <svg class="room-tile__frame-line" viewBox="0 0 440 886" preserveAspectRatio="none" aria-hidden="true"><use href="#room-tile-line-library" /></svg>
+                <span class="room-tile__plate room-plate"><span class="room-plate__label text-h4">Библиотека</span></span>
+              </span>
+              <span class="room-tile__back">
+                <svg class="room-tile__frame-line" viewBox="0 0 440 886" preserveAspectRatio="none" aria-hidden="true"><use href="#room-tile-line-library" /></svg>
+                <span class="room-tile__content">
+                  <span class="room-tile__header">
+                    <span class="room-tile__title">
+                      <span class="room-tile__name text-h4" aria-hidden="true">Библиотека</span>
+                      <span class="room-tile__specs text-body-s">60 м² · потолок 2,5 м</span>
+                    </span>
+                    <span class="room-tile__price text-body-s">от 2 000 ₽/час</span>
+                  </span>
+                  <span class="room-tile__description text-body-s">Низкий послеполуденный свет, плющ над полками, корешки всех цветов. Зал сам даёт занятие рукам: книгу, глобус, который можно покрутить, и никто не думает, куда их деть. Кадры выходят тёплыми и неспешными, будто человека застали посреди момента, а не поставили в позу.</span>
+                </span>
+                <span class="room-tile__link-slot">
+                  <span class="inline-link">
+                    <span class="inline-link__label text-link-inline">Смотреть зал</span>
+                    <svg class="inline-link__arrow curl-arrow" viewBox="0 0 39 14" aria-hidden="true"><use href="#curl-arrow" /></svg>
+                  </span>
+                </span>
+              </span>
+            </span>
+          </a>
+        </li>
+        <li class="rooms__item">
+          <a class="room-tile room-tile--cyclorama" href="../pages/cyclorama.html">
+            <span class="room-tile__body">
+              <span class="room-tile__front">
+                <img class="room-tile__photo" src="../images/rooms/cyclorama-440.jpg" srcset="../images/rooms/cyclorama-440.jpg 440w, ../images/rooms/cyclorama-880.jpg 880w" sizes="(max-width: 743px) 50vw, 25vw" alt="" width="440" height="886" loading="lazy" decoding="async">
+                <svg class="room-tile__frame-line" viewBox="0 0 440 886" preserveAspectRatio="none" aria-hidden="true"><use href="#room-tile-line-cyclorama" /></svg>
+                <span class="room-tile__plate room-plate"><span class="room-plate__label text-h4">Циклорама</span></span>
+              </span>
+              <span class="room-tile__back">
+                <svg class="room-tile__frame-line" viewBox="0 0 440 886" preserveAspectRatio="none" aria-hidden="true"><use href="#room-tile-line-cyclorama" /></svg>
+                <span class="room-tile__content">
+                  <span class="room-tile__header">
+                    <span class="room-tile__title">
+                      <span class="room-tile__name text-h4" aria-hidden="true">Циклорама</span>
+                      <span class="room-tile__specs text-body-s">70 м² · потолок 3,5 м</span>
+                    </span>
+                    <span class="room-tile__price text-body-s">от 1 500 ₽/час</span>
+                  </span>
+                  <span class="room-tile__description text-body-s">Белый бесшовный фон без углов и стыков: свет ложится ровно, тень не ломается на сгибе. Ничто не спорит с человеком в кадре — ни мебель, ни цвет стен. Бумажные и тканевые фоны бесплатно.</span>
+                </span>
+                <span class="room-tile__link-slot">
+                  <span class="inline-link">
+                    <span class="inline-link__label text-link-inline">Смотреть зал</span>
+                    <svg class="inline-link__arrow curl-arrow" viewBox="0 0 39 14" aria-hidden="true"><use href="#curl-arrow" /></svg>
+                  </span>
+                </span>
+              </span>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Что входит в аренду (Figma: rental, RentalFeatureCard). Пары rental__row — как в макете,
+         сетку держит rental__cards: карточки в ряду одной высоты (решение 6 декабря 2026). -->
+    <section class="rental" id="rental" aria-labelledby="rental-title">
+      <div class="rental__heading">
+        <h2 class="rental__title text-h2" id="rental-title">Что входит в аренду</h2>
+        <p class="rental__lead text-body-l">Полный список оборудования на странице зала</p>
+      </div>
+      <div class="rental__cards">
+        <div class="rental__row">
+          <div class="rental-feature-card cut-plate">
+            <svg class="cut-plate__border" aria-hidden="true" data-cut-border><path /></svg>
+            <div class="rental-feature-card__content">
+              <h3 class="rental-feature-card__title text-h3">Импульсный свет</h3>
+              <p class="rental-feature-card__body text-body-l">В каждом зале 2–3 импульсных источника, софтбоксы, зонты, отражатели и стойки. Синхронизаторы у администратора. Можно принести своё оборудование.</p>
+            </div>
+          </div>
+          <div class="rental-feature-card cut-plate">
+            <svg class="cut-plate__border" aria-hidden="true" data-cut-border><path /></svg>
+            <div class="rental-feature-card__content">
+              <h3 class="rental-feature-card__title text-h3">Гримёрная</h3>
+              <p class="rental-feature-card__body text-body-l">Отдельная комната с зеркалом в полный рост, вешалками и розетками для утюжка и плойки. Открывается за час до съёмки, чтобы вы успели подготовиться.</p>
+            </div>
+          </div>
+        </div>
+        <div class="rental__row">
+          <div class="rental-feature-card cut-plate">
+            <svg class="cut-plate__border" aria-hidden="true" data-cut-border><path /></svg>
+            <div class="rental-feature-card__content">
+              <h3 class="rental-feature-card__title text-h3">Реквизит</h3>
+              <p class="rental-feature-card__body text-body-l">Всё, что стоит в зале: винтажная посуда и подсвечники в Провансе, книги и лампы в Библиотеке, кресла и зеркала в Викториане. Передвигайте и используйте в кадре без согласований.</p>
+            </div>
+          </div>
+          <div class="rental-feature-card cut-plate">
+            <svg class="cut-plate__border" aria-hidden="true" data-cut-border><path /></svg>
+            <div class="rental-feature-card__content">
+              <h3 class="rental-feature-card__title text-h3">Фоны</h3>
+              <p class="rental-feature-card__body text-body-l">Бумажные и тканевые фоны в Циклораме: для ровного фона или выразительной фактуры. Мы сами раскатываем и убираем их. Просто скажите, какой нужен.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Фотосессии (Figma: photoshoots, Polaroid). Блок закрепляется, прокрутка снимает
+         переднюю карточку, текст меняется вместе с ней; механика и тайминги по
+         lxlcreative.co.uk, одна на всех ширинах (решение 6 декабря 2026). -->
+    <!-- До 1147 стопка и следующий блок закрепляются вместе. -->
+    <div class="photoshoots-stage" data-photoshoots-stage>
+    <div class="photoshoots-stage__pin" data-photoshoots-stage-pin>
+    <section class="photoshoots" id="photoshoots" aria-labelledby="photoshoots-title" data-photoshoots>
+      <div class="photoshoots__pin">
+        <h2 class="photoshoots__title text-h2" id="photoshoots-title">Съёмки</h2>
+        <div class="photoshoots__row">
+          <div class="photoshoots__stack-column">
+            <div class="photoshoots__stack" aria-hidden="true">
+          <div class="photoshoots__card polaroid" data-photoshoots-card>
+            <img class="polaroid__photo" src="../images/photoshoots/lovestory-560.jpg?v=2026-12-12" srcset="../images/photoshoots/lovestory-560.jpg?v=2026-12-12 560w, ../images/photoshoots/lovestory-1100.jpg?v=2026-12-12 1100w" sizes="(max-width: 1203px) 263px, 528px" alt="" width="1100" height="1100" loading="lazy" decoding="async">
+          </div>
+          <div class="photoshoots__card polaroid" data-photoshoots-card>
+            <img class="polaroid__photo" src="../images/photoshoots/family-560.jpg?v=2026-12-12" srcset="../images/photoshoots/family-560.jpg?v=2026-12-12 560w, ../images/photoshoots/family-1100.jpg?v=2026-12-12 1100w" sizes="(max-width: 1203px) 263px, 528px" alt="" width="1100" height="1100" loading="lazy" decoding="async">
+          </div>
+          <div class="photoshoots__card polaroid" data-photoshoots-card>
+            <img class="polaroid__photo" src="../images/photoshoots/kids-560.jpg?v=2026-12-12" srcset="../images/photoshoots/kids-560.jpg?v=2026-12-12 560w, ../images/photoshoots/kids-1100.jpg?v=2026-12-12 1100w" sizes="(max-width: 1203px) 263px, 528px" alt="" width="1100" height="1100" loading="lazy" decoding="async">
+          </div>
+          <div class="photoshoots__card polaroid" data-photoshoots-card>
+            <img class="polaroid__photo" src="../images/photoshoots/portrait-560.jpg?v=2026-12-12" srcset="../images/photoshoots/portrait-560.jpg?v=2026-12-12 560w, ../images/photoshoots/portrait-1100.jpg?v=2026-12-12 1100w" sizes="(max-width: 1203px) 263px, 528px" alt="" width="1100" height="1100" loading="lazy" decoding="async">
+          </div>
+            </div>
+          </div>
+          <div class="photoshoots__info-column">
+            <div class="photoshoots__info">
+              <div class="photoshoots__texts">
+              <div class="photoshoots__text is-active" data-photoshoots-text>
+                <div class="photoshoots__heading">
+                  <h3 class="photoshoots__name text-h3">История любви</h3>
+                  <p class="photoshoots__description text-body-l">Снимает фотограф студии.<br class="photoshoots__break"> Зал и свет уже включены</p>
+                </div>
+                <p class="photoshoots__audience text-body-l">Вдвоём, перед свадьбой или просто так</p>
+                <p class="photoshoots__price text-body-l"><strong class="text-strong">6 990 ₽</strong> · <strong class="text-strong">1</strong> час</p>
+              </div>
+              <div class="photoshoots__text" data-photoshoots-text>
+                <div class="photoshoots__heading">
+                  <h3 class="photoshoots__name text-h3">Семейная</h3>
+                  <p class="photoshoots__description text-body-l" aria-hidden="true">Снимает фотограф студии.<br class="photoshoots__break"> Зал и свет уже включены</p>
+                </div>
+                <p class="photoshoots__audience text-body-l">Всей семьёй, питомцы тоже</p>
+                <p class="photoshoots__price text-body-l"><strong class="text-strong">8 990 ₽</strong> · <strong class="text-strong">1</strong> час</p>
+              </div>
+              <div class="photoshoots__text" data-photoshoots-text>
+                <div class="photoshoots__heading">
+                  <h3 class="photoshoots__name text-h3">Детская</h3>
+                  <p class="photoshoots__description text-body-l" aria-hidden="true">Снимает фотограф студии.<br class="photoshoots__break"> Зал и свет уже включены</p>
+                </div>
+                <p class="photoshoots__audience text-body-l">Дети и подростки, снимаем без спешки</p>
+                <p class="photoshoots__price text-body-l"><strong class="text-strong">7 990 ₽</strong> · <strong class="text-strong">1</strong> час</p>
+              </div>
+              <div class="photoshoots__text" data-photoshoots-text>
+                <div class="photoshoots__heading">
+                  <h3 class="photoshoots__name text-h3">Портрет</h3>
+                  <p class="photoshoots__description text-body-l" aria-hidden="true">Снимает фотограф студии.<br class="photoshoots__break"> Зал и свет уже включены</p>
+                </div>
+                <p class="photoshoots__audience text-body-l">Для себя, для соцсетей или резюме</p>
+                <p class="photoshoots__price text-body-l"><strong class="text-strong">6 990 ₽</strong> · <strong class="text-strong">1</strong> час</p>
+              </div>
+              </div>
+              <svg class="photoshoots__star decorative-star" viewBox="0 0 17 30" aria-hidden="true"><path d="M8.5 0L9.07541 4.96807C9.60647 9.55323 12.6896 13.4453 17 15C12.6896 16.5547 9.60647 20.4468 9.07541 25.0319L8.5 30L7.92459 25.0319C7.39352 20.4468 4.31041 16.5547 0 15C4.31041 13.4453 7.39352 9.55323 7.92459 4.96807L8.5 0Z" /></svg>
+              <a class="photoshoots__button button button--dark text-label-button" href="../pages/photoshoots.html">
+                Подробнее
+                <svg class="button__border" aria-hidden="true"><rect class="button__fill" /><rect class="button__dash" /></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Сертификат (Figma: certificate). Плашка CutPlate; текст и квадратное видео одной
+         группой по центру. На 768 и 360 подпись с кнопкой уходят под видео. «Видео» —
+         видео с прозрачным фоном (HEVC с альфой для Safari, WebM VP9 с альфой для
+         остальных; WebP тормозил на старом iPhone): стартует, когда целиком в экране,
+         играет один раз (аннотация блока). -->
+    <section class="certificate" id="certificate" aria-labelledby="certificate-title">
+      <div class="certificate__plate cut-plate">
+        <svg class="cut-plate__border" aria-hidden="true" data-cut-border><path /></svg>
+        <div class="certificate__row">
+          <div class="certificate__text-column">
+            <div class="certificate__info">
+              <div class="certificate__details">
+                <div class="certificate__heading">
+                  <h2 class="certificate__title text-h2" id="certificate-title"><span class="text-line">Съёмка, которую</span> <span class="text-line">можно подарить</span></h2>
+                  <p class="certificate__text text-body-l"><strong class="text-strong">30</strong> фотографий на память</p>
+                </div>
+                <p class="certificate__note text-body-l"><strong class="text-strong">4</strong> съёмки на выбор</p>
+                <p class="certificate__price text-body-l">от <strong class="text-strong">6 990 ₽</strong></p>
+              </div>
+              <svg class="certificate__star decorative-star decorative-star--light" viewBox="0 0 17 30" aria-hidden="true"><path d="M8.5 0L9.07541 4.96807C9.60647 9.55323 12.6896 13.4453 17 15C12.6896 16.5547 9.60647 20.4468 9.07541 25.0319L8.5 30L7.92459 25.0319C7.39352 20.4468 4.31041 16.5547 0 15C4.31041 13.4453 7.39352 9.55323 7.92459 4.96807L8.5 0Z" /></svg>
+              <div class="certificate__cta">
+                <p class="certificate__cta-note text-body-s">Сертификат действует <strong class="text-strong">3</strong> месяца</p>
+                <a class="certificate__button button button--light text-label-button" href="../pages/certificates.html">
+                  Выбрать подарок
+                  <svg class="button__border" aria-hidden="true"><rect class="button__fill" /><rect class="button__dash" /></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="certificate__video">
+            <video class="certificate__video-media" width="720" height="720" muted playsinline preload="none" disablepictureinpicture poster="../images/certificate/envelope-opening-start.webp?v=2026-12-08m" aria-label="Открывается конверт, в нём подарочный сертификат на съёмку «История любви»" data-play-once data-play-rate="1.1" data-play-once-end="../images/certificate/envelope-opening-end.webp?v=2026-12-08m">
+              <source src="../images/certificate/envelope-opening.mov?v=2026-12-08m" type='video/quicktime; codecs="hvc1"'>
+              <source src="../images/certificate/envelope-opening.webm?v=2026-12-08m" type="video/webm">
+            </video>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    </div>
+    </div>
+
+    <!-- Отзывы (Figma: reviews, ReviewCard). Лента в один ряд от левого поля страницы,
+         уходит за правый край; листается свайпом, тачпадом и перетаскиванием мышью,
+         карточка доводится к левому полю (решение 6 декабря 2026). Карточки одной
+         высоты по самой высокой, подпись прижата к низу (аннотация блока). -->
+    <section class="reviews" id="reviews" aria-labelledby="reviews-title">
+      <svg class="reviews__defs" aria-hidden="true" focusable="false">
+        <defs>
+          <path id="rating-star" d="M17 0L21.0132 12.2229L34 12.2229L23.4934 19.7771L27.5066 32L17 24.4458L6.49342 32L10.5066 19.7771L0 12.2229L12.9868 12.2229L17 0Z" />
+        </defs>
+      </svg>
+      <h2 class="reviews__title text-h2" id="reviews-title">Что пишут после съёмки</h2>
+      <div class="reviews__gallery">
+        <div class="reviews__viewport" tabindex="0" role="region" aria-label="Отзывы" data-drag-scroll>
+          <div class="reviews__track">
+            <article class="review-card">
+              <svg class="review-card__border" aria-hidden="true"><rect /></svg>
+              <div class="rating-row" role="img" aria-label="Оценка 5 из 5">
+                <svg class="rating-row__star" viewBox="0 0 34 32" aria-hidden="true"><use href="#rating-star" /></svg>
+                <svg class="rating-row__star" viewBox="0 0 34 32" aria-hidden="true"><use href="#rating-star" /></svg>
+                <svg class="rating-row__star" viewBox="0 0 34 32" aria-hidden="true"><use href="#rating-star" /></svg>
+                <svg class="rating-row__star" viewBox="0 0 34 32" aria-hidden="true"><use href="#rating-star" /></svg>
+                <svg class="rating-row__star" viewBox="0 0 34 32" aria-hidden="true"><use href="#rating-star" /></svg>
+              </div>
+              <p class="review-card__review text-body-l">Снимаю здесь семейные съёмки примерно раз в месяц, всегда беру Прованс. Люди заходят и сами расслабляются, без десяти минут разговоров ни о чём. Свет уже стоит, реквизит на месте. Привожу только камеру.</p>
+              <p class="review-card__meta">
+                <span class="review-card__name text-body-s">Алексей К.</span>
+                <time class="review-card__date text-body-s" datetime="2026-07-21">21 июля 2026</time>
+              </p>
+            </article>
+            <article class="review-card">
+              <svg class="review-card__border" aria-hidden="true"><rect /></svg>
+              <div class="rating-row" role="img" aria-label="Оценка 5 из 5">
+                <svg class="rating-row__star" viewBox="0 0 34 32" aria-hidden="true"><use href="#rating-star" /></svg>
+                <svg class="rating-row__star" viewBox="0 0 34 32" aria-hidden="true"><use href="#rating-star" /></svg>
+                <svg class="rating-row__star" viewBox="0 0 34 32" aria-hidden="true"><use href="#rating-star" /></svg>
+                <svg class="rating-row__star" viewBox="0 0 34 32" aria-hidden="true"><use href="#rating-star" /></svg>
+                <svg class="rating-row__star" viewBox="0 0 34 32" aria-hidden="true"><use href="#rating-star" /></svg>
+              </div>
+              <p class="review-card__review text-body-l">Боялась, что будем стоять как деревянные. Половина кадров получилась в движении, а выбрать любимые из тридцати невозможно.</p>
+              <p class="review-card__meta">
+                <span class="review-card__name text-body-s">Анна П.</span>
+                <time class="review-card__date text-body-s" datetime="2026-06-03">3 июня 2026</time>
+              </p>
+            </article>
+            <article class="review-card">
+              <svg class="review-card__border" aria-hidden="true"><rect /></svg>
+              <div class="rating-row" role="img" aria-label="Оценка 5 из 5">
+                <svg class="rating-row__star" viewBox="0 0 34 32" aria-hidden="true"><use href="#rating-star" /></svg>
+                <svg class="rating-row__star" viewBox="0 0 34 32" aria-hidden="true"><use href="#rating-star" /></svg>
+                <svg class="rating-row__star" viewBox="0 0 34 32" aria-hidden="true"><use href="#rating-star" /></svg>
+                <svg class="rating-row__star" viewBox="0 0 34 32" aria-hidden="true"><use href="#rating-star" /></svg>
+                <svg class="rating-row__star" viewBox="0 0 34 32" aria-hidden="true"><use href="#rating-star" /></svg>
+              </div>
+              <p class="review-card__review text-body-l">Купила сестре сертификат вечером накануне её дня рождения. Он пришёл на почту через минуту.</p>
+              <p class="review-card__meta">
+                <span class="review-card__name text-body-s">Екатерина М.</span>
+                <time class="review-card__date text-body-s" datetime="2026-05-29">29 мая 2026</time>
+              </p>
+            </article>
+            <article class="review-card">
+              <svg class="review-card__border" aria-hidden="true"><rect /></svg>
+              <div class="rating-row" role="img" aria-label="Оценка 5 из 5">
+                <svg class="rating-row__star" viewBox="0 0 34 32" aria-hidden="true"><use href="#rating-star" /></svg>
+                <svg class="rating-row__star" viewBox="0 0 34 32" aria-hidden="true"><use href="#rating-star" /></svg>
+                <svg class="rating-row__star" viewBox="0 0 34 32" aria-hidden="true"><use href="#rating-star" /></svg>
+                <svg class="rating-row__star" viewBox="0 0 34 32" aria-hidden="true"><use href="#rating-star" /></svg>
+                <svg class="rating-row__star" viewBox="0 0 34 32" aria-hidden="true"><use href="#rating-star" /></svg>
+              </div>
+              <p class="review-card__review text-body-l">Нужны были портреты для работы. Снимались в Циклораме: чистый фон, ничего лишнего. Впервые получились рабочие фотографии, на которых я себе нравлюсь.</p>
+              <p class="review-card__meta">
+                <span class="review-card__name text-body-s">Михаил Т.</span>
+                <time class="review-card__date text-body-s" datetime="2026-04-14">14 апреля 2026</time>
+              </p>
+            </article>
+          </div>
+        </div>
+        <div class="reviews__cta">
+          <a class="reviews__button button button--light text-label-button" href="#">
+            Все отзывы
+            <svg class="button__border" aria-hidden="true"><rect class="button__fill" /><rect class="button__dash" /></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Контакты (Figma: contacts, address-card). Карта подложкой на всю ширину,
+         карточка адреса поверх у левого поля, по центру по высоте; на 360 карточка
+         над картой с нахлёстом. Карта — имитация из картинки OpenStreetMap
+         (решения 1 и 14 декабря 2026). -->
+    <section class="contacts" id="contacts" aria-labelledby="contacts-title">
+      <h2 class="contacts__title text-h2" id="contacts-title">Контакты</h2>
+      <div class="contacts__body">
+        <div class="address-card address-card--tall cut-plate">
+          <svg class="cut-plate__border" aria-hidden="true" data-cut-border><path /></svg>
+          <div class="address-card__content">
+            <address class="address-card__location">
+              <p class="address-card__address text-body-l">Санкт-Петербург, Ламповый переулок, 5</p>
+              <p class="address-card__entrance text-body-l">1‑й подъезд, вход с улицы, 3‑й этаж</p>
+              <p class="address-card__metro text-body-l">«Площадь Восстания» и «Площадь Александра Невского», около 10 минут пешком</p>
+            </address>
+            <a class="address-card__button button button--dark text-label-button" href="#">
+              Открыть Яндекс Карты
+              <svg class="button__border" aria-hidden="true"><rect class="button__fill" /><rect class="button__dash" /></svg>
+            </a>
+            <div class="address-card__reach">
+              <p class="address-card__opening-hours text-body-l">Ежедневно, 9:00–22:00</p>
+              <a class="address-card__phone text-body-l" href="tel:+79315550862">+7 931 555-08-62</a>
+              <a class="address-card__email text-body-l" href="mailto:info@svetvokne.ru">info@svetvokne.ru</a>
+              <ul class="address-card__social">
+                <li><a class="social-icon social-icon--dark social-icon--telegram" href="#" aria-label="Telegram"></a></li>
+                <li><a class="social-icon social-icon--dark social-icon--whatsapp" href="#" aria-label="WhatsApp"></a></li>
+                <li><a class="social-icon social-icon--dark social-icon--vk" href="#" aria-label="ВКонтакте"></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <!-- Русская версия: Петербург, Конная улица между «Площадью Восстания» и
+             «Площадью Александра Невского» (59.9290, 30.3745); Ламповый переулок
+             вымышленный, улицы на карте настоящие (18 декабря 2026). -->
+        <!-- Карта-имитация (решения 14 декабря 2026): склеенная картинка OSM
+             вокруг метки (zoom 17), тянется в пределах картинки, без зума.
+             Координаты метки в пикселях картинки — data-marker. -->
+        <div class="contacts__map map-view" data-map-view tabindex="0" role="region" aria-label="Карта: студия в Ламповом переулке. Перетаскивайте или двигайте стрелками">
+          <img class="map-view__image" data-map-image data-marker="1280.8 512.2" src="../images/contacts/map-spb-z17.webp" width="2560" height="1024" alt="" draggable="false" loading="lazy" decoding="async">
+          <svg class="map-view__marker" data-map-marker viewBox="0 0 40 50" aria-hidden="true">
+            <path class="map-view__marker-pin" d="M20 49C20 49 2 30.5 2 19a18 18 0 0 1 36 0c0 11.5-18 30-18 30Z" />
+            <circle class="map-view__marker-dot" cx="20" cy="19" r="7" />
+          </svg>
+          <p class="contacts__map-credit">© участники OpenStreetMap</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Финальный призыв (Figma: final-cta). Текст по центру, вокруг пять фото.
+         С 1204 фото разбросаны по бокам, с 1148 стоят от центра, до 1147
+         столбиком: три фото, текст, два фото. Группы фото в разметке — для
+         столбика; на широких они прозрачны (display: contents). -->
+    <section class="final-cta" id="final-cta" aria-labelledby="final-cta-title">
+      <div class="final-cta__photos-primary">
+        <img class="final-cta__photo final-cta__photo--shoulder" src="../images/final-cta/shoulder-300.jpg" srcset="../images/final-cta/shoulder-300.jpg 300w, ../images/final-cta/shoulder-600.jpg 600w" sizes="300px" alt="" width="600" height="600" loading="lazy" decoding="async">
+        <img class="final-cta__photo final-cta__photo--hands" src="../images/final-cta/hands-300.jpg" srcset="../images/final-cta/hands-300.jpg 300w, ../images/final-cta/hands-600.jpg 600w" sizes="300px" alt="" width="600" height="800" loading="lazy" decoding="async">
+        <img class="final-cta__photo final-cta__photo--couple" src="../images/final-cta/couple-300.jpg" srcset="../images/final-cta/couple-300.jpg 300w, ../images/final-cta/couple-600.jpg 600w" sizes="300px" alt="" width="600" height="750" loading="lazy" decoding="async">
+      </div>
+      <div class="final-cta__content">
+        <div class="final-cta__copy">
+          <h2 class="final-cta__title text-h2" id="final-cta-title">Выберите зал и время, остальное уже готово</h2>
+          <p class="final-cta__text text-body-l"><span class="text-line">Приходите с близкими и надевайте то, что ждало особого случая.</span> <span class="text-line">Мы перезвоним в течение часа и подтвердим бронь.</span></p>
+        </div>
+        <svg class="final-cta__star decorative-star" viewBox="0 0 17 30" aria-hidden="true"><path d="M8.5 0L9.07541 4.96807C9.60647 9.55323 12.6896 13.4453 17 15C12.6896 16.5547 9.60647 20.4468 9.07541 25.0319L8.5 30L7.92459 25.0319C7.39352 20.4468 4.31041 16.5547 0 15C4.31041 13.4453 7.39352 9.55323 7.92459 4.96807L8.5 0Z" /></svg>
+        <div class="final-cta__buttons">
+          <a class="final-cta__button button button--dark text-label-button" href="#booking">
+            Забронировать
+            <svg class="button__border" aria-hidden="true"><rect class="button__fill" /><rect class="button__dash" /></svg>
+          </a>
+          <a class="final-cta__button button button--light text-label-button" href="tel:+79315550862">
+            Позвонить
+            <svg class="button__border" aria-hidden="true"><rect class="button__fill" /><rect class="button__dash" /></svg>
+          </a>
+        </div>
+      </div>
+      <div class="final-cta__photos-secondary">
+        <img class="final-cta__photo final-cta__photo--legs" src="../images/final-cta/legs-300.jpg" srcset="../images/final-cta/legs-300.jpg 300w, ../images/final-cta/legs-600.jpg 600w" sizes="300px" alt="" width="600" height="750" loading="lazy" decoding="async">
+        <img class="final-cta__photo final-cta__photo--girl" src="../images/final-cta/girl-300.jpg" srcset="../images/final-cta/girl-300.jpg 300w, ../images/final-cta/girl-600.jpg 600w" sizes="300px" alt="" width="600" height="800" loading="lazy" decoding="async">
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer__ornaments" aria-hidden="true">
+      <svg class="ornament" viewBox="0 0 252 252" fill="none" data-ornament-draw>
+        <path class="ornament__line ornament__line--reverse" style="--len:160.3;--dur:0.844s;--delay:0.0s" d="M175.218 10.4956C161.582 6.0511 149.633 0.9353 133.483 0.9353C113.495 0.9353 87.7968 15.213 87.797 58.0462C87.7971 71.5778 87.5292 81.1511 92.5547 92.5732"/>
+        <path class="ornament__line" style="--len:117.2;--dur:0.617s;--delay:0.0s" d="M92.5547 92.5732C81.1325 87.5478 71.5797 87.7935 58.0481 87.7934C15.215 87.7932 0.9372 113.492 0.9372 133.479"/>
+        <path class="ornament__line" style="--len:146.6;--dur:0.771s;--delay:0.0s" d="M92.5547 92.5732C85.5103 83.503 73.4029 59.6414 79.8003 37.7988C71.5162 39.1415 44.1444 33.6486 0.9372 0.9353"/>
+        <path class="ornament__line" style="--len:146.5;--dur:0.771s;--delay:0.0s" d="M92.5547 92.5732C83.4845 85.5289 59.6434 73.3993 37.8008 79.7967C39.1435 71.5125 33.6506 44.1425 0.9372 0.9353"/>
+        <path class="ornament__line" style="--len:117.6;--dur:0.619s;--delay:0.268s" d="M65.5804 49.411C52.2356 48.3644 39.0836 38.8213 34.1758 34.1807C38.8162 39.0888 48.3587 52.2492 49.4052 65.5948C53.3663 65.0135 63.3543 65.51 71.204 71.6156C65.0987 63.7656 64.9992 53.3723 65.5804 49.411"/>
+        <path class="ornament__line" style="--len:31.2;--dur:0.164s;--delay:0.307s" d="M36.8281 110.058C36.8068 112.809 39.0194 115.056 41.7703 115.078C44.5211 115.099 46.7689 112.887 46.7907 110.137C46.8122 107.386 44.5994 105.138 41.8484 105.116C39.0974 105.095 36.8497 107.308 36.8281 110.058"/>
+        <path class="ornament__line" style="--len:31.2;--dur:0.164s;--delay:0.31s" d="M108.278 35.7129C111.029 35.7131 113.259 37.9434 113.259 40.6943C113.259 43.4452 111.029 45.6755 108.278 45.6758C105.527 45.6758 103.297 43.4454 103.297 40.6943C103.297 37.9432 105.527 35.7129 108.278 35.7129"/>
+        <path class="ornament__line" style="--len:31.2;--dur:0.164s;--delay:0.578s" d="M175.489 20.5059C178.24 20.5061 180.47 22.7363 180.47 25.4873C180.47 28.2382 178.24 30.4685 175.489 30.4688C172.738 30.4688 170.508 28.2384 170.508 25.4873C170.508 22.7362 172.738 20.5059 175.489 20.5059"/>
+        <path class="ornament__line" style="--len:31.2;--dur:0.164s;--delay:0.583s" d="M21.0976 177.147C21.0763 179.898 23.289 182.145 26.0399 182.167C28.7907 182.188 31.0384 179.976 31.0602 177.225C31.0818 174.475 28.869 172.227 26.118 172.205C23.3669 172.184 21.1192 174.396 21.0976 177.147"/>
+        <path class="ornament__line" style="--len:74.6;--dur:0.392s;--delay:0.604s" d="M133.483 0.9353C142.43 1.316 160.324 6.7606 160.324 25.493C160.324 43.1973 144.905 47.7662 139.194 47.7662"/>
+        <path class="ornament__line" style="--len:74.6;--dur:0.392s;--delay:0.604s" d="M0.9372 133.479C1.318 142.426 6.7626 160.32 25.4949 160.32C43.1993 160.32 47.7682 144.901 47.7682 139.19"/>
+        <path class="ornament__line" style="--len:43.0;--dur:0.227s;--delay:0.604s" d="M0.9372 133.479C0.9372 149.63 6.053 161.578 10.4975 175.214"/>
+        <path class="ornament__line ornament__line--reverse" style="--len:139.2;--dur:0.733s;--delay:0.771s" d="M6.7426 69.0027C8.9472 69.0027 8.8638 64.9255 6.7426 64.9255C4.6787 64.9255 3.5739 65.5881 3.5739 68.7309C3.5739 71.8737 6.3901 72.3168 9.2936 70.8711C11.3749 69.8348 11.6427 66.9792 11.3254 65.3199C11.0082 63.6606 9.6602 62.1896 7.0817 62.1896C2.1138 62.1896 0.5664 65.0457 0.5664 68.2427C0.5664 71.4397 2.3864 75.7195 8.4132 75.7195C17.1991 75.7195 21.059 67.9285 21.059 58.7656C21.059 37.3424 7.6445 11.2857 0.9372 0.9353"/>
+        <path class="ornament__line" style="--len:139.2;--dur:0.733s;--delay:0.771s" d="M0.9372 0.9353C11.2877 7.6425 37.346 21.057 58.7692 21.057C67.9322 21.057 75.7231 17.1972 75.7231 8.4112C75.7231 2.3844 71.4433 0.5645 68.2463 0.5645C65.0493 0.5645 62.1933 2.1119 62.1933 7.0798C62.1933 9.6583 63.6642 11.0062 65.3235 11.3235C66.9828 11.6407 69.8384 11.373 70.8747 9.2917C72.3204 6.3881 71.8774 3.5719 68.7345 3.5719C65.5917 3.5719 64.9291 4.6767 64.9291 6.7407C64.9291 8.8618 69.0063 8.9452 69.0063 6.7407"/>
+        <path class="ornament__line" style="--len:165.6;--dur:0.871s;--delay:0.823s" d="M10.4975 175.214C13.9109 185.687 16.9283 197.156 16.9283 212.288C16.9283 232.39 6.2676 246.172 0.9372 250.55C1.3597 249.107 2.2047 244.819 2.2047 239.211C2.2047 232.201 -3.6374 213.295 8.1529 210.215C7.6739 208.953 6.6985 207.542 4.5813 206.343C1.8785 204.814 0.6502 203.386 0.6501 201.091C0.6499 197.062 14.065 191.323 10.4975 175.214"/>
+        <path class="ornament__line" style="--len:165.6;--dur:0.871s;--delay:0.836s" d="M175.218 10.4956C185.691 13.9089 197.159 16.9263 212.291 16.9263C232.393 16.9263 246.175 6.2656 250.553 0.9353C249.11 1.3578 244.823 2.2027 239.215 2.2027C232.205 2.2027 213.299 -3.6393 210.218 8.151C208.957 7.672 207.545 6.6965 206.347 4.5794C204.817 1.8765 203.389 0.6483 201.095 0.6482C197.066 0.648 191.327 14.0631 175.218 10.4956"/>
+        <path class="ornament__line" style="--len:27.7;--dur:0.146s;--delay:0.987s" d="M139.194 47.7662C131.77 47.7662 120.348 45.4818 120.348 32.3463"/>
+        <path class="ornament__line" style="--len:48.0;--dur:0.252s;--delay:0.987s" d="M139.194 47.7662C125.869 47.5758 99.2185 50.9644 99.2185 66.0417"/>
+        <path class="ornament__line ornament__line--reverse" style="--len:27.0;--dur:0.142s;--delay:0.987s" d="M120.348 32.3463C120.348 45.0834 131.087 47.6176 138.508 47.7597"/>
+        <path class="ornament__line ornament__line--reverse" style="--len:47.3;--dur:0.249s;--delay:0.987s" d="M99.2185 66.0417C99.2185 51.2189 124.976 47.6936 138.508 47.7597"/>
+        <path class="ornament__line" style="--len:27.7;--dur:0.146s;--delay:0.987s" d="M47.7682 139.19C47.7682 131.766 45.4837 120.345 32.3482 120.345"/>
+        <path class="ornament__line" style="--len:48.0;--dur:0.252s;--delay:0.987s" d="M47.7682 139.19C47.5778 125.865 50.9664 99.2149 66.0436 99.2149"/>
+        <path class="ornament__line ornament__line--reverse" style="--len:27.0;--dur:0.142s;--delay:0.987s" d="M32.3482 120.345C45.0853 120.345 47.6196 131.084 47.7616 138.504"/>
+        <path class="ornament__line ornament__line--reverse" style="--len:47.3;--dur:0.249s;--delay:0.987s" d="M66.0436 99.2149C51.2209 99.2149 47.6955 124.973 47.7616 138.504"/>
+        <path class="ornament__line" style="--len:47.6;--dur:0.25s;--delay:1.118s" d="M120.348 32.3463C120.348 19.2108 138.508 18.0645 140.907 24.3507C142.324 28.0645 137.493 30.6139 135.053 27.5645C133.717 25.8936 135.137 24.3616 136.552 24.3507C139.194 24.3507 138.834 28.3429 136.552 26.5645"/>
+        <path class="ornament__line" style="--len:47.6;--dur:0.25s;--delay:1.118s" d="M32.3482 120.345C19.2127 120.345 18.0664 138.504 24.3527 140.903C28.0664 142.321 30.6158 137.489 27.5664 135.05C25.8955 133.713 24.3635 135.134 24.3527 136.549C24.3527 139.19 28.3449 138.831 26.5664 136.549"/>
+        <path class="ornament__line" style="--len:38.8;--dur:0.204s;--delay:1.228s" d="M66.0436 99.2149C71.1836 99.2149 73.468 102.641 73.468 106.068C73.468 109.494 71.5664 111.549 68.5664 111.049C66.8525 110.763 65.7786 109.794 66.0664 107.549C66.3542 105.303 68.2635 104.114 69.5664 104.549C70.7014 104.927 71.4333 106.067 70.9852 107.739C70.6208 109.099 69.2923 109.009 68.7069 108.371C68.178 107.794 68.2955 106.734 69.5664 106.549"/>
+        <path class="ornament__line" style="--len:38.8;--dur:0.204s;--delay:1.229s" d="M99.2185 66.0417C99.2185 71.1817 102.645 73.4661 106.071 73.4661C109.498 73.4661 111.552 71.5645 111.052 68.5645C110.767 66.8506 109.798 65.7766 107.552 66.0645C105.307 66.3523 104.118 68.2615 104.552 69.5645C104.93 70.6994 106.07 71.4314 107.743 70.9832C109.102 70.6189 109.012 69.2903 108.374 68.7049C107.798 68.1761 106.738 68.2935 106.552 69.5645"/>
+      </svg>
+      <svg class="ornament ornament--right" viewBox="0 0 252 252" fill="none" data-ornament-draw>
+        <path class="ornament__line ornament__line--reverse" style="--len:160.3;--dur:0.844s;--delay:0.0s" d="M175.218 10.4956C161.582 6.0511 149.633 0.9353 133.483 0.9353C113.495 0.9353 87.7968 15.213 87.797 58.0462C87.7971 71.5778 87.5292 81.1511 92.5547 92.5732"/>
+        <path class="ornament__line" style="--len:117.2;--dur:0.617s;--delay:0.0s" d="M92.5547 92.5732C81.1325 87.5478 71.5797 87.7935 58.0481 87.7934C15.215 87.7932 0.9372 113.492 0.9372 133.479"/>
+        <path class="ornament__line" style="--len:146.6;--dur:0.771s;--delay:0.0s" d="M92.5547 92.5732C85.5103 83.503 73.4029 59.6414 79.8003 37.7988C71.5162 39.1415 44.1444 33.6486 0.9372 0.9353"/>
+        <path class="ornament__line" style="--len:146.5;--dur:0.771s;--delay:0.0s" d="M92.5547 92.5732C83.4845 85.5289 59.6434 73.3993 37.8008 79.7967C39.1435 71.5125 33.6506 44.1425 0.9372 0.9353"/>
+        <path class="ornament__line" style="--len:117.6;--dur:0.619s;--delay:0.268s" d="M65.5804 49.411C52.2356 48.3644 39.0836 38.8213 34.1758 34.1807C38.8162 39.0888 48.3587 52.2492 49.4052 65.5948C53.3663 65.0135 63.3543 65.51 71.204 71.6156C65.0987 63.7656 64.9992 53.3723 65.5804 49.411"/>
+        <path class="ornament__line" style="--len:31.2;--dur:0.164s;--delay:0.307s" d="M36.8281 110.058C36.8068 112.809 39.0194 115.056 41.7703 115.078C44.5211 115.099 46.7689 112.887 46.7907 110.137C46.8122 107.386 44.5994 105.138 41.8484 105.116C39.0974 105.095 36.8497 107.308 36.8281 110.058"/>
+        <path class="ornament__line" style="--len:31.2;--dur:0.164s;--delay:0.31s" d="M108.278 35.7129C111.029 35.7131 113.259 37.9434 113.259 40.6943C113.259 43.4452 111.029 45.6755 108.278 45.6758C105.527 45.6758 103.297 43.4454 103.297 40.6943C103.297 37.9432 105.527 35.7129 108.278 35.7129"/>
+        <path class="ornament__line" style="--len:31.2;--dur:0.164s;--delay:0.578s" d="M175.489 20.5059C178.24 20.5061 180.47 22.7363 180.47 25.4873C180.47 28.2382 178.24 30.4685 175.489 30.4688C172.738 30.4688 170.508 28.2384 170.508 25.4873C170.508 22.7362 172.738 20.5059 175.489 20.5059"/>
+        <path class="ornament__line" style="--len:31.2;--dur:0.164s;--delay:0.583s" d="M21.0976 177.147C21.0763 179.898 23.289 182.145 26.0399 182.167C28.7907 182.188 31.0384 179.976 31.0602 177.225C31.0818 174.475 28.869 172.227 26.118 172.205C23.3669 172.184 21.1192 174.396 21.0976 177.147"/>
+        <path class="ornament__line" style="--len:74.6;--dur:0.392s;--delay:0.604s" d="M133.483 0.9353C142.43 1.316 160.324 6.7606 160.324 25.493C160.324 43.1973 144.905 47.7662 139.194 47.7662"/>
+        <path class="ornament__line" style="--len:74.6;--dur:0.392s;--delay:0.604s" d="M0.9372 133.479C1.318 142.426 6.7626 160.32 25.4949 160.32C43.1993 160.32 47.7682 144.901 47.7682 139.19"/>
+        <path class="ornament__line" style="--len:43.0;--dur:0.227s;--delay:0.604s" d="M0.9372 133.479C0.9372 149.63 6.053 161.578 10.4975 175.214"/>
+        <path class="ornament__line ornament__line--reverse" style="--len:139.2;--dur:0.733s;--delay:0.771s" d="M6.7426 69.0027C8.9472 69.0027 8.8638 64.9255 6.7426 64.9255C4.6787 64.9255 3.5739 65.5881 3.5739 68.7309C3.5739 71.8737 6.3901 72.3168 9.2936 70.8711C11.3749 69.8348 11.6427 66.9792 11.3254 65.3199C11.0082 63.6606 9.6602 62.1896 7.0817 62.1896C2.1138 62.1896 0.5664 65.0457 0.5664 68.2427C0.5664 71.4397 2.3864 75.7195 8.4132 75.7195C17.1991 75.7195 21.059 67.9285 21.059 58.7656C21.059 37.3424 7.6445 11.2857 0.9372 0.9353"/>
+        <path class="ornament__line" style="--len:139.2;--dur:0.733s;--delay:0.771s" d="M0.9372 0.9353C11.2877 7.6425 37.346 21.057 58.7692 21.057C67.9322 21.057 75.7231 17.1972 75.7231 8.4112C75.7231 2.3844 71.4433 0.5645 68.2463 0.5645C65.0493 0.5645 62.1933 2.1119 62.1933 7.0798C62.1933 9.6583 63.6642 11.0062 65.3235 11.3235C66.9828 11.6407 69.8384 11.373 70.8747 9.2917C72.3204 6.3881 71.8774 3.5719 68.7345 3.5719C65.5917 3.5719 64.9291 4.6767 64.9291 6.7407C64.9291 8.8618 69.0063 8.9452 69.0063 6.7407"/>
+        <path class="ornament__line" style="--len:165.6;--dur:0.871s;--delay:0.823s" d="M10.4975 175.214C13.9109 185.687 16.9283 197.156 16.9283 212.288C16.9283 232.39 6.2676 246.172 0.9372 250.55C1.3597 249.107 2.2047 244.819 2.2047 239.211C2.2047 232.201 -3.6374 213.295 8.1529 210.215C7.6739 208.953 6.6985 207.542 4.5813 206.343C1.8785 204.814 0.6502 203.386 0.6501 201.091C0.6499 197.062 14.065 191.323 10.4975 175.214"/>
+        <path class="ornament__line" style="--len:165.6;--dur:0.871s;--delay:0.836s" d="M175.218 10.4956C185.691 13.9089 197.159 16.9263 212.291 16.9263C232.393 16.9263 246.175 6.2656 250.553 0.9353C249.11 1.3578 244.823 2.2027 239.215 2.2027C232.205 2.2027 213.299 -3.6393 210.218 8.151C208.957 7.672 207.545 6.6965 206.347 4.5794C204.817 1.8765 203.389 0.6483 201.095 0.6482C197.066 0.648 191.327 14.0631 175.218 10.4956"/>
+        <path class="ornament__line" style="--len:27.7;--dur:0.146s;--delay:0.987s" d="M139.194 47.7662C131.77 47.7662 120.348 45.4818 120.348 32.3463"/>
+        <path class="ornament__line" style="--len:48.0;--dur:0.252s;--delay:0.987s" d="M139.194 47.7662C125.869 47.5758 99.2185 50.9644 99.2185 66.0417"/>
+        <path class="ornament__line ornament__line--reverse" style="--len:27.0;--dur:0.142s;--delay:0.987s" d="M120.348 32.3463C120.348 45.0834 131.087 47.6176 138.508 47.7597"/>
+        <path class="ornament__line ornament__line--reverse" style="--len:47.3;--dur:0.249s;--delay:0.987s" d="M99.2185 66.0417C99.2185 51.2189 124.976 47.6936 138.508 47.7597"/>
+        <path class="ornament__line" style="--len:27.7;--dur:0.146s;--delay:0.987s" d="M47.7682 139.19C47.7682 131.766 45.4837 120.345 32.3482 120.345"/>
+        <path class="ornament__line" style="--len:48.0;--dur:0.252s;--delay:0.987s" d="M47.7682 139.19C47.5778 125.865 50.9664 99.2149 66.0436 99.2149"/>
+        <path class="ornament__line ornament__line--reverse" style="--len:27.0;--dur:0.142s;--delay:0.987s" d="M32.3482 120.345C45.0853 120.345 47.6196 131.084 47.7616 138.504"/>
+        <path class="ornament__line ornament__line--reverse" style="--len:47.3;--dur:0.249s;--delay:0.987s" d="M66.0436 99.2149C51.2209 99.2149 47.6955 124.973 47.7616 138.504"/>
+        <path class="ornament__line" style="--len:47.6;--dur:0.25s;--delay:1.118s" d="M120.348 32.3463C120.348 19.2108 138.508 18.0645 140.907 24.3507C142.324 28.0645 137.493 30.6139 135.053 27.5645C133.717 25.8936 135.137 24.3616 136.552 24.3507C139.194 24.3507 138.834 28.3429 136.552 26.5645"/>
+        <path class="ornament__line" style="--len:47.6;--dur:0.25s;--delay:1.118s" d="M32.3482 120.345C19.2127 120.345 18.0664 138.504 24.3527 140.903C28.0664 142.321 30.6158 137.489 27.5664 135.05C25.8955 133.713 24.3635 135.134 24.3527 136.549C24.3527 139.19 28.3449 138.831 26.5664 136.549"/>
+        <path class="ornament__line" style="--len:38.8;--dur:0.204s;--delay:1.228s" d="M66.0436 99.2149C71.1836 99.2149 73.468 102.641 73.468 106.068C73.468 109.494 71.5664 111.549 68.5664 111.049C66.8525 110.763 65.7786 109.794 66.0664 107.549C66.3542 105.303 68.2635 104.114 69.5664 104.549C70.7014 104.927 71.4333 106.067 70.9852 107.739C70.6208 109.099 69.2923 109.009 68.7069 108.371C68.178 107.794 68.2955 106.734 69.5664 106.549"/>
+        <path class="ornament__line" style="--len:38.8;--dur:0.204s;--delay:1.229s" d="M99.2185 66.0417C99.2185 71.1817 102.645 73.4661 106.071 73.4661C109.498 73.4661 111.552 71.5645 111.052 68.5645C110.767 66.8506 109.798 65.7766 107.552 66.0645C105.307 66.3523 104.118 68.2615 104.552 69.5645C104.93 70.6994 106.07 71.4314 107.743 70.9832C109.102 70.6189 109.012 69.2903 108.374 68.7049C107.798 68.1761 106.738 68.2935 106.552 69.5645"/>
+      </svg>
+    </div>
+
+    <div class="footer__main">
+      <div class="footer__top">
+        <nav class="footer__nav footer__nav-rooms" aria-label="Залы">
+          <a class="footer__link menu-item menu-item--light text-label-nav" href="../pages/provence.html">Прованс</a>
+          <a class="footer__link menu-item menu-item--light text-label-nav" href="../pages/library.html">Библиотека</a>
+          <a class="footer__link menu-item menu-item--light text-label-nav" href="../pages/victorian.html">Викториан</a>
+          <a class="footer__link menu-item menu-item--light text-label-nav" href="../pages/cyclorama.html">Циклорама</a>
+        </nav>
+
+        <a class="footer__logo logo-wordmark" href="./" aria-label="Свет в окне, главная страница">
+          <span class="logo-wordmark__top">
+            <span class="logo-wordmark__light text-h2">Свет</span>
+            <span class="logo-wordmark__in text-h3">в</span>
+          </span>
+          <span class="logo-wordmark__window text-h2">окне</span>
+        </a>
+
+        <nav class="footer__nav footer__nav-pages" aria-label="Разделы">
+          <a class="footer__link menu-item menu-item--light text-label-nav" href="../pages/photoshoots.html">Съёмки</a>
+          <a class="footer__link menu-item menu-item--light text-label-nav" href="../pages/certificates.html">Сертификаты</a>
+          <a class="footer__link menu-item menu-item--light text-label-nav" href="../pages/rules.html">Правила</a>
+          <a class="footer__link menu-item menu-item--light text-label-nav" href="#contacts">Контакты</a>
+        </nav>
+      </div>
+
+      <a class="footer__button button button--light text-label-button" href="#booking">
+        Забронировать
+        <svg class="button__border" aria-hidden="true"><rect class="button__fill" /><rect class="button__dash" /></svg>
+      </a>
+
+      <div class="footer__reach">
+        <address class="footer__contacts">
+          <a class="footer__contact menu-item menu-item--light text-label-nav" href="tel:+79315550862">+7 931 555-08-62</a>
+          <span class="footer__contact menu-item menu-item--light text-label-nav">Санкт-Петербург, Ламповый переулок, 5</span>
+        </address>
+        <ul class="footer__social">
+          <li><a class="social-icon social-icon--light social-icon--telegram" href="#" aria-label="Telegram"></a></li>
+          <li><a class="social-icon social-icon--light social-icon--whatsapp" href="#" aria-label="WhatsApp"></a></li>
+          <li><a class="social-icon social-icon--light social-icon--vk" href="#" aria-label="ВКонтакте"></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom text-body-s">
+      <a class="footer__bottom-left" href="../pages/privacy.html">Политика конфиденциальности</a>
+      <p class="footer__bottom-center">© 2026 Свет в окне</p>
+      <a class="footer__bottom-right" href="../pages/terms.html">Условия использования</a>
+    </div>
+  </footer>
+
+  <!-- Кнопка «наверх» (Figma: BackToTop). Только с 1204, как в макете; в правом
+       нижнем углу экрана, появляется после прокрутки на высоту окна. -->
+  <a class="back-to-top" href="#top" aria-label="Наверх" data-back-to-top>
+    <svg class="back-to-top__icon" viewBox="0 0 14 7" aria-hidden="true"><path d="M0 7L7 0L14 7" /></svg>
+  </a>
+  <!-- Попап брони (Figma: booking-popup-1920). Открывают ссылки #booking;
+       календарь, часы, гости и расчёт — booking-popup.js. -->
+  <dialog class="booking-popup" aria-labelledby="booking-popup-title" data-booking-popup>
+    <form class="booking-popup__form booking-popup__form--inactive" novalidate data-booking-popup-form>
+      <div class="booking-popup__header">
+        <h2 class="booking-popup__title text-h2" id="booking-popup-title" tabindex="-1" autofocus>Забронировать зал</h2>
+        <button class="popup-close" type="button" aria-label="Закрыть" data-booking-popup-close>
+          <svg class="popup-close__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M0 0L24 24M0 24L24 0" /></svg>
+        </button>
+      </div>
+
+      <div class="booking-popup__body" data-booking-popup-body>
+        <div class="booking-popup__viewport" data-booking-popup-viewport>
+          <div class="booking-popup__intro">
+            <p class="booking-popup__hint text-body-l" id="booking-popup-hint">Выберите зал, чтобы продолжить</p>
+            <div class="booking-popup__rooms" role="radiogroup" aria-label="Зал">
+            <label class="booking-popup__room nominal-pill nominal-pill--dark text-body-l">
+              <input class="nominal-pill__input" type="radio" name="room" value="cyclorama">
+              Циклорама
+            </label>
+            <label class="booking-popup__room nominal-pill nominal-pill--dark text-body-l">
+              <input class="nominal-pill__input" type="radio" name="room" value="provence">
+              Прованс
+            </label>
+            <label class="booking-popup__room nominal-pill nominal-pill--dark text-body-l">
+              <input class="nominal-pill__input" type="radio" name="room" value="victorian">
+              Викториан
+            </label>
+            <label class="booking-popup__room nominal-pill nominal-pill--dark text-body-l">
+              <input class="nominal-pill__input" type="radio" name="room" value="library">
+              Библиотека
+            </label>
+            </div>
+          </div>
+
+          <div class="booking-popup__columns">
+            <div class="booking-popup__column booking-popup__column--schedule" inert data-booking-popup-locked>
+              <div class="booking-popup__panel calendar-panel">
+                <div class="calendar-panel__month-row">
+                  <button class="calendar-arrow calendar-arrow--prev" type="button" aria-label="Предыдущий месяц" data-month-prev><svg class="calendar-arrow__chevron" viewBox="0 0 8 16" aria-hidden="true"><path d="M7 1L1 8L7 15" /></svg></button>
+                  <p class="calendar-panel__month text-body-l" aria-live="polite" data-month></p>
+                  <button class="calendar-arrow calendar-arrow--next" type="button" aria-label="Следующий месяц" data-month-next><svg class="calendar-arrow__chevron" viewBox="0 0 8 16" aria-hidden="true"><path d="M1 1L7 8L1 15" /></svg></button>
+                </div>
+                <div class="calendar-panel__grid">
+                  <div class="calendar-panel__week" aria-hidden="true">
+                    <span class="calendar-panel__weekday text-body-s">Пн</span>
+                    <span class="calendar-panel__weekday text-body-s">Вт</span>
+                    <span class="calendar-panel__weekday text-body-s">Ср</span>
+                    <span class="calendar-panel__weekday text-body-s">Чт</span>
+                    <span class="calendar-panel__weekday text-body-s">Пт</span>
+                    <span class="calendar-panel__weekday text-body-s">Сб</span>
+                    <span class="calendar-panel__weekday text-body-s">Вс</span>
+                  </div>
+                  <div class="calendar-panel__days">
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                    <button class="calendar-day text-body-s" type="button" data-day></button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="booking-popup__panel hours-panel">
+                <div class="hours-panel__strip">
+                  <button class="calendar-arrow calendar-arrow--prev" type="button" aria-label="Раньше" data-hours-prev><svg class="calendar-arrow__chevron" viewBox="0 0 8 16" aria-hidden="true"><path d="M7 1L1 8L7 15" /></svg></button>
+                  <div class="hours-panel__cells">
+                    <button class="hour-cell text-body-s" type="button" data-hour></button>
+                    <button class="hour-cell text-body-s" type="button" data-hour></button>
+                    <button class="hour-cell text-body-s" type="button" data-hour></button>
+                    <button class="hour-cell text-body-s" type="button" data-hour></button>
+                    <button class="hour-cell text-body-s" type="button" data-hour></button>
+                  </div>
+                  <button class="calendar-arrow calendar-arrow--next" type="button" aria-label="Позже" data-hours-next><svg class="calendar-arrow__chevron" viewBox="0 0 8 16" aria-hidden="true"><path d="M1 1L7 8L1 15" /></svg></button>
+                </div>
+              </div>
+
+              <div class="booking-popup__panel guests-panel">
+                <div class="guests-panel__row">
+                  <p class="guests-panel__label text-body-l">Гостей:</p>
+                  <div class="counter">
+                    <button class="counter__button counter__button--minus" type="button" aria-label="Меньше гостей" data-guests-minus><svg class="counter__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8H15" /></svg></button>
+                    <output class="counter__count text-body-s" aria-live="polite" data-guests>1</output>
+                    <button class="counter__button counter__button--plus" type="button" aria-label="Больше гостей" data-guests-plus><svg class="counter__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8H15M8 1V15" /></svg></button>
+                    <span class="counter__indicator" aria-hidden="true"></span>
+                  </div>
+                </div>
+                <p class="guests-panel__note text-body-s" data-guests-note>До 8 включено, каждый следующий +100 ₽/⁠час, максимум 15</p>
+              </div>
+            </div>
+
+            <div class="booking-popup__column booking-popup__column--details">
+              <div class="booking-popup__panel fields-panel" inert data-booking-popup-locked>
+                <div class="input-field input-field--light">
+                  <label class="input-field__field">
+                    <input class="input-field__input text-body-s" type="text" name="name" placeholder="Имя" autocomplete="name" aria-label="Имя" aria-describedby="booking-popup-name-error">
+                  </label>
+                  <p class="input-field__error text-body-s" id="booking-popup-name-error" hidden></p>
+                </div>
+                <div class="input-field input-field--light">
+                  <label class="input-field__field">
+                    <input class="input-field__input text-body-s" type="tel" name="phone" placeholder="Телефон" autocomplete="tel" aria-label="Телефон" aria-describedby="booking-popup-phone-error">
+                  </label>
+                  <p class="input-field__error text-body-s" id="booking-popup-phone-error" hidden></p>
+                </div>
+                <div class="input-field input-field--light">
+                  <label class="input-field__field">
+                    <input class="input-field__input text-body-s" type="email" name="email" placeholder="Электронная почта" autocomplete="email" aria-label="Электронная почта" aria-describedby="booking-popup-email-error">
+                  </label>
+                  <p class="input-field__error text-body-s" id="booking-popup-email-error" hidden></p>
+                </div>
+                <div class="input-field input-field--light">
+                  <label class="input-field__field">
+                    <input class="input-field__input text-body-s" type="text" name="comment" placeholder="Комментарий, если есть" autocomplete="off" aria-label="Комментарий, если есть" data-optional>
+                  </label>
+                </div>
+              </div>
+              <div class="booking-popup__consent" inert data-booking-popup-locked>
+                <label class="booking-popup__consent-row">
+                  <input class="checkbox checkbox--dark" type="checkbox" name="rules">
+                  <span class="booking-popup__consent-label text-body-s">Я ознакомился с <a class="booking-popup__rules-link" href="../pages/rules.html" target="_blank" rel="noopener">правилами аренды</a></span>
+                </label>
+                <label class="booking-popup__consent-row">
+                  <input class="checkbox checkbox--dark" type="checkbox" name="consent">
+                  <span class="booking-popup__consent-label text-body-s">Согласен на обработку персональных&nbsp;данных</span>
+                </label>
+              </div>
+              <div class="booking-popup__total">
+                <p class="booking-popup__total-row text-body-l" data-rental-row><span data-rental-label>Аренда</span><span data-rental-amount>—</span></p>
+                <p class="booking-popup__total-row booking-popup__total-row--extra text-body-l" hidden data-extra-row><span data-extra-label></span><span data-extra-amount></span></p>
+                <p class="booking-popup__total-row booking-popup__total-row--sum text-h4" data-total-row><span>Итого</span><span data-total-amount>—</span></p>
+                <p class="booking-popup__events text-body-s">Тариф для мероприятий: <a class="booking-popup__phone" href="tel:+79315550862">+7 931 555-08-62</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="booking-popup__footer">
+        <p class="booking-popup__total-bar text-h4" data-total-bar><span>Итого</span><span data-total-amount>—</span></p>
+        <button class="booking-popup__button button button--dark text-label-button" type="button" disabled data-booking-popup-button>
+          Оставить заявку
+          <svg class="button__border" aria-hidden="true"><rect class="button__fill" /><rect class="button__dash" /></svg>
+        </button>
+      </div>
+    </form>
+
+    <!-- Экран успеха (Figma: booking-success). Сменяет форму после нажатия
+         кнопки; орнаменты в углы ставит booking-popup.js, копируя из подвала. -->
+    <section class="booking-success" aria-labelledby="booking-success-title" hidden data-booking-success>
+      <div class="booking-success__content">
+        <h2 class="booking-success__title text-h2" id="booking-success-title" tabindex="-1">Заявка отправлена</h2>
+        <div class="booking-success__summary">
+          <p class="booking-success__booked text-body-l" data-booking-success-booked></p>
+          <p class="booking-success__next text-body-l">Перезвоним в течение часа, подтвердим бронь и пришлём на почту ссылку для оплаты</p>
+        </div>
+        <div class="booking-success__info">
+          <p class="booking-success__address text-body-s">Ламповый переулок, 5, 1‑й подъезд, 3‑й этаж</p>
+          <p class="booking-success__reminder text-body-s">Сменная обувь или тапочки студии<br>Гримёрная бесплатна за час до съёмки</p>
+        </div>
+        <button class="booking-success__button button button--light text-label-button" type="button" data-booking-success-button>
+          Вернуться на сайт
+          <svg class="button__border" aria-hidden="true"><rect class="button__fill" /><rect class="button__dash" /></svg>
+        </button>
+      </div>
+    </section>
+  </dialog>
+</body>
+</html>

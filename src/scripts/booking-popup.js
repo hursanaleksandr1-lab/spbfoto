@@ -2,7 +2,7 @@
    Открывают ссылки #booking; закрывают крестик, Esc и щелчок по фону.
    Ссылка с data-booking-room="<зал>" открывает попап этого зала: название
    в заголовке, пилюль нет (Figma: booking-popup--provence). Ссылка без него —
-   общий «Book a room»; на странице зала (data-page-room у попапа) её зал
+   общий «Book a room» («Забронировать зал»); на странице зала (data-page-room у попапа) её зал
    в пилюлях уже отмечен, если другой не выбирали.
    Пока зал не выбран, всё, кроме пилюль, неактивно. Занятость дней и часов
    условная: данных студии нет. Кнопка включается, когда выбраны зал, дата
@@ -26,11 +26,44 @@
 
   // Цены и вместимость — со страниц залов; extra — за лишнего гостя в час,
   // max — больше людей в зал не записать (решение 11 декабря 2026).
-  const ROOMS = {
+  // Русская версия (lang="ru" у страницы): названия, заголовки и цены в рублях
+  // с кадров страницы «кириллица» в Figma (решение 18 декабря 2026).
+  const RU = document.documentElement.lang.startsWith('ru');
+  const ROOMS = RU ? {
+    cyclorama: { name: 'Циклорама', title: 'Забронировать Циклораму', seed: 1, price: 1500, included: 8, extra: 100, max: 15 },
+    provence: { name: 'Прованс', title: 'Забронировать Прованс', seed: 2, price: 2000, included: 5, extra: 100, max: 10 },
+    victorian: { name: 'Викториан', title: 'Забронировать Викториан', seed: 3, price: 2000, included: 6, extra: 100, max: 10 },
+    library: { name: 'Библиотека', title: 'Забронировать Библиотеку', seed: 4, price: 2000, included: 6, extra: 100, max: 10 },
+  } : {
     cyclorama: { name: 'Cyclorama', title: 'Book the Cyclorama', seed: 1, price: 40, included: 8, extra: 5, max: 15 },
     provence: { name: 'Provence', title: 'Book Provence', seed: 2, price: 50, included: 5, extra: 8, max: 10 },
     victorian: { name: 'Victorian', title: 'Book Victorian', seed: 3, price: 50, included: 6, extra: 8, max: 10 },
     library: { name: 'Library', title: 'Book Library', seed: 4, price: 50, included: 6, extra: 8, max: 10 },
+  };
+
+  // Деньги и строки расчёта на языке страницы. После «/» в «₽/час» —
+  // невидимая связка (U+2060), чтобы «час» не уезжал на новую строку.
+  // В рублях тысячи отделяются неразрывным пробелом, знак после числа: «2 000 ₽».
+  const money = (value) => (RU ? `${value.toLocaleString('ru-RU').replace(/\s/g, '\u00A0')}\u00A0₽` : `€${value}`);
+  const hoursWord = (n) => {
+    if (!RU) return n === 1 ? 'hour' : 'hours';
+    const tens = n % 100;
+    const ones = n % 10;
+    if (tens >= 11 && tens <= 14) return 'часов';
+    if (ones === 1) return 'час';
+    if (ones >= 2 && ones <= 4) return 'часа';
+    return 'часов';
+  };
+  const TEXT = RU ? {
+    note: (room) => `До ${room.included} включено, каждый следующий +${money(room.extra)}/\u2060час, максимум ${room.max}`,
+    extra: (count, room) => `Доп. гости, ${count} × ${money(room.extra)}/\u2060час`,
+    rental: 'Аренда',
+    booked: (name, date, from, to) => `${name}, ${date}, с ${from}:00 до ${to}:00`,
+  } : {
+    note: (room) => `${room.included} included, extra ${money(room.extra)}/hour, ${room.max} max`,
+    extra: (count, room) => `Extra guests, ${count} × ${money(room.extra)}/hour`,
+    rental: 'Rental',
+    booked: (name, date, from, to) => `${name}, ${date}, ${from}:00 to ${to}:00`,
   };
   const COMMON_TITLE = title.textContent;
   const FIRST_HOUR = 9; // часы начала: 9:00 … 21:00
@@ -100,8 +133,13 @@
 
   // ---------- Отрисовка ----------
 
-  const monthName = new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric' });
-  const fullDate = new Intl.DateTimeFormat('en', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const LOCALE = RU ? 'ru' : 'en';
+  // По-русски месяц в именительном и с заглавной, без «г.»: «Август 2026», как в Figma.
+  const monthOnly = new Intl.DateTimeFormat(LOCALE, { month: 'long' });
+  const monthName = RU
+    ? { format: (date) => { const name = monthOnly.format(date); return `${name[0].toUpperCase()}${name.slice(1)} ${date.getFullYear()}`; } }
+    : new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric' });
+  const fullDate = new Intl.DateTimeFormat(LOCALE, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 
   const drawCalendar = () => {
     const year = state.month.getFullYear();
@@ -172,20 +210,20 @@
     get('guests').textContent = state.guests;
     get('guests-minus').disabled = state.guests <= 1;
     get('guests-plus').disabled = state.guests >= maxGuests();
-    if (room) get('guests-note').textContent = `${room.included} included, extra €${room.extra}/hour, ${room.max} max`;
+    if (room) get('guests-note').textContent = TEXT.note(room);
 
     form.classList.toggle('booking-popup__form--no-sum', !hasSum);
     get('extra-row').hidden = !(hasSum && extra);
     if (hasSum) {
       const rental = hours * room.price;
       const guests = extra * room.extra * hours;
-      get('rental-label').textContent = `${hours} ${hours === 1 ? 'hour' : 'hours'} × €${room.price}`;
-      get('rental-amount').textContent = `€${rental}`;
-      get('extra-label').textContent = `Extra guests, ${extra} × €${room.extra}/hour`;
-      get('extra-amount').textContent = `€${guests}`;
-      all('total-amount').forEach((node) => { node.textContent = `€${rental + guests}`; });
+      get('rental-label').textContent = `${hours} ${hoursWord(hours)} × ${money(room.price)}`;
+      get('rental-amount').textContent = money(rental);
+      get('extra-label').textContent = TEXT.extra(extra, room);
+      get('extra-amount').textContent = money(guests);
+      all('total-amount').forEach((node) => { node.textContent = money(rental + guests); });
     } else {
-      get('rental-label').textContent = 'Rental';
+      get('rental-label').textContent = TEXT.rental;
       get('rental-amount').textContent = '—';
       all('total-amount').forEach((node) => { node.textContent = '—'; });
     }
@@ -404,7 +442,7 @@
 
   const success = get('booking-success');
   const successTitle = document.getElementById('booking-success-title');
-  const dayMonth = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long' });
+  const dayMonth = new Intl.DateTimeFormat(RU ? 'ru' : 'en-GB', { day: 'numeric', month: 'long' });
 
   // Орнаменты — четыре копии углового из подвала.
   const source = document.querySelector('.footer__ornaments .ornament');
@@ -418,7 +456,7 @@
   }) : [];
 
   const showSuccess = () => {
-    get('booking-success-booked').textContent = `${ROOMS[state.room].name}, ${dayMonth.format(state.date)}, ${state.from}:00 to ${state.to + 1}:00`;
+    get('booking-success-booked').textContent = TEXT.booked(ROOMS[state.room].name, dayMonth.format(state.date), state.from, state.to + 1);
 
     const before = popup.getBoundingClientRect();
     releaseTop();
