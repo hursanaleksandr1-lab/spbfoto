@@ -162,6 +162,15 @@
   display: none;
 }
 
+/* Русская страница: форма шире size/form-width, чтобы четыре пилюли встали
+   в один ряд, как в кадрах «кириллица» (703 на 1920, 532 на 1440).
+   Отклонение от токена, решение 18 декабря 2026. До 1203 — по токену. */
+@media (min-width: 1204px) {
+  .checkout__form--wide {
+    max-width: round(70.3rem, 1px);
+  }
+}
+
 @media (max-width: 1203px) {
   .checkout__nominals {
     display: inline-grid;

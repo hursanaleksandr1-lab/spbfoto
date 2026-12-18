@@ -10,6 +10,12 @@
        запросить стили и картинки по путям от текущего адреса. Локально
        страницу смотреть по тому же пути: /spbfoto/404.html. -->
   <base href="/spbfoto/">
+  <!-- Адреса под /spbfoto/ru/ — на русскую 404 (решение 18 декабря 2026).
+       Скрипт в начале head, до стилей: английская страница не успевает
+       отрисоваться. -->
+  <script>
+    if (location.pathname.indexOf('/spbfoto/ru/') === 0) location.replace('/spbfoto/ru/404.html');
+  </script>
   <link rel="preload" href="fonts/lora-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/source-sans-3-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles/global.css?v=2026-12-18a">

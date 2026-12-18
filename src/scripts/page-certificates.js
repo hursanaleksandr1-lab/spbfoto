@@ -1,7 +1,8 @@
 /* page-certificates.js — блок заказа сертификата (Figma: checkout).
    При загрузке номинал не выбран, строки цены нет, кнопка неактивна
    (решение 8 сентября, подтверждено 8 декабря 2026). Выбор пилюли
-   показывает строку «<Съёмка> session gift card: <цена>». Кнопка
+   показывает строку «<Съёмка> session gift card: <цена>» (на русской —
+   data-summary пилюли: «Сертификат на портретную съёмку: 6 990 ₽»). Кнопка
    включается, только когда выбран номинал, в полях почта, имя и телефон
    и стоит галочка согласия (решение 8 декабря 2026); проверка полей —
    form-check.js. Карточка номинала в блоке select подставляет свой номинал
@@ -19,8 +20,11 @@
   const update = () => {
     const checked = form.querySelector('input[name="nominal"]:checked');
     if (checked) {
+      // Русская страница задаёт строку целиком в data-summary (падеж жанра
+      // в ней свой), английская собирается из подписи пилюли.
       const label = checked.closest('label').textContent.trim();
-      price.textContent = `${label} session gift card: ${checked.dataset.price}`;
+      const summary = checked.dataset.summary || `${label} session gift card`;
+      price.textContent = `${summary}: ${checked.dataset.price}`;
       price.hidden = false;
     }
     button.disabled = !(checked && isReady());
