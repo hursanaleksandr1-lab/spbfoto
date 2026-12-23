@@ -20,7 +20,7 @@
   <link rel="preload" href="fonts/source-sans-3-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles/global.css?v=2026-12-18a">
   <link rel="stylesheet" href="styles/components.css?v=2026-12-18a">
-  <link rel="stylesheet" href="styles/page-404.css?v=2026-12-08a">
+  <link rel="stylesheet" href="styles/page-404.css?v=2026-12-23a">
   <script src="scripts/global.js?v=2026-12-18a" defer></script>
 </head>
 <body>
@@ -70,17 +70,20 @@
   </header>
 
   <!-- Страница 404 (Figma: 404-1920 / 1440 / 1180 / 768 / 360). Картинка
-       с фоторамкой по центру и у верха экрана; «404» и подпись — часть
-       картинки, внутри рамки (решения 25 октября и 8 декабря 2026). Ширина
-       меняет кадрирование, рамка держит размер и центр. -->
+       с фоторамкой по центру и у верха экрана; «404» и подпись по центру
+       белого поля рамки: error__canvas стоит поверх него в долях картинки
+       (решение 23 декабря 2026). Ширина меняет кадрирование, рамка держит
+       размер и центр. -->
   <main class="error">
     <div class="error__scene">
       <img class="error__image" src="images/error/error-2000.jpg"
            srcset="images/error/error-1400.jpg 1400w, images/error/error-2000.jpg 2000w, images/error/error-2752.jpg 2752w"
            sizes="(max-width: 743px) 1351px, (max-width: 1203px) 1998px, calc(2252 / 1920 * max(1440px, min(100vw, 1920px)))"
            width="2752" height="1536" alt="">
-      <p class="error__code text-404-code" aria-hidden="true">404</p>
-      <h1 class="error__message text-404-caption">Page not found</h1>
+      <div class="error__canvas">
+        <p class="error__code text-404-code" aria-hidden="true">404</p>
+        <h1 class="error__message text-404-caption">Page not found</h1>
+      </div>
     </div>
 
     <a class="error__action button button--dark text-label-button" href="./">

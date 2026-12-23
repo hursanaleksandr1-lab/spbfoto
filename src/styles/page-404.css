@@ -3,20 +3,23 @@
 
    Переменные коллекции Figma «404 artwork»: режим wide — 1920 (в rem,
    с 1204 масштабируются корнем до значений desktop при 1440), tablet —
-   744–1203, mobile — до 743. Положения надписей (code-top, caption-top) —
-   числами по кадрам, от верха картинки (решение 8 декабря 2026, вариант А).
+   744–1203, mobile — до 743. Надписи и ширина кнопки привязаны к рамке на
+   картинке (решение 23 декабря 2026; положения числами по кадрам отменены).
    Значение 1440 у size/min-screen-height (604) не равно 0,75 × 804 — в коде
    минимальную высоту даёт сама раскладка (поле сверху, кнопка, поле снизу). */
 
 :root {
+  /* Рамка на картинке 2752 × 1536: снаружи 1060–1694,75 по ширине,
+     белое поле 1123–1636 × 366–730. Доли сняты с файла картинки: сменится
+     картинка — снять заново. */
+  --size-error-frame: round(var(--size-photo-width) * 634.75 / 2752, 1px);
+  --inset-error-canvas: calc(366 / 1536 * 100%) calc(1116 / 2752 * 100%) calc(806 / 1536 * 100%) calc(1123 / 2752 * 100%);
   --size-photo-width: round(225.2rem, 1px);
   --size-scene-height: round(125.7rem, 1px);
   --font-code: round(14rem, 1px);
   --font-caption: round(3rem, 1px);
-  --size-action-max-width: round(51.8rem, 1px);
   --space-action-top: round(70.4rem, 1px);
-  --space-error-code-top: round(38.52rem, 1px);
-  --space-error-caption-top: round(51.9rem, 1px);
+  --space-error-caption: round(3.6rem, 1px);
 }
 
 @media (max-width: 1203px) {
@@ -25,10 +28,8 @@
     --size-scene-height: 111.5rem;
     --font-code: 10.5rem;
     --font-caption: 2.3rem;
-    --size-action-max-width: 44.4rem;
     --space-action-top: 62rem;
-    --space-error-code-top: 34.6rem;
-    --space-error-caption-top: 45.8rem;
+    --space-error-caption: 3.85rem;
   }
 }
 
@@ -38,10 +39,8 @@
     --size-scene-height: 75.4rem;
     --font-code: 8.4rem;
     --font-caption: 1.8rem;
-    --size-action-max-width: 33rem;
     --space-action-top: 42.2rem;
-    --space-error-code-top: 23.1rem;
-    --space-error-caption-top: 31.1rem;
+    --space-error-caption: 2.1rem;
   }
 }
 
@@ -66,8 +65,22 @@
   line-height: 1.1;
 }
 
-/* Экран: кнопка в потоке на space/action-top от верха, по центру, не шире
-   size/action-max-width; картинка с надписями — подложкой, у верха и по
+/* Safari до 18.2 не знает text-box: поля строк опускали надписи и съедали
+   промежуток (iPhone XR, 23 декабря 2026). Та же обрезка отрицательными
+   полями; доли em — из метрик Lora (подъём 1,006, спуск 0,272, прописные
+   0,7) при высоте строки 1,03 и 1,1. */
+@supports not (text-box: trim-both cap alphabetic) {
+  .text-404-code {
+    margin-block: -0.182em -0.148em;
+  }
+
+  .text-404-caption {
+    margin-block: -0.217em -0.183em;
+  }
+}
+
+/* Экран: кнопка в потоке на space/action-top от верха, по центру, шириной
+   в рамку, но не шире экрана без полей; картинка с надписями — подложкой, у верха и по
    центру, лишнее по бокам и снизу обрезается. */
 .error {
   position: relative;
@@ -96,25 +109,21 @@
   object-fit: cover;
 }
 
-.error__code,
-.error__message {
+/* Белое поле рамки: надписи по центру в нём на любом экране. */
+.error__canvas {
   position: absolute;
-  left: 50%;
-  translate: -50% 0;
+  inset: var(--inset-error-canvas);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-error-caption);
   color: var(--color-button-dark);
   white-space: nowrap;
-}
-
-.error__code {
-  top: var(--space-error-code-top);
-}
-
-.error__message {
-  top: var(--space-error-caption-top);
 }
 
 .error__action {
   position: relative;
   width: 100%;
-  max-width: var(--size-action-max-width);
+  max-width: var(--size-error-frame);
 }
